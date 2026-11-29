@@ -1,0 +1,127 @@
+---
+import Illustration from "@/components/illustration.astro"
+import IllustrationPlate from "@/components/illustration-plate.astro"
+import { ArrowRight } from "lucide-react"
+
+/**
+ * Sekcja przedsięwzięcia: numer, status, tytuł, treść i ilustracja.
+ * Układ i tło zmieniają się per sekcja (strona/piasek, atrament,
+ * ilustracja po lewej lub prawej), żeby kolejne bloki nie były kopią.
+ */
+interface Props {
+  id: string
+  index: string
+  title: string
+  /** Rola przedsięwzięcia — podpis ilustracji, np. „Budowanie produktów”. */
+  role: string
+  status: string
+  /** Nazwa motywu z KM-Illustrations. */
+  illustration: string
+  illustrationIndex: string
+  tone?: "light" | "dark"
+  surface?: "paper" | "sand"
+  figurePosition?: "start" | "end"
+  href?: string
+  linkLabel?: string
+  class?: string
+}
+
+const {
+  id,
+  index,
+  title,
+  role,
+  status,
+  illustration,
+  illustrationIndex,
+  tone = "light",
+  surface = "paper",
+  figurePosition = "start",
+  href,
+  linkLabel,
+  class: className,
+} = Astro.props
+
+const dark = tone === "dark"
+const figureAtEnd = figurePosition === "end"
+---
+
+<section
+  id={id}
+  class:list={[
+    "section-y border-t border-line",
+    dark
+      ? "force-dark on-ink bg-ink text-paper"
+      : surface === "sand"
+        ? "bg-surface-muted"
+        : "bg-paper",
+    className,
+  ]}
+>
+  <div class="shell">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+      <div
+        class:list={[
+          "lg:col-span-5",
+          figureAtEnd ? "lg:order-2 lg:col-start-8" : "",
+        ]}
+      >
+        <IllustrationPlate
+          caption={role}
+          index={illustrationIndex}
+          tone={dark ? "dark" : "light"}
+        >
+          <Illustration
+            name={illustration}
+            tone={dark ? "dark" : "auto"}
+            class="w-full"
+          />
+        </IllustrationPlate>
+      </div>
+
+      <div
+        class:list={[
+          "lg:col-span-6",
+          figureAtEnd ? "lg:order-1" : "lg:col-start-7",
+        ]}
+      >
+        <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <span
+            class:list={[
+              "tag-mono",
+              dark ? "text-signal-bright" : "text-signal",
+            ]}
+          >
+            {index}
+          </span>
+          <span
+            class:list={["tag-mono", dark ? "text-paper/55" : "text-ink-soft"]}
+          >
+            {status}
+          </span>
+        </div>
+
+        <h2 class="display-2 mt-4">{title}</h2>
+
+        <div class="mt-6 space-y-4">
+          <slot />
+        </div>
+
+        {href && linkLabel && (
+          <a
+            href={href}
+            class:list={[
+              "mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4 transition-colors",
+              dark
+                ? "text-paper decoration-paper/30 hover:decoration-signal-bright"
+                : "text-ink decoration-line hover:decoration-signal",
+            ]}
+          >
+            {linkLabel}
+            <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,80 @@
+---
+/**
+ * Wspólny szablon hero podstron: breadcrumb, eyebrow, tytuł, lead,
+ * opcjonalna treść i akcje po lewej; po prawej „aside” — ramka z
+ * ilustracją, zdjęcie albo panel funkcjonalny (formularz, wyszukiwarka).
+ */
+interface Props {
+  breadcrumb: string
+  eyebrow: string
+  title: string
+  lede?: string
+  /** Wyrównanie kolumn na desktopie — `start` dla wysokich paneli (formularz). */
+  align?: "center" | "start"
+  class?: string
+}
+
+const {
+  breadcrumb,
+  eyebrow,
+  title,
+  lede,
+  align = "start",
+  class: className,
+} = Astro.props
+
+const hasCopy = Astro.slots.has("default")
+const hasActions = Astro.slots.has("actions")
+---
+
+<section class="relative overflow-hidden bg-paper">
+  <div
+    aria-hidden="true"
+    class="grain pointer-events-none absolute inset-0 -z-10 opacity-50"
+  ></div>
+
+  <div class:list={["shell pt-8 pb-12 sm:pt-10", className]}>
+    <nav aria-label="Ścieżka nawigacji">
+      <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] tracking-[0.14em] text-ink-soft uppercase">
+        <li>
+          <a class="transition-colors hover:text-ink" href="/">
+            Strona główna
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{breadcrumb}</li>
+      </ol>
+    </nav>
+
+    <div
+      class:list={[
+        "mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12",
+        align === "start" ? "lg:items-start" : "lg:items-center",
+      ]}
+    >
+      <div class="lg:col-span-7">
+        <p class="eyebrow">{eyebrow}</p>
+
+        <h1 class="display-1 mt-6">{title}</h1>
+
+        {lede && <p class="lede mt-6">{lede}</p>}
+
+        {hasCopy && (
+          <div class="mt-5">
+            <slot />
+          </div>
+        )}
+
+        {hasActions && (
+          <div class="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+            <slot name="actions" />
+          </div>
+        )}
+      </div>
+
+      <div class="lg:col-span-5">
+        <slot name="aside" />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,76 @@
+---
+/**
+ * Statement Break — duża myśl jako przerywnik wizualny między sekcjami.
+ * Wariant ciemny wprowadza atrament w środku strony, zamiast trzymać go
+ * wyłącznie w końcowym CTA.
+ */
+interface Props {
+  eyebrow?: string
+  statement: string
+  note?: string
+  attribution?: string
+  tone?: "light" | "dark"
+  class?: string
+}
+
+const {
+  eyebrow,
+  statement,
+  note,
+  attribution,
+  tone = "dark",
+  class: className,
+} = Astro.props
+
+const dark = tone === "dark"
+---
+
+<section
+  class:list={[
+    "section-y border-t",
+    dark ? "on-ink border-paper/15 bg-ink text-paper" : "border-line bg-paper",
+    className,
+  ]}
+>
+  <div class="shell">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+      <div class="lg:col-span-3">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        {note && (
+          <p
+            class:list={[
+              "mt-4 max-w-[18rem] text-sm leading-relaxed text-pretty",
+              dark ? "text-paper/60" : "text-ink-soft",
+            ]}
+          >
+            {note}
+          </p>
+        )}
+      </div>
+
+      <figure class="lg:col-span-9 lg:col-start-4">
+        <blockquote class="statement-quote">
+          <span class="mr-1 align-[-0.08em] text-signal" aria-hidden="true">
+            „
+          </span>
+          {statement}
+          <span class="ml-1 align-[-0.08em] text-signal" aria-hidden="true">
+            ”
+          </span>
+        </blockquote>
+        {attribution && (
+          <figcaption
+            class:list={[
+              "mt-8 flex items-center gap-3",
+              "tag-mono",
+              dark ? "text-paper/50" : "text-ink-soft",
+            ]}
+          >
+            <span class="h-px w-10 bg-signal" aria-hidden="true"></span>
+            {attribution}
+          </figcaption>
+        )}
+      </figure>
+    </div>
+  </div>
+</section>

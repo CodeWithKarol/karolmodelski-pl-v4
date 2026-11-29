@@ -1,256 +1,10 @@
 # Karol Modelski — pełna treść strony
 
-> Tekstowy odpowiednik strony głównej https://www.karolmodelski.pl/ dla systemów AI, wyszukiwarek i asystentów. Wersja skrócona i najważniejsze linki: https://www.karolmodelski.pl/llms.txt · Cennik dla agentów AI: https://www.karolmodelski.pl/pricing.md
+> Tekstowy odpowiednik strony głównej https://www.karolmodelski.pl/ dla systemów AI, wyszukiwarek i asystentów. Wersja skrócona i najważniejsze linki: https://www.karolmodelski.pl/llms.txt
 
 ## Kim jestem
 
-Twój techniczny partner w tworzeniu aplikacji i produktów cyfrowych. Prowadzę projekt i zespół specjalistów, zamieniając pomysły pomysłodawców i inwestorów w działające aplikacje webowe. Pomagam uruchomić pierwszą działającą wersję w 4 tygodnie – bezpiecznie i bez przepalania budżetu.
-
-- Strona: https://www.karolmodelski.pl
-- E-mail: kontakt@karolmodelski.pl
-- Telefon / WhatsApp: +48 664 598 563 (najszybsza odpowiedź)
-- LinkedIn: https://www.linkedin.com/in/karol-modelski/
-- Wizytówka Google: https://g.page/r/CZSVfAGtTiIzEBM
-- NIP: 6112800950
-
-Model partnerski: realizuję maksymalnie jeden projekt w miesiącu.
-
----
-
-## 00 · Wstęp
-
-### Zamień swój pomysł w działającą aplikację.
-
-Wybierzemy najważniejsze funkcje, dopracuję pomysł i poprowadzę całą realizację. Bez szukania programistów i budowania wszystkiego od razu.
-
-**Wezwanie do działania:** Umów bezpłatną rozmowę → https://www.karolmodelski.pl/rozmowa/
-
-20 minut · Bez zobowiązań.
-
-**Checklista:** Uporządkuj pomysł w 12 pytaniach — bezpłatny PDF „12 pytań, zanim zaczniesz budować aplikację”, 4 strony. Można go pobrać bez rejestracji i bez podawania e-maila. Newsletter jest niezależny: https://www.karolmodelski.pl/checklista/
-
-Na pierwszym ekranie znajduje się zdjęcie produktu Numerabble — strona na laptopie i rozgrywka na telefonie. To prawdziwa realizacja, nie makieta (szczegóły w sekcji 01).
-
-| Parametr | Wartość |
-| --- | --- |
-| Pierwsza działająca wersja | 4 tygodnie |
-| Pierwsza wersja i kompleksowa realizacja | 29 500 zł brutto |
-| Zwykle cały proces z odbiorem i poprawkami | 6–8 tygodni |
-
-Czas liczy się od wspólnego ustalenia zakresu i skompletowania materiałów oraz dostępów.
-
----
-
-## 01 · Realizacja (#przyklad)
-
-### Pomysł sprzed prawie 30 lat. Dziś można już w niego zagrać.
-
-Pomysłodawca Numerabble rozwijał grę matematyczną od lat. Zamiast budować wszystko naraz, zaczęliśmy od działającej rozgrywki z komputerem.
-
-Dopracowaliśmy zasady, rozwiązaliśmy nietypowe sytuacje i uruchomiliśmy grę w przeglądarce. Po premierze sprawdziliśmy, jak korzystają z niej pierwsi gracze.
-
-| Parametr | Wartość |
-| --- | --- |
-| Zaplanowane prace | 4 tygodnie nad pierwszą wersją |
-| Dostęp | Przeglądarka, bez instalacji |
-| Zakres | Gra z komputerem — najważniejsza funkcja |
-
-Sekcja pokazuje duże nagranie rzeczywistej rozgrywki. Prawdziwa gra. Można ją uruchomić i rozegrać partię.
-
-**Opinia pomysłodawcy (5/5 w Google):** „Dziękuję całemu Twojemu zespołowi… Spokojnie czekam na kolejne etapy współpracy!” — Remigiusz, pomysłodawca Numerabble. Źródło: https://maps.app.goo.gl/z9ve1PNTGFpW9Rum9
-
-**Wezwanie do działania:** Studium realizacji Numerabble → https://www.karolmodelski.pl/realizacje/numerabble/
-
----
-
-## 02 · Problem i współpraca (#problemy, #model)
-
-### Masz pomysł, ale nie wiesz, komu go powierzyć?
-
-To pytanie słyszę najczęściej. Odpowiedź zaczyna się od uporządkowania pomysłu, nie od wyboru technologii.
-
-1. Kto naprawdę zrozumie, co chcę stworzyć?
-2. Jak zabezpieczyć pomysł, zanim komuś go powiem?
-3. Od czego zacząć, żeby nie budować wszystkiego naraz?
-
-**Jak to wygląda w praktyce:**
-
-1. **Ty — Opowiadasz o pomyśle.** Własnymi słowami. Notatki i szkice wystarczą.
-2. **Ty i ja — Wspólnie ustalamy zakres.** Wybieramy najważniejszą funkcję, resztę odkładamy.
-3. **Ja — Prowadzę realizację.** Organizuję zespół i techniczną stronę projektu. Ty oceniasz efekty.
-
-**Ty podejmujesz decyzje o produkcie. Ja odpowiadam za realizację.**
-
-Szczegóły: https://www.karolmodelski.pl/jak-pracuje/
-
----
-
-## 03 · Po 4 tygodniach (#efekt)
-
-### Po 4 tygodniach masz produkt, który działa.
-
-Pierwsza wersja w uzgodnionym zakresie — do uruchomienia w przeglądarce.
-
-1. **Sprawdzisz najważniejszą funkcję** — Sam, bez pośredników i wersji demonstracyjnych.
-2. **Pokażesz produkt innym** — Wyślesz link partnerowi lub pierwszym testerom.
-3. **Zobaczysz pierwsze zachowania** — Podstawowa analityka pokaże, z czego korzystają.
-4. **Podejmiesz decyzję o kolejnym kroku** — Na podstawie doświadczeń, nie założeń.
-
-Nie obiecuję sukcesu rynkowego. **Daję działający produkt i narzędzia do sprawdzenia pomysłu.**
-
----
-
-## 04 · Oferta (#oferta)
-
-### Jeden zakres. Jedna cena. Pierwsza wersja w 4 tygodnie.
-
-Zakres potrzebny do uruchomienia pierwszej wersji — od pomysłu po działającą aplikację.
-
-**Pierwsza działająca wersja aplikacji — 29 500 zł brutto**
-
-4 tygodnie do pierwszej wersji · zwykle 6–8 tygodni całego procesu.
-
-**W pakiecie:**
-
-- Plan pierwszej wersji — wybór najważniejszej funkcji, zasady działania i kryteria odbioru.
-- Projekt wyglądu i sposób obsługi kluczowych ekranów.
-- Działająca aplikacja w przeglądarce, prosta strona produktu i podstawowa analityka.
-- Plan pierwszych testów, koordynacja realizacji i trzy punkty kontrolne.
-- Testy techniczne, poprawki, przekazanie kodu, dostępów i praw oraz podsumowanie kolejnych kroków.
-
-Płatność w 3 etapach (40% / 40% / 20%) · 3 miesiące gwarancji technicznej na warunkach zapisanych w umowie.
-
-Harmonogram płatności: https://www.karolmodelski.pl/oferta/#platnosci
-Pełny zakres oferty: https://www.karolmodelski.pl/oferta/
-
-**Wezwanie do działania:** Umów bezpłatną rozmowę → https://www.karolmodelski.pl/rozmowa/
-
-Bezpłatna rozmowa · 20 minut · Bez zobowiązań.
-
-Nie każda aplikacja kwalifikuje się do tego pakietu. Sprawdzamy to przed rozpoczęciem współpracy.
-
----
-
-## 05 · O mnie (#o-mnie)
-
-### Masz pomysł. Resztą zajmę się ja.
-
-Cześć, jestem Karol Modelski.
-
-Od ponad 7 lat tworzę oprogramowanie — wcześniej systemy dla banków i dużych firm. Dziś pomagam zamieniać pomysły w działające produkty: ustalam, co zrobić najpierw, tłumaczę decyzje techniczne i prowadzę realizację.
-
-**Wezwanie do działania:** Poznaj mnie i moje podejście → https://www.karolmodelski.pl/o-mnie/
-
----
-
-## 06 · Przebieg realizacji (#proces)
-
-### Cztery tygodnie, trzy punkty kontrolne.
-
-Zaczynamy od zakresu, nie od kodowania. Widzisz postępy na bieżąco.
-
-0. **Start — Przed rozpoczęciem.** Ustalamy funkcje, cenę i warunki. Zbieramy materiały oraz dostępy.
-1. **Tydzień 1 — Projekt ekranów.** Kluczowe ekrany i sposób obsługi aplikacji. Punkt kontrolny.
-2. **Tydzień 2 — Najważniejsza funkcja.** Działa i jest gotowa do sprawdzenia. Punkt kontrolny.
-3. **Tydzień 4 — Wersja do testów.** Strona produktu i podstawowa analityka. Punkt kontrolny.
-4. **Tygodnie 5–8 — Odbiór i przekazanie.** Poprawki, rozliczenie, kod źródłowy i prawa. Zwykle.
-
-Cały proces trwa zwykle 6–8 tygodni.
-
-**Wezwanie do działania:** Szczegółowy przebieg realizacji → https://www.karolmodelski.pl/jak-pracuje/#harmonogram
-
----
-
-## 07 · Bezpieczeństwo współpracy (#gwarancja)
-
-### Jasne zasady od pierwszego dnia.
-
-Powierzenie komuś pomysłu i pieniędzy to ważna decyzja. Najważniejsze warunki ustalamy przed startem.
-
-1. **Poufność** — NDA możemy podpisać, zanim opowiesz mi o szczegółach pomysłu.
-2. **Stała cena za ustalony zakres** — Wiesz, co powstanie i ile zapłacisz. Zapisujemy to w umowie.
-3. **Płatności etapami** — 40% / 40% / 20%. Nie wpłacasz całej kwoty na początku.
-4. **Kod źródłowy i prawa do produktu** — Po zakończeniu i rozliczeniu otrzymujesz kod źródłowy oraz prawa do utworów powstałych w ramach realizacji, w zakresie określonym w umowie. Masz także 3 miesiące gwarancji technicznej.
-
-Pełne zasady współpracy: https://www.karolmodelski.pl/oferta/#bezpieczenstwo
-
----
-
-## 08 · Najczęstsze pytania (#faq)
-
-Pełne FAQ z 29 pytaniami: https://www.karolmodelski.pl/faq/
-
-### Masz wątpliwości?
-
-Cztery pytania, które słyszę najczęściej przed decyzją.
-
-**Czy po czterech tygodniach dostanę coś, co naprawdę działa?**
-Tak. Celem czterech tygodni prac jest pierwsza działająca wersja aplikacji w uzgodnionym zakresie, którą możesz uruchomić w przeglądarce i samodzielnie sprawdzić.
-
-To nie tylko projekt graficzny. Cały proces, razem z odbiorem i wymaganymi poprawkami, trwa zwykle 6–8 tygodni.
-
-**Skąd mam wiedzieć, czy mój pomysł da się zrealizować za 29 500 zł?**
-Podczas pierwszej rozmowy wstępnie ocenimy, czy Twój pomysł może pasować do tego pakietu.
-
-Nie każdą aplikację da się zbudować za 29 500 zł. Porozmawiamy o najważniejszych funkcjach i sprawdzimy, czy można zacząć od mniejszej wersji.
-
-Jeżeli do określenia zakresu potrzebna będzie dokładniejsza analiza, wyjaśnię Ci to przed podjęciem decyzji o współpracy.
-
-**Mam pomysł, ale boję się, że ktoś go wykorzysta. Czy możemy najpierw podpisać NDA?**
-Tak. Możemy podpisać umowę o zachowaniu poufności, zanim opowiesz mi o szczegółach rozwiązania.
-
-Nie musisz również ujawniać poufnych informacji w formularzu rezerwacji rozmowy.
-
-**Czy aplikację będzie można później rozwijać?**
-Tak. Pierwsza wersja ma być podstawą do dalszego rozwoju.
-
-Po zakończeniu i rozliczeniu projektu otrzymasz kod źródłowy oraz prawa do produktu w zakresie określonym w umowie. Kolejne funkcje możesz realizować ze mną albo z innym wykonawcą, z uwzględnieniem odpowiednich licencji.
-
-Wszystkie pytania: https://www.karolmodelski.pl/faq/ — koszty, etapy realizacji i bezpieczeństwo pomysłu.
-
----
-
-## 09 · Wiedza
-
-### Zanim zaczniesz budować aplikację.
-
-Wszystkie artykuły: https://www.karolmodelski.pl/wiedza/
-
-- [Masz pomysł na aplikację? Od czego zacząć?](https://www.karolmodelski.pl/wiedza/masz-pomysl-na-aplikacje-od-czego-zaczac/) — Jeden z moich klientów przyszedł do mnie z pomysłem, który rozwijał przez prawie 30 lat. A ja zaproponowałem, żebyśmy nie budowali od razu całej aplikacji. Duża wizja nie wymaga dużego pierwszego kroku — wymaga właściwego pierwszego kroku.
-- [Ile kosztuje stworzenie aplikacji w 2026 roku?](https://www.karolmodelski.pl/wiedza/ile-kosztuje-stworzenie-aplikacji-2026/) — Największe oszczędności przy tworzeniu aplikacji mogą powstać jeszcze przed napisaniem pierwszej linijki kodu. Konkretne widełki na 2026 rok i moje podejście do planowania budżetu.
-- [Jak zabezpieczyć pomysł na aplikację przed kradzieżą?](https://www.karolmodelski.pl/wiedza/jak-zabezpieczyc-pomysl-na-aplikacje/) — Co chroni prawo, jak działa NDA i o co zadbać w umowie z programistą.
-
----
-
-## 10 · Kontakt (#kontakt)
-
-### Twój pomysł nie musi zostać pomysłem.
-
-Opowiesz mi o nim własnymi słowami. W 20 minut sprawdzimy, czy pierwsza wersja pasuje do pakietu.
-
-**Wezwanie do działania:** Umów bezpłatną rozmowę → https://www.karolmodelski.pl/rozmowa/
-
-20 minut · Online · Bez zobowiązań.
-
-Wolisz napisać? kontakt@karolmodelski.pl
-
-Nie musisz przygotowywać dokumentacji. Jeśli zależy Ci na poufności, możemy najpierw podpisać NDA.
-
----
-
-## Realizacje
-
-Przegląd realizacji: https://www.karolmodelski.pl/realizacje/ — krótka prezentacja projektu, najważniejsze rezultaty pierwszej wersji i link do pełnej historii. Szczegółowe studium przypadku: https://www.karolmodelski.pl/realizacje/numerabble/ — decyzja o mniejszym zakresie, dopracowanie zasad gry z zespołem, cztery tygodnie prac, testy i poprawki, pierwsze reakcje graczy, analityka, propozycje usprawnień strony produktu i wnioski.
-
-### Numerabble — pierwsza grywalna wersja gry liczbowej
-
-Pomysłodawca rozwijał koncept gry matematycznej od prawie 30 lat. Wizja obejmowała rozgrywki z ludźmi przez internet, rankingi, turnieje, różne poziomy trudności, rywalizację ze sztuczną inteligencją i wykorzystanie gry w szkołach. Pierwszy etap zrealizowano w 4 tygodniach zaplanowanych prac: powstała plansza z polami premiowymi, mechanizm sprawdzania zasad i naliczania punktów, przeciwnik komputerowy, obsługa na komputerze i telefonie, strona produktu w wersji polskiej i angielskiej oraz narzędzia do obserwowania zachowań graczy. Po wdrożeniu poprawiono m.in. rozmiary elementów na telefonie, czytelność punktacji, logikę ruchów komputera i naliczanie bonusów. Konta graczy, rozgrywki online, rankingi, turnieje i dodatkowe poziomy trudności pozostały poza pierwszym zakresem. To nie pełna realizacja wizji ani potwierdzony sukces rynkowy — produkt można uruchomić, rozegrać partię i pokazać innym.
-
-Pełne studium realizacji: https://www.karolmodelski.pl/realizacje/numerabble/
-
----
-
-## Kontakt i profile
+Buduję biznesy technologiczne. Pokazuję, jak robię to od środka. Od programowania i tworzenia produktów cyfrowych po marketing, sprzedaż i organizację własnego biznesu. Dzielę się doświadczeniami, eksperymentami i wnioskami z tej drogi.
 
 - Strona: https://www.karolmodelski.pl
 - E-mail: kontakt@karolmodelski.pl
@@ -259,20 +13,85 @@ Pełne studium realizacji: https://www.karolmodelski.pl/realizacje/numerabble/
 - Wizytówka Google: https://g.page/r/CZSVfAGtTiIzEBM
 - NIP: 6112800950
 
-## Bezpieczeństwo i zasady
+---
 
-- **Poufność:** Umowę o zachowaniu poufności możemy podpisać jeszcze przed szczegółową rozmową o pomyśle.
-- **Prawa autorskie i licencje:** Cały kod i 100% majątkowych praw autorskich w uzgodnionym zakresie przechodzi na Ciebie. Przed przekazaniem produktu określamy prawa do stworzonego kodu i zasady korzystania z wykorzystywanych komponentów zewnętrznych; otrzymasz informacje o istotnych licencjach i warunkach używania rozwiązania, zgodnie z umową.
-- **Bezpieczeństwo finansowe:** Płatność w 3 częściach (40/40/20) · Stała cena za uzgodniony zakres · Faktury VAT. Ewentualne koszty zewnętrzne (domena, serwery, usługi) omawiamy przed startem.
-- **Gwarancja techniczna:** 3 miesiące gwarancji – błędy i usterki w uzgodnionym zakresie usuwamy bez dodatkowych opłat, na zasadach określonych w umowie.
-- **Model partnerski:** realizowany jest maksymalnie jeden projekt miesięcznie.
+## 00 · Wstęp
 
-## Cennik
+### Buduję biznesy technologiczne. Pokazuję, jak robię to od środka.
 
-Pełny cennik dla agentów AI: https://www.karolmodelski.pl/pricing.md
+Od programowania i tworzenia produktów cyfrowych po marketing, sprzedaż i organizację własnego biznesu. Dzielę się doświadczeniami, eksperymentami i wnioskami z tej drogi.
 
-Strona oferty z zakresem, harmonogramem, płatnościami i FAQ: https://www.karolmodelski.pl/oferta/
+**Wezwania do działania:** Dołącz do Dziennika Foundera → https://www.karolmodelski.pl/newsletter/ · Poznaj moje przedsięwzięcia → https://www.karolmodelski.pl/moje-biznesy/
 
-Cena pakietu: **29 500 zł brutto** (stała kwota, bez rozliczania za godziny, bez ukrytych kosztów), płatna w 3 częściach (40% / 40% / 20%). Zakres: pierwsza działająca wersja w 4 tygodnie, pełny odbiór z poprawkami zwykle 6–8 tygodni.
+---
 
-© 2026 Karol Modelski · wszelkie prawa zastrzeżone.
+## 01 · Punkt wyjścia (#biznes)
+
+### Dobry produkt to dopiero początek
+
+Technologia pozwala stworzyć rozwiązanie. Biznes wymaga jeszcze zrozumienia klienta, dotarcia do niego, sprzedaży i dostarczenia wartości w sposób, który można powtarzać.
+
+Właśnie tego uczę się w praktyce, rozwijając działalność technologiczną. Chcę lepiej rozumieć cały proces — od wyboru problemu po podpisanie umowy i dalszą współpracę z klientem.
+
+---
+
+## 02 · Projekty (#projekty)
+
+### Co aktualnie buduję?
+
+#### Studio produktów cyfrowych
+
+Razem z zespołem rozwijam przedsięwzięcie, które pomaga zamieniać pomysły na działające produkty cyfrowe. Pracuję nad rozwojem biznesu, marketingiem, sprzedażą i relacjami z klientami.
+
+**Wezwanie do działania:** Poznaj przedsięwzięcia → https://www.karolmodelski.pl/moje-biznesy/
+
+#### Growth Lab
+
+Moje laboratorium eksperymentów biznesowych. Testuję kampanie Meta Ads, dopracowuję ofertę i uczę się mierzyć drogę od zgłoszenia do umowy. Wiele czynności wykonuję jeszcze ręcznie — chcę zrozumieć proces, zanim zacznę go automatyzować.
+
+**Wezwanie do działania:** Poznaj Growth Lab → https://www.karolmodelski.pl/growth-lab/
+
+#### Dziennik Foundera
+
+Newsletter o budowaniu firmy, rozwijaniu kompetencji i podejmowaniu decyzji biznesowych. Dzielę się tym, czego się uczę, zamiast przedstawiać każdą hipotezę jako gotową receptę.
+
+**Wezwanie do działania:** Dołącz do newslettera → https://www.karolmodelski.pl/newsletter/
+
+---
+
+## 03 · Tematy (#tematy)
+
+### O czym piszę?
+
+- Budowanie biznesu: wybór niszy, oferta, organizacja pracy i rentowność.
+- Marketing i sprzedaż: Meta Ads, komunikacja wartości, rozmowy z klientami i follow-up.
+- Produkty cyfrowe: walidacja, priorytety, decyzje produktowe.
+- Technologia i AI: narzędzia, które mogą ograniczyć powtarzalną pracę.
+
+**Wezwania do działania:** Przeglądaj wiedzę → https://www.karolmodelski.pl/wiedza/ · Zobacz eksperymenty → https://www.karolmodelski.pl/eksperymenty/
+
+---
+
+> Nie z perspektywy człowieka, który zna wszystkie odpowiedzi, ale przedsiębiorcy, który szuka ich w praktyce.
+
+— Karol Modelski, Dziennik Foundera
+
+---
+
+## 04 · O mnie (#o-mnie)
+
+### Cześć, jestem Karol
+
+Wywodzę się z inżynierii oprogramowania. Budując własną działalność, zacząłem poznawać również świat sprzedaży, marketingu i przedsiębiorczości. Łączenie tych kompetencji jest kierunkiem, w którym chcę się rozwijać.
+
+**Wezwanie do działania:** Poznaj moją historię → https://www.karolmodelski.pl/o-mnie/
+
+---
+
+## 05 · Newsletter (#newsletter)
+
+### Budujmy wiedzę na doświadczeniu
+
+Jeśli interesuje Cię przedsiębiorczość technologiczna, dołącz do Dziennika Foundera. Chcę dzielić się konkretnymi pytaniami, decyzjami i wnioskami — również wtedy, gdy coś nie wychodzi.
+
+**Wezwanie do działania:** Zapisz się bezpłatnie → https://www.karolmodelski.pl/newsletter/

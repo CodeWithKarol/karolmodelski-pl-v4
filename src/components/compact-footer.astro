@@ -2,20 +2,21 @@
 import { ArrowRight, Mail, MessageCircle } from "lucide-react"
 
 const pageLinks = [
-  { label: "Oferta", href: "/oferta/" },
-  { label: "Jak pracuję", href: "/jak-pracuje/" },
-  { label: "Realizacje", href: "/realizacje/" },
-  { label: "FAQ", href: "/faq/" },
+  { label: "Growth Lab", href: "/growth-lab/" },
+  { label: "Eksperymenty", href: "/eksperymenty/" },
   { label: "Wiedza", href: "/wiedza/" },
-  { label: "O mnie", href: "/o-mnie/" },
+  { label: "Moje przedsięwzięcia", href: "/moje-biznesy/" },
+  { label: "Jak pracuję", href: "/jak-pracuje/" },
+  { label: "FAQ", href: "/faq/" },
+  { label: "Kontakt", href: "/kontakt/" },
+  { label: "Newsletter", href: "/newsletter/" },
 ]
 
-const principles = [
-  "NDA przed szczegółową rozmową",
-  "Stała cena za uzgodniony zakres",
-  "Płatności 40% / 40% / 20%",
-  "Kod i prawa w zakresie określonym w umowie",
-  "3 miesiące gwarancji technicznej",
+const topics = [
+  "Budowanie biznesu",
+  "Marketing i sprzedaż",
+  "Produkty cyfrowe",
+  "Technologia i AI",
 ]
 ---
 
@@ -25,7 +26,7 @@ const principles = [
       <div class="lg:col-span-4">
         <img
           src="/logo-compact-on-dark.svg"
-          alt="Karol Modelski — Consulting Technologiczny"
+          alt="Karol Modelski"
           width="865"
           height="152"
           class="h-9 w-auto dark:hidden"
@@ -39,14 +40,14 @@ const principles = [
           class="hidden h-9 w-auto dark:block"
         />
         <p class="mt-4 max-w-xs text-sm leading-relaxed text-paper/70">
-          Zamieniam pomysły w działające aplikacje — od zakresu po przekazanie
-          kodu i praw.
+          Buduję biznesy technologiczne i pokazuję, jak robię to od środka —
+          produkt, marketing, sprzedaż i organizacja własnego biznesu.
         </p>
         <a
-          href="/rozmowa/"
+          href="/newsletter/"
           class="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper underline decoration-paper/25 underline-offset-4 transition-colors hover:decoration-signal"
         >
-          Umów bezpłatną rozmowę
+          Dołącz do Dziennika Foundera
           <ArrowRight className="size-4" aria-hidden="true" />
         </a>
       </div>
@@ -117,15 +118,10 @@ const principles = [
     </div>
 
     <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-1 border-t border-paper/15 pt-5 font-mono text-[11px] leading-relaxed tracking-[0.12em] text-paper/60 uppercase">
-      {principles.map((principle) => (
-        <li>{principle}</li>
+      {topics.map((topic) => (
+        <li>{topic}</li>
       ))}
     </ul>
-
-    <p class="mt-3 max-w-2xl text-xs leading-relaxed text-paper/60">
-      Faktury VAT. Koszty zewnętrzne (domena, serwery, usługi) i licencje
-      komponentów zewnętrznych ustalamy osobno.
-    </p>
 
     <div class="mt-6 flex flex-col gap-2 border-t border-paper/15 pt-5 font-mono text-xs text-paper/70 sm:flex-row sm:items-center sm:justify-between">
       <p>© 2026 Karol Modelski · Wszelkie prawa zastrzeżone.</p>

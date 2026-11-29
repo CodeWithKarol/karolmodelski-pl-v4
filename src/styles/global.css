@@ -62,17 +62,17 @@
 :root {
   color-scheme: light;
   /* Paleta marki (identity board) */
-  --paper: #f7f5f2; /* Tło */
-  --ink: #141414; /* Tekst główny */
-  --ink-soft: #6a6a6a; /* Tekst pomocniczy */
-  --line: #e7e2dc; /* Obramowanie */
-  --signal: #c75b3b; /* Akcent główny */
+  --paper: #f5f3f0; /* Tło */
+  --ink: #151515; /* Tekst główny */
+  --ink-soft: #6a655f; /* Tekst pomocniczy */
+  --line: #d9d3ca; /* Obramowanie / linie techniczne */
+  --signal: #cb5935; /* Akcent główny */
   --signal-ink: #7a4a43; /* Akcent dodatkowy – tekst akcentowy */
   --signal-bright: #e08a6c; /* Rozjaśnienie akcentu – na ciemne tła */
   --danger: oklch(0.55 0.19 27);
   --positive: oklch(0.5 0.09 155);
-  --surface-muted: #f1ece6; /* Tło stonowane */
-  --footer-bg: #0f0d0b; /* Stopka – odrobinę ciemniejsza niż sekcja kontaktu */
+  --surface-muted: #efeae2; /* Tło stonowane (piasek) */
+  --footer-bg: #100e0c; /* Stopka – odrobinę ciemniejsza niż sekcja kontaktu */
 
   --background: var(--paper);
   --foreground: var(--ink);
@@ -82,27 +82,27 @@
   --popover-foreground: var(--ink);
   --primary: var(--ink);
   --primary-foreground: var(--paper);
-  --secondary: #f1ece6;
+  --secondary: #efeae2;
   --secondary-foreground: var(--ink);
-  --muted: #f1ece6;
+  --muted: #efeae2;
   --muted-foreground: var(--ink-soft);
-  --accent: #f3e8e0;
+  --accent: #f2e6df;
   --accent-foreground: var(--ink);
   --destructive: var(--danger);
   --border: var(--line);
   --input: var(--line);
   --ring: var(--signal);
-  --chart-1: #c75b3b;
+  --chart-1: #cb5935;
   --chart-2: #7a4a43;
   --chart-3: #6a6a6a;
   --chart-4: #e08a6c;
-  --chart-5: #141414;
+  --chart-5: #151515;
   --radius: 0.5rem;
   --sidebar: var(--paper);
   --sidebar-foreground: var(--ink);
   --sidebar-primary: var(--ink);
   --sidebar-primary-foreground: var(--paper);
-  --sidebar-accent: #f1ece6;
+  --sidebar-accent: #efeae2;
   --sidebar-accent-foreground: var(--ink);
   --sidebar-border: var(--line);
   --sidebar-ring: var(--signal);
@@ -112,10 +112,10 @@
   color-scheme: dark;
   /* Wariant ciemny wyprowadzony z palety marki (board nie definiuje dark) */
   --paper: #161310;
-  --ink: #f7f5f2;
+  --ink: #f5f3f0;
   --footer-bg: #f0ede8;
   --ink-soft: #a39c92;
-  --line: #322b25;
+  --line: #3a322b;
   --signal: #d9714e;
   --signal-ink: #e4a48a;
   --signal-bright: #f0b79e;
@@ -207,17 +207,21 @@
   background-size: 4px 4px;
 }
 
-/* Scroll reveal (progressive enhancement — JS adds .will-reveal) */
+/* Scroll reveal (progressive enhancement — JS adds .will-reveal)
+   Celowo bez opacity: treść musi pozostać widoczna także wtedy, gdy
+   IntersectionObserver nie ma okazji zadziałać (zrzut pełnostronicowy,
+   druk, bardzo wysoki viewport). Animujemy wyłącznie przesunięcie. */
 .will-reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.6s ease,
-    transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: translateY(14px);
+  transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .will-reveal.is-visible {
-  opacity: 1;
   transform: none;
+}
+@media print {
+  .will-reveal {
+    transform: none;
+  }
 }
 
 /* Delikatny hover na wierszach list w sekcjach */
@@ -287,6 +291,145 @@ main section li:hover {
   color: color-mix(in oklch, var(--paper) 78%, transparent);
 }
 
+/* ---------------------------------------------------------------
+   Skala edytorska
+   „Founder Editorial × Engineering Aesthetic”: duże, ciasno zestawione
+   nagłówki, techniczna etykieta mono i wyraźna hierarchia zamiast
+   kilku akapitów o tej samej wadze wizualnej.
+   --------------------------------------------------------------- */
+.display-1 {
+  max-width: 20ch;
+  font-family: var(--font-heading);
+  font-size: clamp(2.75rem, 1.15rem + 4.6vw, 4.25rem);
+  line-height: 0.98;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.display-2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 1.2rem + 2.7vw, 3.25rem);
+  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.statement-quote {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 1.1rem + 3.1vw, 3.75rem);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.display-3 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.375rem, 1.05rem + 1vw, 1.875rem);
+  line-height: 1.18;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.eyebrow::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  flex-shrink: 0;
+  background: var(--signal);
+}
+.on-ink .eyebrow {
+  color: color-mix(in oklch, var(--paper) 62%, transparent);
+}
+
+/* Etykieta techniczna – bez kreski, do adnotacji przy ilustracjach */
+.tag-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Siatka techniczna pod ilustracje i diagramy */
+.tech-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklch, var(--line) 55%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklch, var(--line) 55%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+  background-position: center;
+}
+
+/* Ta sama siatka na ciemnym tle. Linie są zawsze jaśniejsze od tła,
+   więc w motywie jasnym biorą kolor papieru, a w ciemnym — atramentu. */
+.tech-grid-dark {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklch, var(--paper) 12%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklch, var(--paper) 12%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+  background-position: center;
+}
+
+.dark .tech-grid-dark {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklch, var(--ink) 12%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklch, var(--ink) 12%, transparent) 1px,
+      transparent 1px
+    );
+}
+
+/* Krótszy rytm sekcji – do bloków, które mają czytać się jako
+   jeden ciąg z sąsiednią sekcją (oddzielone tylko linią). */
+.section-y-tight {
+  padding-block: 2.5rem;
+}
+@media (min-width: 40rem) {
+  .section-y-tight {
+    padding-block: 3.5rem;
+  }
+}
+@media (min-width: 64rem) {
+  .section-y-tight {
+    padding-block: 5rem;
+  }
+}
+
 /* Zakotwiczenia nie chowają się pod sticky railem */
 section[id],
 [id="konsultacja"] {
@@ -350,14 +493,14 @@ html {
 /* Sekcje, które mają pozostać ciemne również w trybie ciemnym */
 .force-dark {
   color-scheme: dark;
-  --paper: #f7f5f2;
-  --ink: #141414;
-  --ink-soft: #6a6a6a;
-  --line: #e7e2dc;
-  --signal: #c75b3b;
+  --paper: #f5f3f0;
+  --ink: #151515;
+  --ink-soft: #6a655f;
+  --line: #d9d3ca;
+  --signal: #cb5935;
   --signal-ink: #7a4a43;
   --signal-bright: #e08a6c;
-  --surface-muted: #f1ece6;
+  --surface-muted: #efeae2;
 }
 .dark .force-dark {
   --signal-bright: #e08a6c;
@@ -366,15 +509,15 @@ html {
 /* Mockup produktu zawsze w jasnej palecie (to „zrzut ekranu”), nawet w trybie ciemnym */
 .force-light {
   color: var(--ink);
-  --paper: #f7f5f2;
-  --ink: #141414;
-  --ink-soft: #6a6a6a;
-  --line: #e7e2dc;
-  --signal: #c75b3b;
+  --paper: #f5f3f0;
+  --ink: #151515;
+  --ink-soft: #6a655f;
+  --line: #d9d3ca;
+  --signal: #cb5935;
   --signal-ink: #7a4a43;
   --signal-bright: #e08a6c;
   --positive: oklch(0.45 0.1 155);
-  --surface-muted: #f1ece6;
+  --surface-muted: #efeae2;
 }
 
 #mobile-cta {
@@ -680,6 +823,107 @@ footer a:focus-visible {
   .article-body h3 {
     font-size: 1.375rem;
   }
+}
+
+/* ---------------------------------------------------------------
+   MailerLite — dopasowanie osadzonego formularza do siatki strony
+   Panel generuje własny szkielet (wyśrodkowana kolumna 400 px,
+   tło #F1ECE6, padding 20 px). Zerujemy go, żeby etykieta „Zapis”,
+   nagłówek i pola startowały z jednej linii.
+   --------------------------------------------------------------- */
+.newsletter-embed .ml-form-embedContainer {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+.newsletter-embed .ml-form-embedWrapper,
+.newsletter-embed .ml-form-embedWrapper.embedForm {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+}
+
+.newsletter-embed .ml-form-embedBody,
+.newsletter-embed .ml-form-successBody {
+  padding: 0 !important;
+}
+
+.newsletter-embed .ml-form-embedContent {
+  margin: 0 0 1.25rem !important;
+}
+
+.newsletter-embed .ml-form-embedContent h4,
+.newsletter-embed .ml-form-successContent h4 {
+  margin: 0 0 0.5rem !important;
+  color: var(--ink) !important;
+  font-family: var(--font-heading) !important;
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem) !important;
+  line-height: 1.25 !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+}
+
+.newsletter-embed .ml-form-embedContent p,
+.newsletter-embed .ml-form-successContent p {
+  margin: 0 !important;
+  color: var(--ink-soft) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.9375rem !important;
+  line-height: 1.6 !important;
+}
+
+.newsletter-embed .ml-field-group label {
+  margin-bottom: 0.35rem !important;
+  color: var(--ink) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.8125rem !important;
+}
+
+.newsletter-embed .ml-form-fieldRow {
+  margin: 0 0 0.875rem !important;
+}
+
+.newsletter-embed .ml-form-embedPermissions {
+  margin: 0 0 1rem !important;
+}
+
+.newsletter-embed .ml-form-embedPermissions .label-description {
+  color: var(--ink) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.75rem !important;
+  line-height: 1.5 !important;
+}
+
+.newsletter-embed .ml-form-embedPermissions .description {
+  margin-top: 0.35rem !important;
+  color: var(--ink-soft) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.75rem !important;
+  font-style: normal !important;
+  line-height: 1.55 !important;
+}
+
+.newsletter-embed .ml-form-embedMailerLite-GDPR {
+  padding-bottom: 1rem !important;
+}
+
+.newsletter-embed .ml-form-embedMailerLite-GDPR p {
+  color: var(--ink-soft) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.6875rem !important;
+  line-height: 1.6 !important;
+}
+
+.newsletter-embed .ml-form-recaptcha {
+  margin-bottom: 1rem !important;
+}
+
+.newsletter-embed .ml-form-embedSubmit {
+  margin: 0 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Astro + React island + shadcn/ui site. Node `>=22.12.0`, ESM (`"type": "module"`).
+Astro + shadcn/ui site (personal brand of Karol Modelski: tech entrepreneurship, Growth Lab experiments, Dziennik Foundera newsletter). Node `>=22.12.0`, ESM (`"type": "module"`).
 
 ## Commands
 
@@ -13,37 +13,42 @@ Astro + React island + shadcn/ui site. Node `>=22.12.0`, ESM (`"type": "module"`
 
 No test runner is configured. `.astro/` is generated (gitignored) — run `npx astro sync` if `astro check` complains about missing types.
 
+Canonical user-facing copy lives in the numbered drafts at the repo root (`01-strona-glowna.md` … `10-moje-biznesy.md`, one per page; V3 rollout complete). `00-notatki-wdrozeniowe.md` holds the V3 strategy notes and URL map — internal, never publish it or its integration comments. When copy and code disagree, the draft is the source of truth.
+
 ## Stack quirks (easy to get wrong)
 
-- **Astro-first, not a SPA.** Pages live in `src/pages/*.astro`; layout is `src/layouts/main.astro`. React components are server-rendered by default and only hydrate when given a `client:*` directive in the `.astro` file (see `client:load` on `<Button>` in `src/pages/index.astro`). Never assume React interactivity works without one.
-- **shadcn uses Base UI, not Radix.** `components.json` style is `base-nova`; primitives come from `@base-ui/react` (e.g. `src/components/ui/button.tsx` imports `@base-ui/react/button`). Add components with `npx shadcn@latest add <name>`; they land in `src/components/ui/`. Do not introduce Radix packages.
+- **Astro-first, not a SPA.** Pages live in `src/pages/*.astro`; layout is `src/layouts/main.astro`. React components only hydrate when given a `client:*` directive — the site currently has none; interactivity is native (`<details>` accordions in FAQ) or inline `<script is:inline>` (reveal/GTM/pixel scripts in the layout). The GTM/Pixel calendly-click listeners in `main.astro` are dormant — no Calendly links on the site since V3.
+- **shadcn uses Base UI, not Radix.** `components.json` style is `base-nova`; primitives come from `@base-ui/react`. Add components with `npx shadcn@latest add <name>`; they land in `src/components/ui/`. Do not introduce Radix packages. Most pages use `buttonVariants()` as a class helper, not as an island.
 - **Tailwind v4, CSS-first.** No `tailwind.config.*`. Theme tokens/`@theme` and design variables live in `src/styles/global.css`. The Vite plugin is wired in `astro.config.mjs`.
 - **`cn` is the `cn` npm package** (compiled clsx + tailwind-merge replacement), not `clsx`/`tailwind-merge`. It's re-exported from `@/lib/utils`; shadcn components may import it directly from `"cn"`.
 - **Path alias** `@/*` → `src/*` (defined in `tsconfig.json`; resolved by Astro/Vite).
+- **`wiedza` content collection is empty by design.** Articles are Markdown in `src/content/wiedza/` (schema: `src/content.config.ts`); categories in `src/data/wiedza.ts` (`WIEDZA_CATEGORY_IDS`: budowanie-firmy, marketing-i-sprzedaz, produkty-cyfrowe, ai-i-automatyzacja, skill-stacking), thumbnails mapped by slug in `src/data/wiedza-images.ts`. `/wiedza/` renders its article grid only when the collection is non-empty — the page copy itself is static (draft `07`); don't re-add the old app-building articles.
+- **MailerLite:** account/form ids in `src/data/mailing.ts`; the embed is `src/components/newsletter-signup.astro` on `/newsletter/`. The form's visible text (heading, consent, success message) lives in the MailerLite panel, not in code — keep it in sync with `09-newsletter.md`. The contact page (`/kontakt/`) uses e-mail/WhatsApp links; the form spec in draft `08` is not yet integrated.
+- **Old URLs:** deletions/renames need 301s in `vercel.json` `redirects`. V2→V3 renames already in place: `/oferta/` → `/growth-lab/`, `/realizacje/` → `/eksperymenty/`, `/rozmowa/` (+ `/rozmowa/potwierdzenie`) → `/kontakt/`. Legacy: old `/wiedza/*` articles → `/wiedza/`, `/checklista` → `/newsletter/`. Per `00-notatki`, old app-offer URLs go to `/`, not to Growth Lab.
 
 ## Conventions
 
 - Prettier: no semicolons, double quotes, 2-space, width 80, Astro + Tailwind class-sorting plugins (`tailwindStylesheet: src/styles/global.css`, sorts `cn`/`cva` args).
 - ESLint is flat config (`eslint.config.js`) and covers only `.ts`/`.tsx`; `.astro` files are not linted.
 - `opencode.json` wires two MCP servers: Astro docs and shadcn — prefer them for framework/component API questions.
+- Page sections share a design language: `shell` / `section-y`, `SectionHeading` with numbered eyebrows (`00 · Wstęp` … `05 · Newsletter` on the homepage), alternating `bg-paper` / `bg-surface-muted` / dark `bg-ink` blocks, breadcrumbs + sticky in-page nav on subpages.
 
 ## Copy changes — consistency check (required)
 
 After ANY change to user-facing copy, re-check every place that repeats it. Do not stop at the visible section:
 
-- `src/layouts/main.astro` — `<title>`, default `description`, Open Graph/Twitter meta and JSON-LD (`WebPage`, `Organization`, `Person`, `Service`/`Offer` with price + `priceValidUntil`, `FAQPage`).
-- `src/data/faq.ts` — single source for both the FAQ accordion and `FAQPage` schema.
-- `public/llms.txt` — short AI summary of the offer.
-- `public/llms-full.txt` — full text mirror of the homepage; keep it in sync section by section (`## 00 · Wstęp` = HERO, headings/CTA/stats table).
-- `public/pricing.md` — price, timeline, scope, payment split, guarantee, NDA.
-- `public/og-image.png` — text baked into the social preview image (regenerate the asset if the claim changes).
-- Other pages/sections that repeat the claim: `src/pages/404.astro`, footer, contact section, nav/mobile CTA labels.
+- `src/layouts/main.astro` — default `<title>`/`description`, Open Graph/Twitter meta, `og:image:alt` and JSON-LD graph (`WebPage`, `Organization`, `Person`, `WebSite`; pages add `BreadcrumbList`/`FAQPage` via the `jsonLd` prop). No `Service`/`Offer` schema since V3.
+- `src/pages/faq.astro` + `src/data/faq-page.ts` — single source for the `/faq/` page and its `FAQPage` schema (9 questions in 4 categories; the `questions:` count in the page's inline GTM script is hardcoded and must be updated together).
+- `public/llms.txt` — short AI summary + per-page resource lines.
+- `public/llms-full.txt` — full text mirror of the homepage; keep it in sync section by section (`## 00 · Wstęp` = HERO … `## 05 · Newsletter`).
+- `public/og-image.png` — text baked into the social preview image; regenerate with `tools/og-image.html` (render command in its header comment), then rebuild.
+- Other places that repeat claims: `src/pages/404.astro`, `src/components/compact-footer.astro` (site-wide topic chips + tagline), `src/components/site-footer.astro`, nav/mobile CTA labels, `vercel.json` redirect targets.
 
 Hard rules:
 
-- Numbers (price, 4 weeks, 6–8 weeks, 3-month guarantee, payment split) must match everywhere, including schema `price` and `priceValidUntil`.
+- V3 has no pricing anywhere. Do not reintroduce "7 900 zł", "2 900 / 4 900 zł", the 30-day implementation promise, "bezpłatna 30-minutowa rozmowa"/Calendly CTAs, or `pricing.md`.
+- Positioning: personal brand of a tech entrepreneur. Growth Lab is an experimental project — not an agency, not a ready implementation service, and it explicitly does not take growth implementation orders. No guarantees of leads/revenue; no numbers, opinions, dates or finished-test statuses without verification (per `00-notatki`).
 - Keep the meta description ≤ ~160 characters; changes to it also change the `WebPage` JSON-LD description.
-- Audience and CTA wording must not contradict `llms*.txt`, `pricing.md` or schema `audience`/`description`. Use "umowa o poufności / NDA" consistently.
-- `dist/` is generated — never edit it. Rebuild (`npm run build`) and, when JSON-LD changed, verify the emitted schema in `dist/index.html`.
+- Audience and CTA wording must not contradict `llms*.txt` or schema `description`/`knowsAbout`.
+- `dist/` is generated — never edit it. Astro keeps HTML comments in the build, so integration comments (e.g. `<!-- INTEGRACJA: … -->`) must never be added to page sources. Rebuild (`npm run build`) and, when JSON-LD changed, verify the emitted schema in `dist/index.html`.
 - When reporting back, state explicitly which files were checked and updated, and which were checked and left unchanged.
-

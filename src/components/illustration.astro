@@ -1,0 +1,71 @@
+---
+/**
+ * Ilustracja z systemu KM-Illustrations (12 motywów × wersja light/dark).
+ * Pliki źródłowe: `public/illustrations/{light,dark}` (420 × 300, przezroczyste).
+ *
+ * Motywy: 01-build, 02-product, 03-growth, 04-experiment, 05-distribution,
+ * 06-sales, 07-measure, 08-iterate, 09-knowledge, 10-journal,
+ * 11-skill-stack, 12-future.
+ *
+ * `tone`:
+ * - "auto"    — wersja zgodna z motywem strony,
+ * - "inverse" — odwrócona, dla sekcji `on-ink` (ciemna karta na jasnej
+ *               stronie i jasna karta w trybie ciemnym).
+ */
+interface Props {
+  /** Nazwa pliku bez rozszerzenia, np. "01-build" albo "10-journal". */
+  name: string
+  tone?: "auto" | "inverse" | "light" | "dark"
+  /** Opis tylko dla ilustracji znaczących; dekoracyjne zostawiamy puste. */
+  alt?: string
+  /** Hero ładuje się od razu, ilustracje w sekcjach dopiero przy przewijaniu. */
+  loading?: "eager" | "lazy"
+  class?: string
+}
+
+const {
+  name,
+  tone = "auto",
+  alt = "",
+  loading = "lazy",
+  class: className,
+} = Astro.props
+
+const forced = tone === "light" || tone === "dark" ? tone : null
+
+const lightVisible = forced
+  ? forced === "light"
+    ? ""
+    : "hidden"
+  : tone === "inverse"
+    ? "hidden dark:block"
+    : "dark:hidden"
+const darkVisible = forced
+  ? forced === "dark"
+    ? ""
+    : "hidden"
+  : tone === "inverse"
+    ? "dark:hidden"
+    : "hidden dark:block"
+---
+
+<span class:list={["block", className]}>
+  <img
+    src={`/illustrations/light/${name}.svg`}
+    alt={alt}
+    width="420"
+    height="300"
+    loading={loading}
+    decoding="async"
+    class:list={["h-auto w-full", lightVisible]}
+  />
+  <img
+    src={`/illustrations/dark/${name}.svg`}
+    alt={alt}
+    width="420"
+    height="300"
+    loading={loading}
+    decoding="async"
+    class:list={["h-auto w-full", darkVisible]}
+  />
+</span>

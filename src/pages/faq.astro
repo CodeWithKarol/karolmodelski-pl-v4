@@ -1,5 +1,6 @@
 ---
 import Layout from "@/layouts/main.astro"
+import PageHero from "@/components/page-hero.astro"
 import SiteHeader from "@/components/site-header.astro"
 import CompactFooter from "@/components/compact-footer.astro"
 import FaqSearch from "@/components/faq/faq-search.astro"
@@ -7,18 +8,16 @@ import FaqAccordion from "@/components/faq/faq-accordion.astro"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { faqAll, faqCategories, faqHighlights } from "@/data/faq-page"
+import { pluralPl } from "@/lib/plural"
 import { ArrowRight } from "lucide-react"
 
 const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
 const pageURL = new URL("/faq/", siteURL).toString()
 const siteRoot = new URL("/", siteURL).toString()
 
-const metaTitle =
-  "FAQ – tworzenie aplikacji, cena, terminy i prawa | Karol Modelski"
+const metaTitle = "Najczęstsze pytania | Karol Modelski"
 const metaDescription =
-  "Ile kosztuje pierwsza wersja aplikacji? Co otrzymasz po 4 tygodniach? Jak działa NDA i przekazanie praw? Poznaj odpowiedzi o cenę, zakres i współpracę."
-
-const consultationUrl = "/rozmowa/"
+  "Dowiedz się, czym jest Growth Lab, o czym piszę i jak można się ze mną skontaktować."
 
 const normalize = (value: string) =>
   value
@@ -91,77 +90,44 @@ const breadcrumbSchema = {
   <SiteHeader variant="page" />
 
   <main id="main">
-    <section class="relative overflow-hidden bg-paper px-4 pt-6 pb-10 sm:px-6 sm:pt-8 sm:pb-12">
-      <div
-        aria-hidden="true"
-        class="grain pointer-events-none absolute inset-0 -z-10 opacity-60"
-      ></div>
+    <PageHero
+      breadcrumb="FAQ"
+      eyebrow="FAQ"
+      title="Najczęstsze pytania"
+      lede="Dowiedz się, czym jest Growth Lab, o czym piszę i jak można się ze mną skontaktować."
+      align="start"
+    >
+      <p class="tag-mono text-ink-soft">
+        {faqAll.length} {pluralPl(faqAll.length, "pytanie", "pytania", "pytań")}
+        {" · "}
+        {faqCategories.length}{" "}
+        {pluralPl(faqCategories.length, "kategoria", "kategorie", "kategorii")}
+      </p>
 
-      <div class="relative mx-auto max-w-[75rem]">
-        <nav aria-label="Ścieżka nawigacji">
-          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] tracking-[0.14em] text-ink-soft uppercase">
-            <li>
-              <a class="transition-colors hover:text-ink" href="/">
-                Strona główna
-              </a>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page">FAQ</li>
-          </ol>
-        </nav>
+      <div slot="aside">
+        <FaqSearch total={faqAll.length} categories={faqCategories.length} />
 
-        <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-          <div class="lg:col-span-7">
-            <p class="flex items-center gap-3 font-mono text-[11px] tracking-[0.18em] text-ink-soft uppercase">
-              <span class="h-px w-6 bg-signal"></span>
-              FAQ
-            </p>
-
-            <h1 class="mt-5 max-w-[18ch] font-heading text-[clamp(2.25rem,1.5rem+2.6vw,4rem)] leading-[1.04] font-semibold tracking-tight text-balance">
-              Masz pytania o stworzenie aplikacji?
-            </h1>
-
-            <p class="mt-5 max-w-[36rem] text-[17px] leading-[1.65] text-pretty text-ink sm:text-lg">
-              Znajdź odpowiedzi dotyczące kosztów, terminów, bezpieczeństwa
-              pomysłu i przebiegu współpracy.
-            </p>
-
-            <p class="mt-4 font-mono text-[11px] tracking-[0.14em] text-ink-soft uppercase">
-              29 pytań · 6 kategorii
-            </p>
-          </div>
-
-          <div class="lg:col-span-5 lg:pt-1">
-            <FaqSearch
-              total={faqAll.length}
-              categories={faqCategories.length}
-            />
-
-            <div class="mt-8 border-t border-line pt-5">
-              <p class="font-mono text-[10px] tracking-[0.16em] text-ink-soft uppercase">
-                Najczęstsze obawy
-              </p>
-              <ul class="mt-3">
-                {faqHighlights.map(({ question, target }) => (
-                  <li class="border-b border-line last:border-b-0">
-                    <a
-                      href={`#${target}`}
-                      class="group flex min-h-11 items-start justify-between gap-4 py-3 text-sm leading-relaxed text-pretty text-ink transition-colors hover:text-signal-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
-                    >
-                      {question}
-                      <ArrowRight
-                        className="mt-0.5 size-4 shrink-0 text-ink-soft transition-transform group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+        <div class="mt-8 border-t border-line pt-5">
+          <p class="tag-mono text-ink-soft">Najczęstsze obawy</p>
+          <ul class="mt-3">
+            {faqHighlights.map(({ question, target }) => (
+              <li class="border-b border-line last:border-b-0">
+                <a
+                  href={`#${target}`}
+                  class="group flex min-h-11 items-start justify-between gap-4 py-3 text-sm leading-relaxed text-pretty text-ink transition-colors hover:text-signal-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                >
+                  {question}
+                  <ArrowRight
+                    className="mt-0.5 size-4 shrink-0 text-ink-soft transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-    </section>
+    </PageHero>
 
     <section
       id="biblioteka"
@@ -179,7 +145,7 @@ const breadcrumbSchema = {
                   type="button"
                   data-faq-category="all"
                   aria-pressed="true"
-                  class="inline-flex min-h-9 items-center gap-2 rounded-full border border-line px-3 text-sm text-ink transition-colors aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper lg:w-full lg:justify-between lg:rounded-md lg:border-transparent lg:px-3 lg:py-2 lg:text-ink-soft lg:aria-pressed:border-transparent lg:aria-pressed:bg-secondary lg:aria-pressed:font-medium lg:aria-pressed:text-ink"
+                  class="inline-flex min-h-9 items-center gap-2 rounded-[4px] border border-line px-3 text-sm text-ink transition-colors hover:text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper lg:w-full lg:justify-between lg:rounded-[4px] lg:border-transparent lg:px-3 lg:py-2 lg:text-ink-soft lg:aria-pressed:border-transparent lg:aria-pressed:bg-paper lg:aria-pressed:font-medium lg:aria-pressed:text-ink"
                 >
                   Wszystkie
                   <span class="font-mono text-[10px] opacity-70">
@@ -191,7 +157,7 @@ const breadcrumbSchema = {
                     type="button"
                     data-faq-category={category.id}
                     aria-pressed="false"
-                    class="inline-flex min-h-9 items-center gap-2 rounded-full border border-line px-3 text-sm text-ink transition-colors aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper lg:w-full lg:justify-between lg:rounded-md lg:border-transparent lg:px-3 lg:py-2 lg:text-ink-soft lg:aria-pressed:border-transparent lg:aria-pressed:bg-secondary lg:aria-pressed:font-medium lg:aria-pressed:text-ink"
+                    class="inline-flex min-h-9 items-center gap-2 rounded-[4px] border border-line px-3 text-sm text-ink transition-colors hover:text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper lg:w-full lg:justify-between lg:rounded-[4px] lg:border-transparent lg:px-3 lg:py-2 lg:text-ink-soft lg:aria-pressed:border-transparent lg:aria-pressed:bg-paper lg:aria-pressed:font-medium lg:aria-pressed:text-ink"
                   >
                     {category.navLabel}
                     <span class="font-mono text-[10px] opacity-70">
@@ -243,36 +209,39 @@ const breadcrumbSchema = {
     </section>
 
     <section
-      id="kontakt"
-      class="on-ink border-t border-line bg-ink px-4 py-12 text-paper sm:px-6 sm:py-16"
+      id="newsletter"
+      class="force-dark on-ink border-t border-line bg-ink px-4 py-12 text-paper sm:px-6 sm:py-16"
     >
       <div class="mx-auto max-w-[75rem]">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-8">
-            <h2 class="max-w-2xl font-heading text-[clamp(1.875rem,1.3rem+2vw,3rem)] leading-[1.08] font-semibold tracking-tight text-balance">
-              Porozmawiajmy o Twoim pomyśle.
-            </h2>
-            <p class="mt-4 max-w-[38rem] text-[17px] leading-[1.65] text-pretty text-paper/75 sm:text-lg">
-              Nie każdą sytuację da się opisać w kilku zdaniach. Jeśli masz
-              pytanie dotyczące swojego projektu, możemy omówić je podczas
-              krótkiej rozmowy.
+            <p class="eyebrow">Newsletter</p>
+            <h2 class="display-2 mt-6">Dołącz do Dziennika Foundera.</h2>
+            <p class="mt-6 max-w-[38rem] text-lg leading-relaxed text-pretty text-paper/80 sm:text-xl">
+              Bezpłatny newsletter o budowaniu firmy, rozwijaniu kompetencji i
+              podejmowaniu decyzji biznesowych. Dzielę się w nim tym, czego uczę
+              się podczas rozwijania przedsięwzięć technologicznych.
             </p>
 
-            <a
-              href={consultationUrl}
-              data-faq-consultation
-              class={cn(
-                buttonVariants({ size: "lg" }),
-                "mt-6 h-auto min-h-12 w-full gap-2 rounded-[6px] bg-paper px-6 py-3 text-center text-base text-ink hover:bg-paper/85 sm:w-auto"
-              )}
-            >
-              Umów bezpłatną rozmowę
-              <ArrowRight aria-hidden="true" />
-            </a>
-
-            <p class="mt-4 text-sm leading-relaxed text-paper/60">
-              20 minut · Online · Bez zobowiązań
-            </p>
+            <div class="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+              <a
+                href="/newsletter/"
+                class={cn(
+                  buttonVariants({ size: "lg" }),
+                  "h-auto min-h-12 w-full gap-2 rounded-[6px] bg-paper px-6 py-3 text-center text-base text-ink hover:bg-paper/85 sm:w-auto"
+                )}
+              >
+                Dołącz do newslettera
+                <ArrowRight aria-hidden="true" />
+              </a>
+              <a
+                href="/eksperymenty/"
+                class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper underline decoration-paper/25 underline-offset-4 transition-colors hover:decoration-signal"
+              >
+                Zobacz eksperymenty
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -284,7 +253,10 @@ const breadcrumbSchema = {
   <script is:inline>
     ;(() => {
       window.dataLayer = window.dataLayer || []
-      window.dataLayer.push({ event: "faq_view", questions: 29 })
+      window.dataLayer.push({
+        event: "faq_view",
+        questions: 9,
+      })
 
       document.addEventListener(
         "toggle",
@@ -307,14 +279,14 @@ const breadcrumbSchema = {
         if (!link) return
         const href = link.getAttribute("href") || ""
 
-        if (href.startsWith("/oferta/")) {
-          window.dataLayer.push({ event: "faq_offer_click", source: "faq" })
-        }
-        if (href.startsWith("/rozmowa/")) {
+        if (href.startsWith("/newsletter/")) {
           window.dataLayer.push({
-            event: "faq_consultation_click",
+            event: "faq_newsletter_click",
             source: "faq",
           })
+        }
+        if (href.startsWith("/kontakt/")) {
+          window.dataLayer.push({ event: "faq_contact_click", source: "faq" })
         }
       })
     })()

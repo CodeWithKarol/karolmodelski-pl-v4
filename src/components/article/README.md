@@ -22,16 +22,9 @@ sources:
       - title: "Tytuł źródła"
         url: "https://example.com/"
         description: "Krótki opis."
-download:
-  title: "Tytuł materiału"
-  description: "Co zawiera."
-  href: "/checklista/"
-  label: "Pobierz checklistę"
-  meta: "PDF · 4 strony · Bez rejestracji"
-  note: "Dodatkowa informacja o ścieżce pobrania."
 ```
 
-`keyTakeaways`, `sources` and `download` are rendered only when present.
+`keyTakeaways` and `sources` are rendered only when present.
 `tocLabels` is keyed by the heading slug (or the full heading text). Without it,
 the TOC uses the heading with its leading number removed.
 
@@ -42,7 +35,6 @@ the TOC uses the heading with its leading number removed.
 - `ArticleTOC` — sticky desktop sidebar and native mobile `<details>`.
 - `KeyTakeaways` — 3–5 points, after the lead.
 - `ArticleFAQ` — renders only when `faq` is present.
-- `ArticleChecklistCTA` — renders only when `download` is present.
 - `ArticleSources` — editorial bibliography from frontmatter.
 - `ArticleAuthor` — portrait, bio, link to `/o-mnie/`.
 - `RelatedArticles` — manual `related` first, then thematic fallback, max 3.
@@ -122,7 +114,7 @@ Case study:
   <figure>
     <!-- existing video/figure markup -->
   </figure>
-  <a class="article-case-study__link" href="/realizacje/.../">Zobacz studium →</a>
+  <a class="article-case-study__link" href="/eksperymenty/">Zobacz powiązany eksperyment →</a>
 </div>
 ```
 

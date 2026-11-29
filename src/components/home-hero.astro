@@ -1,0 +1,75 @@
+---
+import { ArrowRight } from "lucide-react"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+import Illustration from "@/components/illustration.astro"
+import IllustrationPlate from "@/components/illustration-plate.astro"
+
+const disciplines = [
+  "Produkty cyfrowe",
+  "Marketing i sprzedaż",
+  "Eksperymenty",
+  "Technologia",
+]
+---
+
+<section class="relative overflow-hidden bg-paper">
+  <div
+    aria-hidden="true"
+    class="grain pointer-events-none absolute inset-0 -z-10 opacity-50"
+  ></div>
+
+  <div class="shell grid grid-cols-1 gap-12 pt-12 pb-12 sm:pt-16 lg:grid-cols-12 lg:items-center lg:gap-12 lg:pt-20 lg:pb-16">
+    <div class="lg:col-span-7">
+      <p class="eyebrow">00 · Wstęp</p>
+
+      <h1 class="display-1 mt-6">
+        Buduję biznesy technologiczne. Pokazuję, jak robię
+        to&nbsp;od&nbsp;środka.
+      </h1>
+
+      <p class="lede mt-7 max-w-xl">
+        Od programowania i tworzenia produktów cyfrowych po marketing, sprzedaż
+        i organizację własnego biznesu. Dzielę się doświadczeniami,
+        eksperymentami i wnioskami z tej drogi.
+      </p>
+
+      <div class="mt-9 flex flex-col items-start gap-4 sm:mt-10 sm:flex-row sm:items-center">
+        <a
+          href="/newsletter/"
+          class={cn(
+            buttonVariants({ size: "lg" }),
+            "h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
+          )}
+        >
+          Dołącz do Dziennika Foundera
+          <ArrowRight />
+        </a>
+        <a
+          href="/moje-biznesy/"
+          class={cn(
+            buttonVariants({ variant: "outline", size: "lg" }),
+            "h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
+          )}
+        >
+          Poznaj moje przedsięwzięcia
+        </a>
+      </div>
+
+      <ul class="mt-10 grid grid-cols-1 gap-x-6 gap-y-3 border-t border-line pt-5 min-[440px]:grid-cols-2 sm:mt-12 sm:flex sm:flex-wrap sm:gap-x-8">
+        {disciplines.map((item) => (
+          <li class="tag-mono flex items-center gap-2.5 text-ink-soft">
+            <span class="size-1.5 shrink-0 bg-signal" aria-hidden="true"></span>
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="lg:col-span-5">
+      <IllustrationPlate caption="Budowanie" index="Il. 01">
+        <Illustration name="01-build" loading="eager" class="w-full" />
+      </IllustrationPlate>
+    </div>
+  </div>
+</section>

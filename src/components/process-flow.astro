@@ -1,0 +1,87 @@
+---
+/**
+ * Schemat procesu — pozioma szyna na desktopie, pionowa lista na mobile.
+ * Numery mono + cienka linia + kropka węzła. Bez danych liczbowych:
+ * to diagram etapów, nie dashboard.
+ */
+interface Step {
+  label: string
+  note?: string
+}
+
+interface Props {
+  steps: Step[]
+  caption?: string
+  tone?: "light" | "dark"
+  class?: string
+}
+
+const { steps, caption, tone = "light", class: className } = Astro.props
+const dark = tone === "dark"
+
+// Statyczne klasy — Tailwind nie generuje nazw składanych dynamicznie.
+const columns =
+  {
+    3: "sm:grid-cols-3",
+    4: "sm:grid-cols-4",
+    5: "sm:grid-cols-5",
+    6: "sm:grid-cols-6",
+  }[steps.length] ?? "sm:grid-cols-5"
+---
+
+<figure class:list={[className]}>
+  <ol class:list={["grid grid-cols-1", columns]}>
+    {steps.map(({ label, note }, i) => (
+      <li
+        class:list={[
+          "relative border-l pb-6 pl-5 last:pb-0",
+          "sm:border-t sm:border-l-0 sm:pt-5 sm:pb-0 sm:pl-0",
+          dark ? "border-paper/20" : "border-line",
+        ]}
+      >
+        <span
+          class:list={[
+            "absolute top-1.5 -left-[3px] size-1.5",
+            "sm:top-[-3px] sm:left-0",
+            "bg-signal",
+          ]}
+          aria-hidden="true"
+        ></span>
+        <span
+          class:list={["tag-mono", dark ? "text-paper/45" : "text-ink-soft"]}
+        >
+          {String(i + 1).padStart(2, "0")}
+        </span>
+        <p
+          class:list={[
+            "mt-2 font-heading text-sm leading-snug font-semibold text-balance",
+            dark ? "text-paper" : "text-ink",
+          ]}
+        >
+          {label}
+        </p>
+        {note && (
+          <p
+            class:list={[
+              "mt-1 text-xs leading-relaxed",
+              dark ? "text-paper/60" : "text-ink-soft",
+            ]}
+          >
+            {note}
+          </p>
+        )}
+      </li>
+    ))}
+  </ol>
+
+  {caption && (
+    <figcaption
+      class:list={[
+        "mt-6 border-t pt-3 text-xs leading-relaxed",
+        dark ? "border-paper/15 text-paper/60" : "border-line text-ink-soft",
+      ]}
+    >
+      {caption}
+    </figcaption>
+  )}
+</figure>

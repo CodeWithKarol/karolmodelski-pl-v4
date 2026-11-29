@@ -1,0 +1,65 @@
+---
+import { ArrowRight } from "lucide-react"
+
+const topics = [
+  {
+    name: "Budowanie biznesu",
+    description: "wybór niszy, oferta, organizacja pracy i rentowność.",
+  },
+  {
+    name: "Marketing i sprzedaż",
+    description:
+      "Meta Ads, komunikacja wartości, rozmowy z klientami i follow-up.",
+  },
+  {
+    name: "Produkty cyfrowe",
+    description: "walidacja, priorytety, decyzje produktowe.",
+  },
+  {
+    name: "Technologia i AI",
+    description: "narzędzia, które mogą ograniczyć powtarzalną pracę.",
+  },
+]
+---
+
+<section id="tematy" class="section-y border-t border-line bg-paper">
+  <div class="shell">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
+      <div class="lg:col-span-7">
+        <p class="eyebrow">03 · Tematy</p>
+        <h2 class="display-2 mt-6">O czym piszę?</h2>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-8 gap-y-1 lg:col-span-5 lg:justify-end">
+        <a
+          href="/wiedza/"
+          class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
+        >
+          Przeglądaj wiedzę
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </a>
+        <a
+          href="/eksperymenty/"
+          class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink-soft underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-signal"
+        >
+          Zobacz eksperymenty
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+
+    <ol class="mt-10 border-t border-line sm:mt-12">
+      {topics.map(({ name, description }, i) => (
+        <li class="grid grid-cols-[2.5rem_1fr] items-baseline gap-x-4 gap-y-2 border-b border-line py-6 sm:grid-cols-[4rem_17rem_1fr] sm:gap-8 sm:py-7">
+          <span class="tag-mono text-ink-soft" aria-hidden="true">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <h3 class="font-heading text-xl leading-snug font-semibold text-balance text-ink sm:text-2xl">
+            {name}
+          </h3>
+          <p class="copy col-start-2 text-base sm:col-start-3">{description}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -2,7 +2,6 @@
 import "@/styles/global.css"
 import { execSync } from "node:child_process"
 import { Font } from "astro:assets"
-import { homeFaq } from "@/data/faq"
 import { mailerLiteAccountId } from "@/data/mailing"
 
 function getLastModified() {
@@ -21,10 +20,6 @@ const lastModified = getLastModified()
 const enableGoogleTagManager = import.meta.env.PROD
 const enableMetaPixel = import.meta.env.PROD
 
-const priceValidUntil = new Date(
-  Date.UTC(new Date().getUTCFullYear(), 11, 31)
-).toISOString()
-
 interface Props {
   title?: string
   description?: string
@@ -36,8 +31,6 @@ interface Props {
   articleSection?: string
   /** Extra JSON-LD nodes appended to the site graph (e.g. Article, BreadcrumbList). */
   jsonLd?: Record<string, unknown>[]
-  /** Enable only on pages that actually render the homepage FAQ. */
-  includeFaqSchema?: boolean
   /** Wczytaj skrypt MailerLite — tylko strony z osadzonym formularzem zapisu. */
   enableMailerLite?: boolean
   /** Opcjonalny obraz Open Graph, np. dedykowana okładka artykułu. */
@@ -46,8 +39,8 @@ interface Props {
 }
 
 const {
-  title = "Sprawdź pomysł na aplikację w 4 tygodnie | Karol Modelski",
-  description = "Masz pomysł na aplikację? Zamień go w działający produkt. Pierwsza działająca wersja w 4 tygodnie — bez szukania programistów i budowania wszystkiego od razu.",
+  title = "Karol Modelski – przedsiębiorczość, technologia i growth",
+  description = "Dokumentuję budowanie biznesów technologicznych, naukę marketingu i sprzedaży oraz eksperymenty biznesowe. Poznaj Dziennik Foundera.",
   noindex = false,
   canonical,
   ogType = "website",
@@ -55,7 +48,6 @@ const {
   articleModifiedTime,
   articleSection,
   jsonLd = [],
-  includeFaqSchema = false,
   enableMailerLite = false,
   ogImage,
   ogImageAlt,
@@ -78,8 +70,7 @@ const ogImageType =
         ? "image/avif"
         : "image/png"
 const ogImageAltText =
-  ogImageAlt ??
-  "Karol Modelski — od pomysłu do działającego produktu w 4 tygodnie"
+  ogImageAlt ?? "Karol Modelski — przedsiębiorczość, technologia i growth"
 
 const pageURL =
   canonicalURL ?? new URL(Astro.url.pathname, Astro.site).toString()
@@ -111,7 +102,7 @@ const structuredData = noindex
           telephone: "+48664598563",
           taxID: "6112800950",
           description:
-            "Pomagam osobom z pomysłem na aplikację zamienić go w pierwszy działający produkt – od uporządkowania pomysłu, przez projektowanie i programowanie, po uruchomienie aplikacji i przygotowanie jej do pierwszych testów. Prowadzę projekt i zespół specjalistów, a pierwsza działająca wersja powstaje w 4 tygodnie.",
+            "Buduję biznesy technologiczne i pokazuję, jak robię to od środka. Dokumentuję naukę marketingu, sprzedaży i organizacji własnego biznesu: studio produktów cyfrowych, Growth Lab z eksperymentami biznesowymi oraz newsletter Dziennik Foundera.",
           areaServed: "PL",
           knowsLanguage: "pl",
           address: {
@@ -128,7 +119,7 @@ const structuredData = noindex
           ],
           contactPoint: {
             "@type": "ContactPoint",
-            contactType: "sales",
+            contactType: "customer service",
             email: "kontakt@karolmodelski.pl",
             telephone: "+48664598563",
             availableLanguage: ["pl"],
@@ -141,15 +132,17 @@ const structuredData = noindex
           name: "Karol Modelski",
           url: "https://www.karolmodelski.pl/",
           image: "https://www.karolmodelski.pl/karol-modelski.webp",
-          jobTitle: "Twórca aplikacji i produktów cyfrowych",
+          jobTitle: "Przedsiębiorca technologiczny",
           description:
-            "Techniczny partner pomysłodawców i inwestorów: po latach pracy przy zaawansowanych systemach dla banków i korporacji pomaga budować produkty, które mają sens – najpierw ustala, co w pomyśle jest najważniejsze, a potem zamienia to w działającą aplikację webową w 4 tygodnie, z gwarancją terminu i przeniesieniem 100% majątkowych praw autorskich w uzgodnionym zakresie na klienta.",
+            "Wywodzi się z inżynierii oprogramowania. Budując własną działalność, łączy programowanie i tworzenie produktów cyfrowych z marketingiem, sprzedażą i organizacją biznesu. Dokumentuje tę drogę od środka — eksperymenty, decyzje i wnioski publikuje w Dzienniku Foundera.",
           knowsAbout: [
-            "tworzenie aplikacji",
-            "Pierwsza działająca wersja aplikacji w 4 tygodnie",
+            "przedsiębiorczość technologiczna",
+            "budowanie biznesów",
             "produkty cyfrowe",
-            "walidacja pomysłów na rynku",
-            "ograniczanie zakresu produktu (MVP)",
+            "marketing i sprzedaż B2B",
+            "Meta Ads",
+            "eksperymenty biznesowe",
+            "technologia i AI",
             "programowanie systemów bankowych",
             "React",
             "Astro",
@@ -172,49 +165,6 @@ const structuredData = noindex
           inLanguage: "pl-PL",
           publisher: { "@id": "https://www.karolmodelski.pl/#organization" },
         },
-        {
-          "@type": "Service",
-          "@id": "https://www.karolmodelski.pl/#proces",
-          name: "Proces w 4 tygodnie – od pomysłu do działającej aplikacji webowej",
-          provider: { "@id": "https://www.karolmodelski.pl/#organization" },
-          serviceType: "Tworzenie aplikacji i produktów cyfrowych",
-          areaServed: "PL",
-          url: "https://www.karolmodelski.pl/#proces",
-          description:
-            "Tworzenie działającej aplikacji webowej, własnej strony i podglądu zachowań użytkowników w 4 tygodnie – z gwarancją terminu i przeniesieniem 100% majątkowych praw autorskich w uzgodnionym zakresie na klienta.",
-          offers: {
-            "@type": "Offer",
-            url: "https://www.karolmodelski.pl/#konsultacja",
-            description:
-              "Pierwsza działająca wersja w 4 tygodnie, pełny odbiór z poprawkami zwykle 6–8 tygodni. Stała cena za uzgodniony zakres, bez dopłat za poprawki niezgodności z ustaleniami. Kary umowne za zawinione opóźnienie na zasadach określonych w umowie; 3 miesiące gwarancji technicznej – błędy i usterki w uzgodnionym zakresie usuwamy bez dodatkowych opłat.",
-            priceCurrency: "PLN",
-            price: "29500",
-            priceSpecification: {
-              "@type": "PriceSpecification",
-              price: "29500",
-              priceCurrency: "PLN",
-              valueAddedTaxIncluded: true,
-            },
-            priceValidUntil,
-            availability: "https://schema.org/InStock",
-          },
-        },
-        ...(includeFaqSchema
-          ? [
-              {
-                "@type": "FAQPage",
-                "@id": `${pageURL}#faq`,
-                mainEntity: homeFaq.map(({ question, answer }) => ({
-                  "@type": "Question",
-                  name: question,
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: answer.replace(/\n\n/g, " "),
-                  },
-                })),
-              },
-            ]
-          : []),
         ...jsonLd,
       ],
     }
@@ -240,7 +190,7 @@ const structuredData = noindex
 
     {/*
       Zdarzenie kliknięcia w kalendarz rezerwacji dla GTM/GA4.
-      Wysyłane niezależnie od zgód (jak zdarzenia checklisty); konsumpcję
+      Wysyłane niezależnie od zgód; konsumpcję
       reguluje GTM i ustawienia zgód. `source` wskazuje miejsce CTA.
     */}
     <script is:inline>
@@ -274,7 +224,7 @@ const structuredData = noindex
     <link rel="manifest" href="/site.webmanifest" />
     {canonicalURL && <link rel="canonical" href={canonicalURL} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#f7f5f2" />
+    <meta name="theme-color" content="#f5f3f0" />
     <Font cssVariable="--font-inter" preload />
 
     <title>{title}</title>
@@ -424,6 +374,27 @@ const structuredData = noindex
             revealNodes.forEach(function (el) {
               io.observe(el)
             })
+
+            // Zrzuty pełnostronicowe, druk i bardzo wysoki viewport nie
+            // przewijają strony, więc IntersectionObserver nigdy nie odpala.
+            // W takim układzie odsłaniamy treść od razu, żeby nic nie zostało
+            // niewidoczne (opacity: 0 z .will-reveal).
+            var revealAll = function () {
+              revealNodes.forEach(function (el) {
+                el.classList.add("is-visible")
+              })
+            }
+            var revealIfTallViewport = function () {
+              if (
+                window.innerHeight >=
+                document.documentElement.scrollHeight * 0.8
+              ) {
+                revealAll()
+              }
+            }
+            revealIfTallViewport()
+            window.addEventListener("resize", revealIfTallViewport)
+            window.addEventListener("beforeprint", revealAll)
           }
 
           var counters = document.querySelectorAll("[data-count]")
@@ -523,7 +494,9 @@ const structuredData = noindex
           var mcta = document.getElementById("mobile-cta")
           if (mcta) {
             var mctaShown = false
-            var contact = document.getElementById("kontakt")
+            var contact =
+              document.getElementById("kontakt") ||
+              document.getElementById("newsletter")
             var updateMcta = function () {
               var past = window.scrollY > 560
               var nearContact =

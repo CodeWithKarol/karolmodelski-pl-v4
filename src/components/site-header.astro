@@ -6,7 +6,14 @@ import { Menu } from "lucide-react"
 interface Props {
   /** "home" keeps in-page anchors, "page" prefixes them with "/" */
   variant?: "home" | "page"
-  current?: "wiedza" | "realizacje" | "oferta" | "o-mnie" | "jak-pracuje"
+  current?:
+    | "growth-lab"
+    | "eksperymenty"
+    | "wiedza"
+    | "o-mnie"
+    | "moje-biznesy"
+    | "jak-pracuje"
+    | "newsletter"
   /** Globalny pasek postępu — na artykułach zastępuje go dedykowany ReadingProgress. */
   showProgress?: boolean
 }
@@ -14,14 +21,18 @@ interface Props {
 const { variant = "page", current, showProgress = true } = Astro.props
 
 const homeHref = variant === "home" ? "#" : "/"
-const consultationUrl = "/rozmowa/"
+const newsletterUrl = "/newsletter/"
 
 const navItems = [
-  { label: "Realizacje", href: "/realizacje/", current: "realizacje" },
-  { label: "Oferta", href: "/oferta/", current: "oferta" },
-  { label: "Jak pracuję", href: "/jak-pracuje/", current: "jak-pracuje" },
-  { label: "O mnie", href: "/o-mnie/", current: "o-mnie" },
+  { label: "Growth Lab", href: "/growth-lab/", current: "growth-lab" },
+  { label: "Eksperymenty", href: "/eksperymenty/", current: "eksperymenty" },
   { label: "Wiedza", href: "/wiedza/", current: "wiedza" },
+  { label: "O mnie", href: "/o-mnie/", current: "o-mnie" },
+  {
+    label: "Moje przedsięwzięcia",
+    href: "/moje-biznesy/",
+    current: "moje-biznesy",
+  },
 ]
 
 const isCurrent = (item: (typeof navItems)[number]) =>
@@ -109,13 +120,13 @@ const isCurrent = (item: (typeof navItems)[number]) =>
       </button>
 
       <a
-        href={consultationUrl}
+        href={newsletterUrl}
         class={cn(
           buttonVariants({ size: "sm" }),
           "hidden h-11 rounded-[6px] px-4 text-sm sm:inline-flex"
         )}
       >
-        Umów rozmowę
+        Dziennik Foundera
       </a>
 
       <details class="relative lg:hidden">
@@ -141,13 +152,13 @@ const isCurrent = (item: (typeof navItems)[number]) =>
             ))}
           </nav>
           <a
-            href={consultationUrl}
+            href={newsletterUrl}
             class={cn(
               buttonVariants({ size: "sm" }),
               "mt-1 h-11 w-full rounded-[6px] text-sm"
             )}
           >
-            Umów rozmowę
+            Dołącz do newslettera
           </a>
         </div>
       </details>

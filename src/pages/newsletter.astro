@@ -1,0 +1,244 @@
+---
+import Layout from "@/layouts/main.astro"
+import PageHero from "@/components/page-hero.astro"
+import SiteHeader from "@/components/site-header.astro"
+import CompactFooter from "@/components/compact-footer.astro"
+import NewsletterSignup from "@/components/newsletter-signup.astro"
+import NewsletterPreview from "@/components/newsletter-preview.astro"
+import Illustration from "@/components/illustration.astro"
+import IllustrationPlate from "@/components/illustration-plate.astro"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+import { ArrowRight } from "lucide-react"
+
+const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
+const pageURL = new URL("/newsletter/", siteURL).toString()
+const siteRoot = new URL("/", siteURL).toString()
+
+const metaTitle = "Dziennik Foundera – newsletter | Karol Modelski"
+const metaDescription =
+  "Bezpłatny newsletter o budowaniu biznesów technologicznych, eksperymentach marketingowych i nauce sprzedaży."
+
+const topics = [
+  {
+    title: "Co buduję",
+    description:
+      "Decyzje związane z rozwijaniem studia technologicznego, marki osobistej i kolejnych pomysłów biznesowych.",
+  },
+  {
+    title: "Eksperyment",
+    description:
+      "Co testuję w marketingu i sprzedaży, dlaczego wybrałem dane podejście i jak chcę ocenić rezultat.",
+  },
+  {
+    title: "Liczby i obserwacje",
+    description:
+      "Zweryfikowane dane, jeśli mogę je udostępnić, oraz ograniczenia interpretacji. Nie każdy tydzień przynosi rozstrzygający wynik.",
+  },
+  {
+    title: "Lekcja z praktyki",
+    description:
+      "Jeden konkretny wniosek, również z książek i rozmów, skonfrontowany z tym, co robię we własnej działalności.",
+  },
+  {
+    title: "Co dalej",
+    description:
+      "Kolejne pytania, decyzje i obszary, które zamierzam sprawdzić.",
+  },
+]
+
+const breadcrumbSchema = {
+  "@type": "BreadcrumbList",
+  "@id": `${pageURL}#breadcrumb`,
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Strona główna",
+      item: siteRoot,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Newsletter",
+      item: pageURL,
+    },
+  ],
+}
+---
+
+<Layout
+  title={metaTitle}
+  description={metaDescription}
+  enableMailerLite
+  jsonLd={[breadcrumbSchema]}
+>
+  <a
+    href="#main"
+    class="fixed top-4 left-4 z-50 -translate-y-24 rounded-lg bg-ink px-4 py-2 text-sm font-medium text-paper transition-transform focus:translate-y-0 focus:ring-2 focus:ring-signal focus:ring-offset-2 focus:outline-none motion-reduce:transition-none"
+  >
+    Przejdź do treści
+  </a>
+
+  <SiteHeader variant="page" current="newsletter" />
+
+  <main id="main">
+    <PageHero
+      breadcrumb="Newsletter"
+      eyebrow="Newsletter"
+      title="Dziennik Foundera"
+      lede="Budowanie biznesu od środka."
+      align="start"
+    >
+      <p class="copy">
+        Dzielę się doświadczeniami z rozwijania firmy technologicznej, nauki
+        marketingu i sprzedaży oraz testowania pomysłów biznesowych. Nie z
+        perspektywy człowieka, który zna wszystkie odpowiedzi, ale
+        przedsiębiorcy, który szuka ich w praktyce.
+      </p>
+
+      <p class="mt-8 flex items-center gap-3 border-t border-line pt-5 font-heading text-lg leading-snug font-semibold text-balance">
+        <span class="size-2 shrink-0 bg-signal" aria-hidden="true"></span>
+        Bezpłatny newsletter Karola Modelskiego
+      </p>
+
+      <a
+        href="#zawartosc"
+        class="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
+      >
+        Zobacz, co otrzymasz
+        <ArrowRight className="size-4" aria-hidden="true" />
+      </a>
+
+      <div
+        slot="aside"
+        id="zapis"
+        class="force-light scroll-mt-24 border border-line bg-white p-6 sm:p-7"
+      >
+        <p class="tag-mono text-ink-soft">Zapis</p>
+
+        <div class="mt-5">
+          <NewsletterSignup />
+        </div>
+      </div>
+    </PageHero>
+
+    <section
+      id="zawartosc"
+      class="section-y border-t border-line bg-surface-muted"
+    >
+      <div class="shell">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
+          <div class="lg:col-span-7">
+            <p class="eyebrow">01 · Zawartość</p>
+            <h2 class="display-2 mt-6">Co znajdziesz w kolejnych wydaniach?</h2>
+
+            <ol class="mt-10 border-t border-line">
+              {topics.map(({ title, description }, index) => (
+                <li class="grid grid-cols-[2.25rem_1fr] items-baseline gap-4 border-b border-line py-5 sm:grid-cols-[3.5rem_1fr] sm:gap-6">
+                  <span class="tag-mono text-signal" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 class="font-heading text-xl leading-snug font-semibold text-balance text-ink">
+                      {title}
+                    </h3>
+                    <p class="copy mt-3 text-base">{description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div class="lg:col-span-4 lg:col-start-9 lg:self-center">
+            <NewsletterPreview sections={topics.map((topic) => topic.title)} />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dla-kogo" class="section-y border-t border-line bg-paper">
+      <div class="shell">
+        <p class="eyebrow">02 · Dla kogo i dlaczego</p>
+
+        <div class="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 class="display-3">Dla kogo piszę?</h2>
+            <p class="copy mt-4">
+              Dla przedsiębiorców, osób myślących o własnej firmie i
+              specjalistów technicznych, którzy chcą rozwijać kompetencje
+              biznesowe. Nie trzeba znać programowania ani prowadzić kampanii
+              reklamowych.
+            </p>
+          </div>
+
+          <div
+            id="dlaczego"
+            class="border-t border-line pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-16"
+          >
+            <h2 class="display-3">Dlaczego newsletter?</h2>
+            <p class="copy mt-4">
+              Chcę stworzyć miejsce, w którym mogę regularnie porządkować wiedzę
+              i dzielić się nią niezależnie od algorytmów platform
+              społecznościowych. Planuję jedno wydanie tygodniowo, gdy mam
+              wartościowy materiał.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="dolacz"
+      class="force-dark on-ink section-y border-t border-line bg-ink text-paper"
+    >
+      <div class="shell">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div class="lg:col-span-7">
+            <p class="eyebrow">03 · Zapis</p>
+            <h2 class="display-2 mt-6">
+              Prawdziwe doświadczenia. Konkretne pytania. Wnioski bez udawania
+              pewności.
+            </h2>
+
+            <div class="mt-8 flex flex-col items-start gap-4 border-t border-paper/15 pt-5 sm:flex-row sm:gap-8">
+              <a
+                href="/o-mnie/"
+                class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper underline decoration-paper/25 underline-offset-4 transition-colors hover:decoration-signal"
+              >
+                Poznaj mnie
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </a>
+              <a
+                href="/growth-lab/"
+                class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper underline decoration-paper/25 underline-offset-4 transition-colors hover:decoration-signal"
+              >
+                Zobacz Growth Lab
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </a>
+            </div>
+
+            <a
+              href="#zapis"
+              class={cn(
+                buttonVariants({ size: "lg" }),
+                "mt-8 h-auto min-h-12 w-full gap-2 rounded-[6px] bg-paper px-6 py-3 text-center text-base text-balance whitespace-normal text-ink hover:bg-paper/85 sm:w-auto"
+              )}
+            >
+              Zapisuję się bezpłatnie
+              <ArrowRight />
+            </a>
+          </div>
+
+          <div class="lg:col-span-4 lg:col-start-9">
+            <IllustrationPlate caption="Dziennik" index="Il. 10" tone="dark">
+              <Illustration name="10-journal" tone="dark" class="w-full" />
+            </IllustrationPlate>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <CompactFooter />
+</Layout>

@@ -1,5 +1,6 @@
 ---
 import Layout from "@/layouts/main.astro"
+import PageHero from "@/components/page-hero.astro"
 import SiteHeader from "@/components/site-header.astro"
 import LegalFooter from "@/components/legal-footer.astro"
 import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react"
@@ -64,7 +65,7 @@ const link =
 const sectionClass =
   "scroll-mt-24 border-t border-line pt-10 first:border-t-0 first:pt-0"
 const noteClass =
-  "mt-5 rounded-xl border border-line bg-surface-muted p-5 text-sm leading-relaxed text-pretty text-ink-soft sm:text-base"
+  "mt-5 rounded-[4px] border border-line bg-surface-muted p-5 text-sm leading-relaxed text-pretty text-ink-soft sm:text-base"
 const thClass =
   "border-b border-line py-3 pr-4 text-left font-mono text-[10px] tracking-[0.14em] text-ink-soft uppercase"
 const tdClass = "border-b border-line py-3 pr-4 text-sm text-ink-soft"
@@ -87,63 +88,31 @@ const doc = "mt-3 font-mono text-xs leading-relaxed break-words text-ink-soft"
   <SiteHeader variant="page" />
 
   <main id="main">
-    <section class="relative overflow-hidden bg-paper px-4 pt-6 pb-10 sm:px-6 sm:pt-8 sm:pb-12">
-      <div
-        aria-hidden="true"
-        class="grain pointer-events-none absolute inset-0 -z-10 opacity-60"
-      ></div>
+    <PageHero
+      breadcrumb="Polityka prywatności"
+      eyebrow="Dokumenty prawne · Prywatność"
+      title="Polityka prywatności i plików cookies"
+      lede="Dowiedz się, jakie dane są przetwarzane podczas korzystania z serwisu, w jakich celach i jak możesz zarządzać swoimi preferencjami."
+      align="start"
+    >
+      <p class="tag-mono text-ink-soft">
+        Serwis: karolmodelski.pl · Data aktualizacji:{" "}
+        <time datetime="2026-11-19">{updatedAt}</time>
+      </p>
 
-      <div class="relative mx-auto max-w-[75rem]">
-        <nav aria-label="Ścieżka nawigacji">
-          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] tracking-[0.14em] text-ink-soft uppercase">
-            <li>
-              <a class="transition-colors hover:text-ink" href="/">
-                Strona główna
-              </a>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page">Polityka prywatności</li>
-          </ol>
-        </nav>
-
-        <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-          <div class="lg:col-span-8">
-            <p class="flex items-center gap-3 font-mono text-[11px] tracking-[0.18em] text-ink-soft uppercase">
-              <span class="h-px w-6 bg-signal"></span>
-              Dokumenty prawne · Prywatność
-            </p>
-
-            <h1 class="mt-5 font-heading text-[clamp(2.25rem,1.5rem+2.4vw,3.5rem)] leading-[1.05] font-semibold tracking-tight text-balance">
-              Polityka prywatności i plików cookies
-            </h1>
-
-            <p class="mt-5 max-w-[42rem] text-[17px] leading-[1.65] text-pretty text-ink sm:text-lg">
-              Dowiedz się, jakie dane są przetwarzane podczas korzystania z
-              serwisu, w jakich celach i jak możesz zarządzać swoimi
-              preferencjami.
-            </p>
-
-            <p class="mt-5 font-mono text-[11px] tracking-[0.14em] text-ink-soft uppercase">
-              Serwis: karolmodelski.pl · Data aktualizacji:{" "}
-              <time datetime="2026-11-19">{updatedAt}</time>
-            </p>
-          </div>
-
-          <div class="lg:col-span-4 lg:pt-2">
-            <a
-              href="#tresc"
-              class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[6px] bg-ink px-5 text-center text-base text-paper transition-colors hover:bg-ink/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal sm:w-auto"
-            >
-              Przejdź do pełnej polityki
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </a>
-            <p class="mt-3 text-sm leading-relaxed text-ink-soft">
-              13 rozdziałów · pełna treść poniżej
-            </p>
-          </div>
-        </div>
+      <div slot="aside">
+        <a
+          href="#tresc"
+          class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[6px] bg-ink px-5 text-center text-base text-paper transition-colors hover:bg-ink/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal sm:w-auto"
+        >
+          Przejdź do pełnej polityki
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </a>
+        <p class="tag-mono mt-3 text-ink-soft">
+          13 rozdziałów · pełna treść poniżej
+        </p>
       </div>
-    </section>
+    </PageHero>
 
     <section
       id="skrot"
@@ -257,7 +226,7 @@ const doc = "mt-3 font-mono text-xs leading-relaxed break-words text-ink-soft"
           aria-label="Spis treści"
           class="mb-8 lg:col-span-3 lg:mb-0 lg:self-start lg:sticky lg:top-24"
         >
-          <details class="group rounded-lg border border-line bg-paper lg:hidden">
+          <details class="group rounded-[4px] border border-line bg-paper lg:hidden">
             <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-4 py-2 [&::-webkit-details-marker]:hidden">
               <span class="font-mono text-[10px] tracking-[0.16em] text-ink-soft uppercase">
                 Spis treści
@@ -277,7 +246,7 @@ const doc = "mt-3 font-mono text-xs leading-relaxed break-words text-ink-soft"
                     <a
                       href={`#${section.id}`}
                       data-toc-link={section.id}
-                      class="flex min-h-11 items-baseline gap-3 rounded-md px-2 py-2 text-sm leading-snug text-ink-soft transition-colors hover:bg-secondary hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-[current=location]:bg-secondary aria-[current=location]:font-medium aria-[current=location]:text-ink"
+                      class="flex min-h-11 items-baseline gap-3 rounded-[4px] px-2 py-2 text-sm leading-snug text-ink-soft transition-colors hover:bg-secondary hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-[current=location]:bg-secondary aria-[current=location]:font-medium aria-[current=location]:text-ink"
                     >
                       <span class="font-mono text-[10px] text-ink-soft">
                         {section.n}
@@ -300,7 +269,7 @@ const doc = "mt-3 font-mono text-xs leading-relaxed break-words text-ink-soft"
                   <a
                     href={`#${section.id}`}
                     data-toc-link={section.id}
-                    class="flex min-h-9 items-baseline gap-3 rounded-md px-2 py-1.5 text-sm leading-snug text-ink-soft transition-colors hover:bg-secondary hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-[current=location]:bg-secondary aria-[current=location]:font-medium aria-[current=location]:text-ink"
+                    class="flex min-h-9 items-baseline gap-3 rounded-[4px] px-2 py-1.5 text-sm leading-snug text-ink-soft transition-colors hover:bg-secondary hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-[current=location]:bg-secondary aria-[current=location]:font-medium aria-[current=location]:text-ink"
                   >
                     <span class="font-mono text-[10px] text-ink-soft">
                       {section.n}
@@ -396,10 +365,7 @@ const doc = "mt-3 font-mono text-xs leading-relaxed break-words text-ink-soft"
               </p>
 
               <ul class={list}>
-                <li>
-                  adres e-mail podany podczas zapisu do newslettera lub
-                  zamówienia checklisty;
-                </li>
+                <li>adres e-mail podany podczas zapisu do newslettera;</li>
                 <li>
                   imię, nazwisko, adres e-mail i inne dane dobrowolnie podane
                   podczas rezerwacji konsultacji;
@@ -495,37 +461,7 @@ const doc = "mt-3 font-mono text-xs leading-relaxed break-words text-ink-soft"
                 zgodami i wysyłki wiadomości wykorzystuję MailerLite.
               </p>
 
-              <h3 class={h3}>4.2. Checklista dla subskrybentów</h3>
-
-              <p class={p}>
-                Osoby zapisujące się do newslettera mogą otrzymać bezpłatną
-                checklistę „12 pytań, zanim zaczniesz budować aplikację”.
-              </p>
-
-              <p class={p}>
-                Po potwierdzeniu zapisu checklista jest dostarczana drogą
-                elektroniczną na podany adres e-mail za pośrednictwem
-                MailerLite.
-              </p>
-
-              <p class={p}>
-                Wysyłka checklisty jest elementem procesu powitalnego
-                newslettera i wykorzystuje dane podane podczas zapisu.
-              </p>
-
-              <p class={p}>
-                Jeżeli użytkownik chce otrzymać wyłącznie checklistę, bez
-                zapisywania się do newslettera, może skorzystać z odrębnej
-                możliwości pobrania materiału bez zgody na komunikację
-                marketingową.
-              </p>
-
-              <p class={p}>
-                Pobranie samej checklisty nie powoduje automatycznego zapisania
-                na listę subskrybentów.
-              </p>
-
-              <h3 class={h3}>4.3. Potwierdzanie zapisu</h3>
+              <h3 class={h3}>4.2. Potwierdzanie zapisu</h3>
 
               <p class={p}>
                 W procesie zapisu do newslettera wykorzystywany jest mechanizm
@@ -555,7 +491,7 @@ const doc = "mt-3 font-mono text-xs leading-relaxed break-words text-ink-soft"
                 podstawie art. 6 ust. 1 lit. f RODO.
               </p>
 
-              <h3 class={h3}>4.4. Kontakt</h3>
+              <h3 class={h3}>4.3. Kontakt</h3>
 
               <p class={p}>
                 W przypadku kontaktu e-mailowego przetwarzam dane przekazane w
@@ -701,8 +637,8 @@ const doc = "mt-3 font-mono text-xs leading-relaxed break-words text-ink-soft"
                 </li>
                 <li>
                   <strong class="font-semibold text-ink">MailerLite</strong> —
-                  obsługa newslettera, zapisów, potwierdzeń subskrypcji,
-                  automatycznych wiadomości i wysyłki checklisty.
+                  obsługa newslettera, zapisów, potwierdzeń subskrypcji i
+                  automatycznych wiadomości.
                 </li>
                 <li>
                   <strong class="font-semibold text-ink">Calendly</strong> —
@@ -1077,8 +1013,8 @@ const doc = "mt-3 font-mono text-xs leading-relaxed break-words text-ink-soft"
               <h3 class={h3}>8.1. MailerLite</h3>
 
               <p class={p}>
-                Do obsługi newslettera, zarządzania subskrybentami i
-                dostarczania checklisty korzystam z MailerLite.
+                Do obsługi newslettera i zarządzania subskrybentami korzystam z
+                MailerLite.
               </p>
 
               <p class={p}>
@@ -1336,8 +1272,7 @@ const doc = "mt-3 font-mono text-xs leading-relaxed break-words text-ink-soft"
               <p class={p}>Podanie danych osobowych jest dobrowolne.</p>
 
               <p class={p}>
-                Adres e-mail jest niezbędny do zapisania się do newslettera oraz
-                dostarczenia checklisty pocztą elektroniczną.
+                Adres e-mail jest niezbędny do zapisania się do newslettera.
               </p>
 
               <p class={p}>
@@ -1346,8 +1281,7 @@ const doc = "mt-3 font-mono text-xs leading-relaxed break-words text-ink-soft"
 
               <p class={p}>
                 Osoba, która nie chce otrzymywać newslettera, może skorzystać z
-                odrębnej możliwości pobrania samej checklisty bez udzielania
-                zgody marketingowej.
+                bezpłatnej konsultacji bez dokonywania zapisu.
               </p>
 
               <p class={p}>

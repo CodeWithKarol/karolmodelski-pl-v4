@@ -1,86 +1,194 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
-    { "source": "/projektowanie-mvp", "destination": "/#proces", "permanent": true },
+    {
+      "source": "/rozmowa/potwierdzenie",
+      "destination": "/kontakt/",
+      "permanent": true
+    },
+    {
+      "source": "/rozmowa/",
+      "destination": "/kontakt/",
+      "permanent": true
+    },
+    {
+      "source": "/realizacje/",
+      "destination": "/eksperymenty/",
+      "permanent": true
+    },
+    {
+      "source": "/oferta/",
+      "destination": "/growth-lab/",
+      "permanent": true
+    },
+    {
+      "source": "/projektowanie-mvp",
+      "destination": "/",
+      "permanent": true
+    },
     {
       "source": "/aplikacje-internetowe-dla-firm",
-      "destination": "/#otrzymujesz",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/doradztwo-techniczne-dla-firm",
-      "destination": "/#model",
+      "destination": "/jak-pracuje/",
       "permanent": true
     },
-    { "source": "/blog/strategia-it", "destination": "/#model", "permanent": true },
+    {
+      "source": "/blog/strategia-it",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
     {
       "source": "/blog/aplikacje-dla-firm",
-      "destination": "/#otrzymujesz",
+      "destination": "/wiedza/",
       "permanent": true
     },
     {
       "source": "/blog/szybka-wersja-startowa",
-      "destination": "/#proces",
+      "destination": "/wiedza/",
       "permanent": true
     },
     {
       "source": "/blog/bezinwazyjna-modernizacja-systemow",
-      "destination": "/#model",
+      "destination": "/wiedza/",
       "permanent": true
     },
     {
       "source": "/blog/ile-trwa-tworzenie-aplikacji",
-      "destination": "/#proces",
+      "destination": "/wiedza/",
       "permanent": true
     },
     {
       "source": "/blog/czy-chatgpt-zrobi-aplikacje",
-      "destination": "/#faq",
+      "destination": "/wiedza/",
       "permanent": true
     },
     {
       "source": "/blog/czy-taniej-jest-stworzyc-aplikacje-samemu",
-      "destination": "/#porownanie",
+      "destination": "/wiedza/",
       "permanent": true
     },
     {
       "source": "/blog/jak-stworzyc-aplikacje-ktora-zarabia",
-      "destination": "/#proces",
+      "destination": "/wiedza/",
       "permanent": true
     },
     {
       "source": "/blog/jakie-narzedzia-do-modernizacji-aplikacji-webowych",
-      "destination": "/#model",
+      "destination": "/wiedza/",
       "permanent": true
     },
     {
       "source": "/blog/jak-wybrac-dostawce-modernizacji-aplikacji",
-      "destination": "/#porownanie",
+      "destination": "/wiedza/",
       "permanent": true
     },
     {
       "source": "/blog/ile-kosztuje-stworzenie-aplikacji-dla-firmy",
-      "destination": "/#rozliczenie",
+      "destination": "/wiedza/",
       "permanent": true
     },
     {
       "source": "/blog/czy-stworzenie-aplikacji-dla-firmy-jest-trudne",
-      "destination": "/#problemy",
+      "destination": "/wiedza/",
       "permanent": true
     },
-    { "source": "/blog", "destination": "/", "permanent": true },
-    { "source": "/blog/:slug*", "destination": "/", "permanent": true }
+    {
+      "source": "/blog",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/realizacje/numerabble",
+      "destination": "/eksperymenty/",
+      "permanent": true
+    },
+    {
+      "source": "/checklista",
+      "destination": "/newsletter/",
+      "permanent": true
+    },
+    {
+      "source": "/checklista/12-pytan-przed-budowa-aplikacji.pdf",
+      "destination": "/newsletter/",
+      "permanent": true
+    },
+    {
+      "source": "/wiedza/masz-pomysl-na-aplikacje-od-czego-zaczac",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
+      "source": "/wiedza/ile-kosztuje-stworzenie-aplikacji-2026",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
+      "source": "/wiedza/jak-zabezpieczyc-pomysl-na-aplikacje",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
+      "source": "/wiedza/freelancer-software-house-czy-partner-technologiczny",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
+      "source": "/wiedza/jak-sprawdzic-pomysl-na-aplikacje",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
+      "source": "/wiedza/czy-mozna-stworzyc-aplikacje-za-10-20-tys-zl",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
+      "source": "/wiedza/ile-trwa-stworzenie-aplikacji",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
+      "source": "/wiedza/jak-stworzyc-aplikacje-bez-programowania",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
+      "source": "/wiedza/prototyp-mvp-czy-gotowa-aplikacja",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
+      "source": "/wiedza/jak-przygotowac-pomysl-na-aplikacje-do-rozmowy",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
+      "source": "/wiedza/co-po-stworzeniu-aplikacji-koszty-utrzymania",
+      "destination": "/wiedza/",
+      "permanent": true
+    }
   ],
   "headers": [
     {
-      "source": "/checklista/(.*).pdf",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
-    },
-    {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"

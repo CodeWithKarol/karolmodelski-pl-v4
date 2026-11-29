@@ -1,7 +1,7 @@
 /**
  * Identyfikatory formularza zapisu (MailerLite).
  *
- * Formularz osadzamy przez `div.ml-embedded` w `checklist-signup.astro`,
+ * Formularz osadzamy przez `div.ml-embedded` na stronie newslettera,
  * a skrypt `universal.js` wczytuje layout tylko na stronach, które mają
  * formularz (`enableMailerLite`).
  *

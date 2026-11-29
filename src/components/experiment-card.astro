@@ -1,0 +1,82 @@
+---
+import Illustration from "@/components/illustration.astro"
+
+/**
+ * Wpis dziennika eksperymentów: okładka z systemu ilustracji, status,
+ * tytuł i opis. Bez wyników liczbowych i bez linków do nieistniejących
+ * raportów.
+ */
+interface Props {
+  index: string
+  title: string
+  /** Pełna etykieta statusu, np. „Status: obszar rozwijany”. */
+  status: string
+  /** active = obszar rozwijany, explore = kierunek do sprawdzenia. */
+  state?: "active" | "explore"
+  description: string
+  /** Nazwa motywu z KM-Illustrations, np. "05-distribution". */
+  cover: string
+  featured?: boolean
+  class?: string
+}
+
+const {
+  index,
+  title,
+  status,
+  state = "active",
+  description,
+  cover,
+  featured = false,
+  class: className,
+} = Astro.props
+
+const active = state === "active"
+---
+
+<article
+  class:list={[
+    "group flex flex-col overflow-hidden border border-line bg-card transition-colors hover:border-ink/30",
+    featured && "sm:flex-row",
+    className,
+  ]}
+>
+  <div
+    class:list={[
+      "tech-grid relative flex aspect-[16/10] items-center justify-center border-b border-line p-5",
+      featured &&
+        "sm:order-2 sm:aspect-auto sm:min-h-[15rem] sm:w-[42%] sm:border-b-0 sm:border-l",
+    ]}
+  >
+    <Illustration name={cover} class="w-full" />
+
+    <span
+      class="tag-mono absolute top-3 left-4 text-ink-soft"
+      aria-hidden="true"
+    >
+      {index}
+    </span>
+  </div>
+
+  <div
+    class:list={[
+      "flex flex-1 flex-col p-6 sm:p-7",
+      featured && "sm:w-[58%] sm:justify-center",
+    ]}
+  >
+    <p class="tag-mono flex items-center gap-2 text-ink-soft">
+      <span
+        class:list={[
+          "size-1.5 shrink-0",
+          active ? "bg-signal" : "border border-ink-soft",
+        ]}
+        aria-hidden="true"
+      ></span>
+      {status}
+    </p>
+
+    <h3 class="display-3 mt-4">{title}</h3>
+
+    <p class="copy mt-5 text-base">{description}</p>
+  </div>
+</article>

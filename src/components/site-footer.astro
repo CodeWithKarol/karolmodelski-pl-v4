@@ -1,14 +1,5 @@
 ---
-import {
-  ArrowRight,
-  BadgeCheck,
-  FileCheck2,
-  Lock,
-  Mail,
-  MapPin,
-  MessageCircle,
-  ShieldCheck,
-} from "lucide-react"
+import { ArrowRight, Mail, MapPin, MessageCircle } from "lucide-react"
 ---
 
 <footer class="on-ink border-t border-paper/15 bg-footer px-4 py-16 text-paper sm:px-6 sm:py-20">
@@ -17,7 +8,7 @@ import {
       <div class="lg:col-span-5">
         <img
           src="/logo-compact-on-dark.svg"
-          alt="Karol Modelski — Consulting Technologiczny"
+          alt="Karol Modelski"
           width="865"
           height="152"
           class="h-10 w-auto dark:hidden"
@@ -31,34 +22,40 @@ import {
           class="hidden h-10 w-auto dark:block"
         />
         <p class="mt-4 max-w-sm text-sm leading-relaxed text-paper/70">
-          Pomagam osobom, które mają pomysł na własną aplikację, przejść od
-          pierwszej koncepcji do działającego produktu.
+          Buduję biznesy technologiczne i pokazuję, jak robię to od środka.
         </p>
         <p class="mt-3 max-w-sm text-sm leading-relaxed text-paper/70">
-          Od uporządkowania pomysłu i wyboru najważniejszych funkcji, przez
-          projektowanie i programowanie, aż po uruchomienie pierwszej wersji.
+          Od programowania i tworzenia produktów cyfrowych po marketing,
+          sprzedaż i organizację własnego biznesu.
         </p>
         <p class="mt-3 max-w-sm text-sm leading-relaxed text-paper/70">
-          Nie musisz samodzielnie organizować zespołu ani rozwiązywać problemów
-          technicznych.
+          Dzielę się doświadczeniami, eksperymentami i wnioskami z tej drogi —
+          również wtedy, gdy coś nie wychodzi.
         </p>
         <p class="mt-3 max-w-sm text-sm leading-relaxed font-medium text-paper">
-          Ty decydujesz, co chcesz stworzyć. Ja pomagam Ci ustalić, jak to
-          zrobić, i odpowiadam za organizację realizacji.
+          Budowanie biznesu. Marketing i sprzedaż. Produkty cyfrowe. Technologia
+          i AI.
         </p>
         <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
           <a
-            href="/rozmowa/"
+            href="/newsletter/"
             class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper underline decoration-paper/25 underline-offset-4 transition-colors hover:decoration-signal"
           >
-            Umów rozmowę
+            Dziennik Foundera
             <ArrowRight className="size-4" aria-hidden="true" />
           </a>
           <a
-            href="/oferta/"
+            href="/growth-lab/"
             class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper underline decoration-paper/25 underline-offset-4 transition-colors hover:decoration-signal"
           >
-            Oferta
+            Growth Lab
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </a>
+          <a
+            href="/moje-biznesy/"
+            class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper underline decoration-paper/25 underline-offset-4 transition-colors hover:decoration-signal"
+          >
+            Moje przedsięwzięcia
             <ArrowRight className="size-4" aria-hidden="true" />
           </a>
           <a
@@ -89,12 +86,14 @@ import {
             Wiedza
             <ArrowRight className="size-4" aria-hidden="true" />
           </a>
+          <a
+            href="/kontakt/"
+            class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper underline decoration-paper/25 underline-offset-4 transition-colors hover:decoration-signal"
+          >
+            Kontakt
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </a>
         </div>
-        <p class="mt-4 flex items-start gap-3 font-mono text-[11px] leading-relaxed tracking-[0.14em] text-paper/70 uppercase">
-          <span class="mt-2 h-px w-6 shrink-0 bg-signal" aria-hidden="true" />4
-          tygodnie do pierwszej wersji · Stała cena · Płatności etapami · Umowa
-          o poufności
-        </p>
       </div>
 
       <div class="lg:col-span-7">
@@ -102,7 +101,8 @@ import {
           Kontakt
         </h2>
         <p class="mt-3 max-w-md text-sm leading-relaxed text-paper/60">
-          Masz pytania przed rozmową? Napisz bezpośrednio:
+          Masz pytanie o projekty, publikacje lub współpracę? Napisz
+          bezpośrednio:
         </p>
         <ul class="mt-5 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
           <li class="flex items-start gap-3">
@@ -176,61 +176,6 @@ import {
           </li>
         </ul>
       </div>
-    </div>
-
-    <div class="mt-12 border-t border-paper/15 pt-8">
-      <h2 class="font-mono text-xs tracking-[0.18em] text-paper/60 uppercase">
-        Bezpieczeństwo i zasady
-      </h2>
-      <ul class="mt-6 grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
-        <li class="flex gap-3">
-          <Lock className="mt-0.5 size-4 shrink-0 text-signal-bright" />
-          <div>
-            <p class="text-sm font-medium text-paper">Poufność</p>
-            <p class="mt-1 text-sm leading-relaxed text-paper/60">
-              Umowę o zachowaniu poufności możemy podpisać jeszcze przed
-              szczegółową rozmową o pomyśle.
-            </p>
-          </div>
-        </li>
-        <li class="flex gap-3">
-          <FileCheck2 className="mt-0.5 size-4 shrink-0 text-signal-bright" />
-          <div>
-            <p class="text-sm font-medium text-paper">
-              Kod źródłowy i prawa do produktu
-            </p>
-            <p class="mt-1 text-sm leading-relaxed text-paper/60">
-              Po zakończeniu i rozliczeniu projektu otrzymujesz kod źródłowy
-              oraz prawa do utworów powstałych w ramach realizacji, w zakresie
-              określonym w umowie. Zasady korzystania z komponentów i bibliotek
-              zewnętrznych ustalamy osobno.
-            </p>
-          </div>
-        </li>
-        <li class="flex gap-3">
-          <BadgeCheck className="mt-0.5 size-4 shrink-0 text-signal-bright" />
-          <div>
-            <p class="text-sm font-medium text-paper">
-              Bezpieczeństwo finansowe
-            </p>
-            <p class="mt-1 text-sm leading-relaxed text-paper/60">
-              Płatność w 3 częściach (40/40/20) · Stała cena za uzgodniony
-              zakres · Faktury VAT. Ewentualne koszty zewnętrzne (domena,
-              serwery, usługi) omawiamy przed startem.
-            </p>
-          </div>
-        </li>
-        <li class="flex gap-3">
-          <ShieldCheck className="mt-0.5 size-4 shrink-0 text-signal-bright" />
-          <div>
-            <p class="text-sm font-medium text-paper">Gwarancja techniczna</p>
-            <p class="mt-1 text-sm leading-relaxed text-paper/60">
-              3 miesiące gwarancji: usterki i błędy w uzgodnionym zakresie
-              usuwamy bez dodatkowych opłat, na zasadach określonych w umowie.
-            </p>
-          </div>
-        </li>
-      </ul>
     </div>
 
     <div class="mt-12 flex flex-col gap-2 border-t border-paper/15 pt-6 font-mono text-xs text-paper/70 sm:flex-row sm:items-center sm:justify-between">

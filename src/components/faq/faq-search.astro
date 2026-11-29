@@ -93,7 +93,8 @@
       items.forEach((item) => {
         const inCategory =
           category === "all" ||
-          item.closest("[data-faq-group]")?.id === category
+          item.closest<HTMLElement>("[data-faq-group]")?.dataset.faqGroupId ===
+            category
         const matches = !needle || (item.dataset.search || "").includes(needle)
         const show = inCategory && matches
         item.hidden = !show
