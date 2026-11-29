@@ -1,12 +1,18 @@
 ---
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { Menu } from "lucide-react"
+import { Menu, X } from "lucide-react"
 
 interface Props {
   /** "home" keeps in-page anchors, "page" prefixes them with "/" */
   variant?: "home" | "page"
-  current?: "wiedza" | "realizacje" | "oferta" | "o-mnie" | "jak-pracuje"
+  current?:
+    | "growth-lab"
+    | "wiedza"
+    | "o-mnie"
+    | "przedsiewziecia"
+    | "jak-pracuje"
+    | "newsletter"
   /** Globalny pasek postępu — na artykułach zastępuje go dedykowany ReadingProgress. */
   showProgress?: boolean
 }
@@ -14,17 +20,33 @@ interface Props {
 const { variant = "page", current, showProgress = true } = Astro.props
 
 const homeHref = variant === "home" ? "#" : "/"
-const consultationUrl = "/rozmowa/"
+const newsletterUrl = "/newsletter/"
 
-const navItems = [
-  { label: "Realizacje", href: "/realizacje/", current: "realizacje" },
-  { label: "Oferta", href: "/oferta/", current: "oferta" },
-  { label: "Jak pracuję", href: "/jak-pracuje/", current: "jak-pracuje" },
+interface NavItem {
+  label: string
+  href: string
+  current?: string
+}
+
+const navItems: NavItem[] = [
   { label: "O mnie", href: "/o-mnie/", current: "o-mnie" },
+  {
+    label: "Przedsięwzięcia",
+    href: "/przedsiewziecia/",
+    current: "przedsiewziecia",
+  },
+  { label: "Tau Technologies", href: "/przedsiewziecia/#tau-technologies" },
+  { label: "Growth Lab", href: "/growth-lab/", current: "growth-lab" },
   { label: "Wiedza", href: "/wiedza/", current: "wiedza" },
 ]
 
-const isCurrent = (item: (typeof navItems)[number]) =>
+const mobileItems: NavItem[] = [
+  { label: "Strona główna", href: homeHref },
+  ...navItems,
+  { label: "Kontakt", href: "/kontakt/" },
+]
+
+const isCurrent = (item: NavItem) =>
   item.current !== undefined && current === item.current
 ---
 
@@ -109,46 +131,96 @@ const isCurrent = (item: (typeof navItems)[number]) =>
       </button>
 
       <a
-        href={consultationUrl}
+        href={newsletterUrl}
         class={cn(
           buttonVariants({ size: "sm" }),
           "hidden h-11 rounded-[6px] px-4 text-sm sm:inline-flex"
         )}
       >
-        Umów rozmowę
+        Dziennik Foundera
       </a>
 
-      <details class="relative lg:hidden">
+      <details id="mobile-menu" class="lg:hidden">
         <summary
           class="flex size-11 cursor-pointer list-none items-center justify-center rounded-lg border border-line text-ink [&::-webkit-details-marker]:hidden"
           aria-label="Menu"
         >
-          <Menu className="size-5" />
+          <Menu className="menu-icon-open size-5" aria-hidden="true" />
+          <X className="menu-icon-close size-5" aria-hidden="true" />
         </summary>
-        <div class="absolute top-full right-0 mt-2 w-72 rounded-xl border border-line bg-paper p-2 shadow-lg">
-          <nav aria-label="Nawigacja mobilna" class="flex flex-col">
-            {navItems.map((item) => (
+
+        <div class="menu-panel absolute inset-x-0 top-full z-30 overflow-y-auto overscroll-contain border-t border-line bg-paper">
+          <div class="flex min-h-full flex-col px-4 pt-6 pb-10">
+            <div class="flex items-baseline justify-between gap-4 border-b border-line pb-3">
+              <p class="tag-mono text-ink-soft">Spis</p>
+              <p class="tag-mono text-ink-soft">
+                {String(mobileItems.length).padStart(2, "0")}
+              </p>
+            </div>
+
+            <nav aria-label="Nawigacja mobilna">
+              <ul>
+                {mobileItems.map((item, index) => (
+                  <li
+                    class="menu-item border-b border-line"
+                    style={`--i:${index}`}
+                  >
+                    <a
+                      href={item.href}
+                      aria-current={isCurrent(item) ? "page" : undefined}
+                      class:list={[
+                        "group flex items-baseline gap-4 py-5",
+                        { "is-active": isCurrent(item) },
+                      ]}
+                    >
+                      <span
+                        class:list={[
+                          "tag-mono shrink-0",
+                          isCurrent(item) ? "text-signal-ink" : "text-ink-soft",
+                        ]}
+                        aria-hidden="true"
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span class="display-3 flex-1">{item.label}</span>
+                      <span
+                        class:list={[
+                          "mt-1 size-1.5 shrink-0 self-center transition-colors",
+                          isCurrent(item)
+                            ? "bg-signal"
+                            : "bg-line group-hover:bg-signal",
+                        ]}
+                        aria-hidden="true"
+                      ></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div class="mt-auto pt-10">
               <a
-                href={item.href}
-                aria-current={isCurrent(item) ? "page" : undefined}
-                class:list={[
-                  "rounded-lg px-3 py-3 text-sm text-ink-soft hover:bg-secondary hover:text-ink",
-                  { "is-active": isCurrent(item) },
-                ]}
+                href={newsletterUrl}
+                class={cn(
+                  buttonVariants({ size: "lg" }),
+                  "h-12 w-full rounded-[6px] text-sm"
+                )}
               >
-                {item.label}
+                Dołącz do Dziennika Foundera
               </a>
-            ))}
-          </nav>
-          <a
-            href={consultationUrl}
-            class={cn(
-              buttonVariants({ size: "sm" }),
-              "mt-1 h-11 w-full rounded-[6px] text-sm"
-            )}
-          >
-            Umów rozmowę
-          </a>
+
+              <div class="mt-6 flex flex-col gap-2 border-t border-line pt-4">
+                <a
+                  href="https://www.linkedin.com/in/karol-modelski/"
+                  rel="me noopener"
+                  target="_blank"
+                  class="inline-flex min-h-11 w-full items-center font-mono text-xs tracking-[0.02em] text-ink-soft transition-colors hover:text-ink"
+                >
+                  LinkedIn
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </details>
     </div>
@@ -161,3 +233,30 @@ const isCurrent = (item: (typeof navItems)[number]) =>
     ></span>
   )}
 </header>
+
+<script>
+  const menu = document.getElementById(
+    "mobile-menu"
+  ) as HTMLDetailsElement | null
+
+  if (menu) {
+    const sync = () => document.body.classList.toggle("menu-open", menu.open)
+
+    menu.addEventListener("toggle", sync)
+
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menu.open = false
+      })
+    })
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) menu.open = false
+    })
+
+    const desktop = window.matchMedia("(min-width: 1024px)")
+    desktop.addEventListener("change", (event) => {
+      if (event.matches) menu.open = false
+    })
+  }
+</script>

@@ -1,0 +1,14 @@
+---
+import { mailerLiteFormId } from "@/data/mailing"
+---
+
+<!--
+  Osadzony formularz MailerLite. Markup i treść (nagłówek, zgoda, przycisk)
+  pochodzą z panelu MailerLite — tutaj tylko klasa `newsletter-embed`,
+  która dopasowuje jego układ do siatki strony (global.css).
+-->
+<div
+  id="newsletter-signup"
+  class="ml-embedded newsletter-embed w-full"
+  data-form={mailerLiteFormId}
+></div>

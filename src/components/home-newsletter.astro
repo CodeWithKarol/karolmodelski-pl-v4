@@ -1,0 +1,94 @@
+---
+import { ArrowRight } from "lucide-react"
+import NewsletterSignup from "@/components/newsletter-signup.astro"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+
+const inside = [
+  "Jedna historia, rzeczywisty dylemat, decyzja i wniosek",
+  "Kulisy rozwoju Tau Technologies",
+  "Eksperymenty Growth Lab i ograniczenia wyników",
+]
+---
+
+<section
+  id="newsletter"
+  class="section-y border-t border-line bg-surface-muted text-ink"
+>
+  <div class="shell">
+    <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-6">
+        <p class="eyebrow">04 · Dziennik Foundera</p>
+
+        <h2 class="display-2 mt-6">
+          Historie biznesowe, których zakończenia jeszcze nie znam.
+        </h2>
+
+        <p class="copy mt-6">
+          Większość historii o budowaniu firm poznajemy po fakcie.
+        </p>
+
+        <p class="copy mt-4">
+          Mnie interesuje również to, co dzieje się wcześniej. Decyzje
+          podejmowane przy niepełnych informacjach. Poszukiwanie klientów.
+          Zmiany kierunku. Eksperymenty, które nie zawsze przynoszą oczekiwane
+          efekty.
+        </p>
+
+        <p class="copy mt-4">
+          <strong class="font-semibold text-ink">Dziennik Foundera</strong> to
+          miejsce, w którym dokumentuję rozwój Tau Technologies, własne
+          eksperymenty i kolejne etapy mojej drogi od programisty do
+          przedsiębiorcy.
+        </p>
+
+        <ul class="mt-8 grid gap-3 border-t border-line pt-6">
+          {inside.map((item) => (
+            <li class="flex items-baseline gap-3 text-sm text-ink-soft">
+              <span
+                class="mt-1 size-1.5 shrink-0 bg-signal"
+                aria-hidden="true"
+              ></span>
+              {item}
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-8">
+          <a
+            href="/newsletter/"
+            class={cn(
+              buttonVariants({ variant: "outline", size: "lg" }),
+              "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
+            )}
+          >
+            Poznaj Dziennik Foundera
+            <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 lg:col-start-8">
+        <div class="relative border border-line bg-card p-6 text-ink sm:p-7">
+          <span
+            class="absolute inset-x-0 top-0 h-[3px] bg-signal"
+            aria-hidden="true"
+          ></span>
+          <div class="flex items-baseline justify-between gap-4">
+            <p class="tag-mono text-ink-soft">Zapis</p>
+            <p class="tag-mono text-ink-soft">Dziennik Foundera</p>
+          </div>
+
+          <div class="mt-5">
+            <NewsletterSignup />
+          </div>
+
+          <p class="mt-5 border-t border-line pt-4 text-xs leading-relaxed text-ink-soft">
+            Po zapisie potwierdź adres linkiem w wiadomości. Częstotliwość
+            wysyłki do ustalenia. Możesz zrezygnować w dowolnym momencie.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

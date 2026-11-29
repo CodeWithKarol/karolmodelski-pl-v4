@@ -1,0 +1,41 @@
+---
+/**
+ * Podpisana ilustracja techniczna. Bez ramki i tła — rysunek jest
+ * elementem kompozycji, a nie „kartą”. Podpis i numer siedzą na linii
+ * pod ilustracją, jak w drukowanym raporcie.
+ * Wariant `dark` do sekcji `on-ink`.
+ */
+interface Props {
+  caption: string
+  index?: string
+  tone?: "light" | "dark"
+  class?: string
+}
+
+const { caption, index, tone = "light", class: className } = Astro.props
+const dark = tone === "dark"
+---
+
+<figure class:list={[className]}>
+  <div class:list={[dark ? "text-paper" : "text-ink"]}>
+    <slot />
+  </div>
+
+  <figcaption
+    class:list={[
+      "mt-5 flex items-baseline justify-between gap-3 border-t pt-3",
+      dark ? "border-paper/20" : "border-line",
+    ]}
+  >
+    <span class:list={["tag-mono", dark ? "text-paper/60" : "text-ink-soft"]}>
+      {caption}
+    </span>
+    {index && (
+      <span
+        class:list={["tag-mono", dark ? "text-paper/70" : "text-ink-soft"]}
+      >
+        {index}
+      </span>
+    )}
+  </figcaption>
+</figure>

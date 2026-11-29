@@ -1,0 +1,96 @@
+---
+/**
+ * Wspólny szablon hero podstron: pasek breadcrumbów na linii, eyebrow,
+ * tytuł w dużej skali, lead i akcje w kolumnie 8/12; po prawej „aside” —
+ * ilustracja, zdjęcie albo panel funkcjonalny w kolumnie 4/12.
+ * Bez ramki wokół aside: obraz jest częścią kompozycji, nie kartą.
+ */
+interface Props {
+  breadcrumb: string
+  /** Opcjonalny poziom pośredni, np. Growth Lab → Eksperymenty. */
+  parent?: { label: string; href: string }
+  eyebrow: string
+  title: string
+  lede?: string
+  /** Wyrównanie kolumn na desktopie — `start` dla wysokich paneli (formularz). */
+  align?: "center" | "start"
+  class?: string
+}
+
+const {
+  breadcrumb,
+  parent,
+  eyebrow,
+  title,
+  lede,
+  align = "start",
+  class: className,
+} = Astro.props
+
+const hasCopy = Astro.slots.has("default")
+const hasActions = Astro.slots.has("actions")
+---
+
+<section class="relative overflow-hidden bg-paper">
+  <div
+    aria-hidden="true"
+    class="grain pointer-events-none absolute inset-0 -z-10 opacity-50"
+  ></div>
+
+  <div class:list={["shell pt-6 pb-14 sm:pt-8 sm:pb-20", className]}>
+    <nav aria-label="Ścieżka nawigacji" class="border-b border-line pb-4">
+      <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] tracking-[0.14em] text-ink-soft uppercase">
+        <li>
+          <a class="transition-colors hover:text-ink" href="/">
+            Strona główna
+          </a>
+        </li>
+        {parent && (
+          <>
+            <li aria-hidden="true">/</li>
+            <li>
+              <a class="transition-colors hover:text-ink" href={parent.href}>
+                {parent.label}
+              </a>
+            </li>
+          </>
+        )}
+        <li aria-hidden="true">/</li>
+        <li class="text-ink" aria-current="page">
+          {breadcrumb}
+        </li>
+      </ol>
+    </nav>
+
+    <div
+      class:list={[
+        "mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12",
+        align === "start" ? "lg:items-start" : "lg:items-center",
+      ]}
+    >
+      <div class="lg:col-span-8">
+        <p class="eyebrow">{eyebrow}</p>
+
+        <h1 class="display-1 mt-6">{title}</h1>
+
+        {lede && <p class="lede mt-7 max-w-[46ch]">{lede}</p>}
+
+        {hasCopy && (
+          <div class="mt-5">
+            <slot />
+          </div>
+        )}
+
+        {hasActions && (
+          <div class="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+            <slot name="actions" />
+          </div>
+        )}
+      </div>
+
+      <div class="lg:col-span-4 lg:col-start-9 lg:pt-2">
+        <slot name="aside" />
+      </div>
+    </div>
+  </div>
+</section>

@@ -2,165 +2,74 @@
 import Layout from "@/layouts/main.astro"
 import SiteHeader from "@/components/site-header.astro"
 import CompactFooter from "@/components/compact-footer.astro"
-import CareerTimeline from "@/components/about/career-timeline.astro"
-import ResponsibilitySplit from "@/components/about/responsibility-split.astro"
-import PrincipleList from "@/components/about/principle-list.astro"
-import FitColumns from "@/components/about/fit-columns.astro"
-import { Image } from "astro:assets"
-import { ArrowRight } from "lucide-react"
+import PhotoFigure from "@/components/photo-figure.astro"
+import ProcessFlow from "@/components/process-flow.astro"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { ArrowRight } from "lucide-react"
 import portrait from "@/assets/images/karol-modelski-portrait.webp"
-import thinking from "@/assets/images/about/b01-thinking-partner.webp"
-import supplementaryPortrait from "@/assets/images/about/b02-approachable-expert.webp"
 import workspace from "@/assets/images/about/b03-consultants-workspace.webp"
-import talk from "@/assets/images/about/b04-playwright-talk.webp"
+import wystapienie from "@/assets/images/karol-modelski-wystapienie.webp"
 
 const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
 const pageURL = new URL("/o-mnie/", siteURL).toString()
 const siteRoot = new URL("/", siteURL).toString()
 
-const metaTitle =
-  "Karol Modelski – o mnie i moim doświadczeniu | Tworzenie aplikacji"
+const metaTitle = "O mnie — Karol Modelski"
 const metaDescription =
-  "Poznaj Karola Modelskiego. Doświadczenie przy systemach dla banków i dużych firm, podejście do tworzenia aplikacji i przykład realizacji Numerabble."
+  "Poznaj moją drogę od programowania do przedsiębiorczości technologicznej."
 
-const consultationUrl = "/rozmowa/"
+const navItems = [
+  { href: "#kod", label: "Kod" },
+  { href: "#produkt", label: "Produkt" },
+  { href: "#biznes", label: "Biznes" },
+  { href: "#skill-stacking", label: "Skill Stacking" },
+  { href: "#wartosci", label: "Wartości" },
+  { href: "#teraz", label: "Teraz" },
+]
 
-const experience = [
+const skills = [
+  { label: "Inżynieria oprogramowania" },
+  { label: "Myślenie produktowe" },
+  { label: "Marketing" },
+  { label: "Sprzedaż" },
+  { label: "Organizacja biznesu" },
+]
+
+const beliefs = [
   {
-    period: "2025 – obecnie",
-    company: "GFT Technologies",
-    role: "Senior Angular Developer",
-    summary:
-      "Rozwój aplikacji dla sektora bankowego, architektura Nx Monorepo i narzędzia AI wspierające pracę zespołu.",
-    stack: "Angular · TypeScript · Nx · RxJS · React Native",
+    title: "Praktyka przed deklaracjami.",
+    description: "Weryfikuję pomysły w działaniu.",
   },
   {
-    period: "2023 – 2025",
-    company: "Silent Eight",
-    role: "JavaScript Developer",
-    summary:
-      "Architektura frontendowa platformy IRIS — systemu AI do monitorowania transakcji i name screeningu.",
-    stack: "Angular · React · NgRx · RxJS · Jest · Cypress",
+    title: "Wartość przed liczbą funkcji.",
+    description: "Zaczynam od problemu.",
   },
   {
-    period: "2021 – 2023",
-    company: "BNP Paribas Bank Polska",
-    role: "Software Developer",
-    summary:
-      "Współtworzenie platformy bankowości elektronicznej GOonline i modernizacja krytycznych systemów finansowych.",
-    stack: "Angular · AngularJS · TypeScript · NgRx · Nx",
+    title: "Transparentność przed pewnością na pokaz.",
+    description: "Oddzielam obserwacje od wyników.",
   },
   {
-    period: "2019 – 2021",
-    company: "Amway",
-    role: "JavaScript Developer",
-    summary:
-      "Rozwój platformy BOSS — systemu klasy enterprise dla Niezależnych Przedsiębiorców Amway.",
-    stack: "Angular · TypeScript · RxJS · Jasmine · Karma",
+    title: "Prostota przed komplikowaniem.",
+    description: "Najpierw rozumiem proces, później go automatyzuję.",
   },
 ]
 
-const responsibilityGroups = [
+const current = [
   {
-    label: "Ty",
-    lead: "Wizja i kontekst",
-    items: [
-      "dla kogo jest produkt i jaki problem rozwiązuje,",
-      "cele biznesowe i priorytety,",
-      "decyzje o kierunku produktu.",
-    ],
+    name: "Tau Technologies",
+    description: "studio produktów cyfrowych",
+    href: "/przedsiewziecia/#tau-technologies",
   },
   {
-    label: "Razem",
-    lead: "Zakres i kompromisy",
-    items: [
-      "zakres pierwszej wersji,",
-      "kolejność funkcji i decyzje,",
-      "koszt, termin i konsekwencje.",
-    ],
+    name: "Growth Lab",
+    description: "eksperymenty we własnym biznesie",
+    href: "/growth-lab/",
   },
   {
-    label: "Ja",
-    lead: "Technologia i realizacja",
-    items: [
-      "wybór technologii i architektura,",
-      "organizacja prac i koordynacja specjalistów,",
-      "testy, odbiór i przekazanie produktu.",
-    ],
-  },
-]
-
-const principles = [
-  {
-    title: "Jasne ustalenia",
-    description:
-      "Przed startem wiemy, co powstaje, w jakim terminie i za jaką kwotę.",
-  },
-  {
-    title: "Normalna komunikacja",
-    description:
-      "Problemy i wątpliwości nazywamy wprost. Bez technicznego żargonu i bez udawania, że wszystko jest oczywiste.",
-  },
-  {
-    title: "Regularne pokazywanie efektów",
-    description: "Widzisz postępy na bieżąco, a nie dopiero na końcu projektu.",
-  },
-  {
-    title: "Rozsądne podejście do budżetu",
-    description:
-      "Najpierw to, co daje realną wartość. Kolejne funkcje rozwijamy wtedy, kiedy mają sens.",
-  },
-  {
-    title: "Odpowiedzialność za ustalony zakres",
-    description:
-      "Zasady odbioru, przekazania kodu i gwarancji znasz przed rozpoczęciem prac.",
-  },
-]
-
-const goodFit = [
-  "Masz pomysł na aplikację internetową i chcesz przejść od koncepcji do pierwszej działającej wersji.",
-  "Wolisz etapować projekt i najpierw sprawdzić najważniejszą funkcję, zamiast od razu budować cały system.",
-  "Chcesz partnera, który pomoże uporządkować zakres, wyjaśni decyzje techniczne i zajmie się koordynacją.",
-]
-
-const badFit = [
-  "Potrzebujesz od razu bardzo rozbudowanego systemu, którego nie da się sensownie podzielić na etapy.",
-  "Szukasz wyłącznie programisty do wykonania z góry określonych zadań, bez wsparcia w organizacji projektu.",
-  "Oczekujesz gwarancji, że sam produkt odniesie sukces rynkowy.",
-]
-
-const profileLinks = [
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/karol-modelski/",
-    description: "Doświadczenie zawodowe i kontakt.",
-  },
-  {
-    label: "GitHub",
-    href: "https://github.com/CodeWithKarol",
-    description: "Profil techniczny i projekty.",
-  },
-  {
-    label: "Wizytówka Google",
-    href: "https://g.page/r/CZSVfAGtTiIzEBM",
-    description: "Dane firmy i opinie.",
-  },
-  {
-    label: "Realizacje",
-    href: "/realizacje/",
-    description: "Przykłady rzeczywistych projektów.",
-  },
-  {
-    label: "Wiedza",
-    href: "/wiedza/",
-    description: "Poradniki o tworzeniu aplikacji.",
-  },
-  {
-    label: "FAQ",
-    href: "/faq/",
-    description: "Najczęstsze pytania o współpracę.",
+    name: "Dziennik Foundera",
+    description: "zapis przedsiębiorczej drogi",
+    href: "/newsletter/",
   },
 ]
 
@@ -182,30 +91,12 @@ const breadcrumbSchema = {
     },
   ],
 }
-
-const aboutSchema = {
-  "@type": "AboutPage",
-  "@id": `${pageURL}#about`,
-  url: pageURL,
-  name: metaTitle,
-  description: metaDescription,
-  inLanguage: "pl-PL",
-  isPartOf: { "@id": `${siteRoot}#website` },
-  mainEntity: { "@id": `${siteRoot}#person` },
-  about: { "@id": `${siteRoot}#person` },
-  primaryImageOfPage: {
-    "@type": "ImageObject",
-    url: new URL(portrait.src, siteURL).toString(),
-    width: portrait.width,
-    height: portrait.height,
-  },
-}
 ---
 
 <Layout
   title={metaTitle}
   description={metaDescription}
-  jsonLd={[breadcrumbSchema, aboutSchema]}
+  jsonLd={[breadcrumbSchema]}
 >
   <a
     href="#main"
@@ -217,14 +108,15 @@ const aboutSchema = {
   <SiteHeader variant="page" current="o-mnie" />
 
   <main id="main">
-    <section class="relative overflow-hidden bg-paper">
+    {/* Hero — magazynowy profil: masthead, duży portret, osobiste wprowadzenie. */}
+    <section class="about-hero relative overflow-hidden bg-paper">
       <div
         aria-hidden="true"
         class="grain pointer-events-none absolute inset-0 -z-10 opacity-50"
       ></div>
 
-      <div class="shell pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-24 lg:pb-28">
-        <nav aria-label="Ścieżka nawigacji">
+      <div class="shell pt-6 pb-14 sm:pt-8 sm:pb-20">
+        <nav aria-label="Ścieżka nawigacji" class="border-b border-line pb-4">
           <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] tracking-[0.14em] text-ink-soft uppercase">
             <li>
               <a class="transition-colors hover:text-ink" href="/">
@@ -232,509 +124,319 @@ const aboutSchema = {
               </a>
             </li>
             <li aria-hidden="true">/</li>
-            <li aria-current="page">O mnie</li>
+            <li aria-current="page" class="text-ink">
+              O mnie
+            </li>
           </ol>
         </nav>
 
-        <div class="mt-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="mt-10 grid grid-cols-1 items-start gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-7">
-            <p class="flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] text-ink-soft uppercase">
-              <span class="h-px w-8 bg-signal" aria-hidden="true" />O mnie
+            <p class="eyebrow about-rise" style="--d:0ms">
+              Profil · Przedsiębiorczość technologiczna
             </p>
 
-            <h1 class="mt-6 font-heading text-[clamp(2.5rem,1.5rem+3vw,5rem)] leading-[1.02] font-semibold tracking-tight text-balance">
-              Cześć, jestem Karol.
+            <h1 class="display-1 about-rise mt-6" style="--d:70ms">
+              Od programisty do przedsiębiorcy technologicznego.
             </h1>
 
-            <p class="mt-5 max-w-2xl font-heading text-[clamp(1.5rem,1.2rem+1vw,2rem)] leading-[1.25] font-medium tracking-tight text-balance text-ink">
-              Pomagam zamieniać pomysły w działające produkty.
+            <p class="lede about-rise mt-7 max-w-[46ch]" style="--d:140ms">
+              Cześć, jestem Karol Modelski. Rozwijam własne przedsięwzięcia
+              technologiczne i zapisuję tę drogę — decyzje, eksperymenty i
+              wnioski.
             </p>
 
-            <p class="mt-5 max-w-[38rem] text-[17px] leading-[1.7] text-pretty text-ink-soft sm:text-lg">
-              Od ponad 7 lat pracuję przy oprogramowaniu dla banków i dużych
-              organizacji. Dziś pomagam osobom z pomysłem przejść od koncepcji
-              do pierwszej działającej wersji. Nie chodzi o wielki system od
-              pierwszego dnia — o wersję, którą można pokazać użytkownikom i
-              sprawdzić w praktyce.
-            </p>
-
-            <div class="mt-8">
+            <div
+              class="about-rise mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center"
+              style="--d:210ms"
+            >
               <a
-                href={consultationUrl}
+                href="/przedsiewziecia/"
                 class={cn(
                   buttonVariants({ size: "lg" }),
+                  "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
+                )}
+              >
+                Poznaj moje przedsięwzięcia
+                <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
+              </a>
+              <a
+                href="/newsletter/"
+                class={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
                   "h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
                 )}
               >
-                Porozmawiajmy o Twoim pomyśle
-                <ArrowRight aria-hidden="true" />
+                Dołącz do Dziennika Foundera
               </a>
-              <p class="mt-4 text-sm leading-relaxed text-ink-soft">
-                Bezpłatna rozmowa · 20 minut · Bez zobowiązań
-              </p>
             </div>
           </div>
 
-          <figure class="mx-auto w-full max-w-[28rem] lg:col-span-5">
-            <Image
+          <div class="about-rise lg:col-span-5" style="--d:140ms">
+            <PhotoFigure
               src={portrait}
-              alt="Karol Modelski — portret"
-              widths={[480, 720, 960, 1086]}
-              sizes="(min-width: 1024px) 460px, (min-width: 640px) 448px, calc(100vw - 2rem)"
-              quality={84}
-              loading="eager"
-              decoding="async"
-              class="aspect-[3/4] w-full rounded-lg border border-line object-cover object-top"
+              alt="Karol Modelski w grafitowym swetrze"
+              caption="Portret"
+              index="Fot. 01"
+              aspect="aspect-[3/4]"
+              widths={[480, 720, 960, 1200]}
+              sizes="(min-width: 1024px) 38vw, calc(100vw - 2rem)"
+              priority
             />
-            <figcaption class="mt-3 font-mono text-[10px] tracking-[0.14em] text-ink-soft uppercase">
-              Karol Modelski · techniczny partner pomysłodawców
-            </figcaption>
-          </figure>
+          </div>
         </div>
       </div>
     </section>
 
+    <nav
+      aria-label="Spis treści"
+      data-section-nav
+      class="border-y border-line bg-paper/95 lg:sticky lg:top-16 lg:z-30 lg:backdrop-blur"
+    >
+      <div class="shell">
+        <ul class="flex flex-wrap items-center gap-x-6 text-sm text-ink-soft">
+          {navItems.map(({ href, label }) => (
+            <li>
+              <a
+                href={href}
+                class="inline-flex min-h-11 items-center whitespace-nowrap transition-colors hover:text-ink"
+              >
+                <span class="u-sweep">{label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+
+    {/* Rozdział 01 — Kod */}
+    <section id="kod" class="section-y border-t border-line bg-surface-muted">
+      <div class="shell">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div class="lg:col-span-6">
+            <p class="chapter-n" aria-hidden="true">
+              01
+            </p>
+            <p class="eyebrow mt-4">Rozdział 01 · Kod</p>
+            <h2 class="display-2 mt-6">Zaczęło się od kodu</h2>
+
+            <p class="copy mt-6">
+              Rozwijałem się jako frontend developer, między innymi w
+              ekosystemie Angulara, pracując nad rozbudowanymi systemami dla
+              dużych organizacji. Technologia nauczyła mnie rozkładać złożone
+              problemy na mniejsze części, szukać przyczyn i sprawdzać
+              rozwiązania.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 lg:col-start-8">
+            <PhotoFigure
+              src={workspace}
+              alt="Biurko z otwartym notatnikiem, szkicami interfejsu i laptopem"
+              caption="Praca nad produktem"
+              index="Fot. 02"
+              aspect="aspect-[4/3]"
+              widths={[480, 720, 960]}
+              sizes="(min-width: 1024px) 40vw, calc(100vw - 2rem)"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Rozdział 02 — Produkt (cytat + narracja) */}
+    <section id="produkt" class="section-y border-t border-line bg-paper">
+      <div class="shell">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-5">
+            <p class="chapter-n" aria-hidden="true">
+              02
+            </p>
+            <p class="eyebrow mt-4">Rozdział 02 · Produkt</p>
+            <h2 class="display-2 mt-6">Od technologii do produktu</h2>
+          </div>
+
+          <div class="lg:col-span-6 lg:col-start-7">
+            <blockquote class="pull-quote">
+              Dobry kod nie zastąpi zrozumienia użytkownika.
+            </blockquote>
+            <p class="copy mt-7">
+              Z czasem coraz ważniejsze stawało się dla mnie pytanie, co
+              właściwie warto zbudować. Przy tworzeniu aplikacji trzeba także
+              ustalić priorytety, porozmawiać z klientem i zdecydować, czego
+              jeszcze nie robić.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Rozdział 03 — Biznes */}
     <section
-      id="doswiadczenie"
+      id="biznes"
       class="section-y border-t border-line bg-surface-muted"
     >
       <div class="shell">
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
-          <div class="lg:col-span-3">
-            <p class="font-mono text-[10px] tracking-[0.2em] text-ink-soft uppercase lg:sticky lg:top-24">
-              01 · Doświadczenie
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-5">
+            <p class="chapter-n" aria-hidden="true">
+              03
             </p>
+            <p class="eyebrow mt-4">Rozdział 03 · Biznes</p>
+            <h2 class="display-2 mt-6">Od produktu do biznesu</h2>
+
+            <a
+              href="/przedsiewziecia/"
+              class="group mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
+            >
+              <span class="u-sweep">Poznaj moje przedsięwzięcia</span>
+              <ArrowRight
+                className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </a>
           </div>
 
-          <div class="lg:col-span-9">
-            <h2 class="max-w-3xl font-heading text-[clamp(2rem,1.4rem+1.8vw,2.75rem)] leading-[1.12] font-semibold tracking-tight text-balance">
-              Duże systemy nauczyły mnie, że decyzje na starcie mają znaczenie.
-            </h2>
-            <div class="mt-6 grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-12">
-              <div class="md:col-span-7">
-                <p class="max-w-[38rem] text-[17px] leading-[1.7] text-pretty text-ink-soft sm:text-lg">
-                  Lata pracy przy systemach bankowych i enterprise nauczyły mnie
-                  patrzeć na produkt szerzej niż na kod: wymagania, ryzyka,
-                  jakość i konsekwencje zmian. To doświadczenie przenoszę dziś
-                  na mniejsze projekty, w których liczy się każda decyzja i
-                  budżet. Dzięki temu wiem, gdzie kończy się dobra funkcja, a
-                  zaczyna niepotrzebna złożoność.
-                </p>
-              </div>
-
-              <figure class="md:col-span-5">
-                <Image
-                  src={workspace}
-                  alt="Biurko z otwartym notatnikiem, szkicami interfejsu i laptopem"
-                  widths={[480, 720, 960]}
-                  sizes="(min-width: 1024px) 320px, (min-width: 768px) 40vw, calc(100vw - 2rem)"
-                  quality={84}
-                  loading="lazy"
-                  decoding="async"
-                  class="aspect-[16/9] w-full rounded-lg border border-line object-cover md:aspect-[4/3]"
-                />
-                <figcaption class="mt-3 text-xs leading-relaxed text-ink-soft">
-                  Ilustracja koncepcyjna: notatki, szkice i praca nad zakresem.
-                </figcaption>
-              </figure>
-            </div>
-
-            <div class="mt-12 border-t border-line pt-8">
-              <p class="mb-8 text-sm leading-relaxed text-ink-soft">
-                Poniżej historia zatrudnienia — nie lista klientów obecnych
-                projektów.
-              </p>
-              <CareerTimeline entries={experience} />
-            </div>
+          <div class="lg:col-span-6 lg:col-start-7">
+            <p class="copy">
+              Dzisiaj wspólnie z zespołem rozwijam Tau Technologies. Uczę się
+              pozyskiwać klientów, projektować ofertę, prowadzić sprzedaż i
+              organizować pracę tak, żeby biznes był powtarzalny i rentowny.
+            </p>
+            <blockquote class="pull-quote mt-7">
+              Nie mam jeszcze gotowego przepisu na skalowanie firmy. Dokumentuję
+              proces jego poszukiwania.
+            </blockquote>
           </div>
         </div>
       </div>
     </section>
 
+    {/* Rozdział 04 — Skill Stacking */}
     <section
-      id="dzielenie-sie-wiedza"
+      id="skill-stacking"
       class="section-y border-t border-line bg-paper"
     >
       <div class="shell">
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
-          <div class="lg:col-span-3">
-            <p class="font-mono text-[10px] tracking-[0.2em] text-ink-soft uppercase lg:sticky lg:top-24">
-              02 · Wiedza
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div class="lg:col-span-5">
+            <PhotoFigure
+              src={wystapienie}
+              alt="Karol Modelski podczas szkolenia z automatyzacji testów (Playwright)"
+              caption="Szkolenie · Playwright"
+              index="Fot. 03"
+              aspect="aspect-[4/5]"
+              widths={[320, 480, 640, 768]}
+              sizes="(min-width: 1024px) 34vw, calc(100vw - 2rem)"
+            />
+          </div>
+
+          <div class="lg:col-span-6 lg:col-start-7">
+            <p class="chapter-n" aria-hidden="true">
+              04
+            </p>
+            <p class="eyebrow mt-4">Rozdział 04 · Skill Stacking</p>
+            <h2 class="display-2 mt-6">
+              Skill Stacking — kompetencje, które się uzupełniają
+            </h2>
+
+            <p class="mt-6 font-heading text-lg leading-snug font-semibold text-balance text-ink sm:text-xl">
+              Inżynieria oprogramowania → myślenie produktowe → marketing →
+              sprzedaż → organizacja biznesu.
+            </p>
+
+            <p class="copy mt-4">
+              Nie chodzi o to, by zostać ekspertem od wszystkiego, ale o to, by
+              lepiej rozumieć zależności między tymi obszarami.
             </p>
           </div>
+        </div>
 
-          <div class="lg:col-span-9">
-            <div class="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-12">
-              <figure class="md:col-span-5">
-                <Image
-                  src={talk}
-                  alt="Karol Modelski podczas szkolenia z automatyzacji testów (Playwright)"
-                  widths={[320, 480, 640, 800]}
-                  sizes="(min-width: 1024px) 420px, (min-width: 768px) 40vw, calc(100vw - 2rem)"
-                  quality={84}
-                  loading="lazy"
-                  decoding="async"
-                  class="aspect-[4/5] w-full rounded-lg border border-line object-cover object-top"
-                />
-                <figcaption class="mt-3 font-mono text-[10px] tracking-[0.14em] text-ink-soft uppercase">
-                  Szkolenie z automatyzacji testów · Playwright
-                </figcaption>
-              </figure>
-
-              <div class="md:col-span-7">
-                <h2 class="font-heading text-[clamp(2rem,1.4rem+1.8vw,2.75rem)] leading-[1.12] font-semibold tracking-tight text-balance">
-                  Lubię upraszczać to, co wydaje się skomplikowane.
-                </h2>
-                <p class="mt-5 max-w-[38rem] text-[17px] leading-[1.7] text-pretty text-ink-soft sm:text-lg">
-                  Prowadziłem szkolenie z automatyzacji testów w Playwright i
-                  piszę poradniki o tworzeniu aplikacji. Pokazuję, jak
-                  techniczne decyzje przekładają się na praktykę — bez zbędnego
-                  żargonu. Dobre wyjaśnienie jest częścią dobrego produktu.
-                </p>
-                <a
-                  href="/wiedza/"
-                  class="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
-                >
-                  Czytaj poradniki w centrum wiedzy
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-          </div>
+        <div class="mt-12 border-t border-line pt-10 lg:mt-16">
+          <ProcessFlow
+            steps={skills}
+            caption="Ścieżka kompetencji — od technologii do organizacji biznesu."
+          />
         </div>
       </div>
     </section>
 
+    {/* Rozdział 05 — Wartości (manifest) */}
     <section
-      id="filozofia"
+      id="wartosci"
+      class="section-y border-t border-line bg-surface-muted"
+    >
+      <div class="shell">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div class="max-w-3xl">
+            <p class="chapter-n" aria-hidden="true">
+              05
+            </p>
+            <p class="eyebrow mt-4">Rozdział 05 · Wartości</p>
+            <h2 class="display-2 mt-6">W co wierzę</h2>
+          </div>
+          <p class="tag-mono text-ink-soft">
+            {String(beliefs.length).padStart(2, "0")} zasady
+          </p>
+        </div>
+
+        <ol class="mt-12 grid grid-cols-1 gap-x-14 border-t border-line md:grid-cols-2">
+          {beliefs.map(({ title, description }, index) => (
+            <li class="border-b border-line py-8">
+              <span class="tag-mono text-signal-ink" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <p class="mt-3 font-heading text-2xl leading-snug font-semibold text-balance text-ink">
+                {title}
+              </p>
+              <p class="copy mt-2 text-base">{description}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    {/* Rozdział 06 — Teraz */}
+    <section
+      id="teraz"
       class="force-dark on-ink section-y border-t border-line bg-ink text-paper"
     >
       <div class="shell">
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
-          <div class="lg:col-span-3">
-            <p class="font-mono text-[10px] tracking-[0.2em] text-paper/65 uppercase lg:sticky lg:top-24">
-              03 · Filozofia pracy
-            </p>
-          </div>
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-7">
+            <p class="eyebrow">Rozdział 06 · Teraz</p>
+            <h2 class="display-2 mt-6">Co buduję teraz?</h2>
 
-          <div class="lg:col-span-9">
-            <h2 class="max-w-4xl font-heading text-[clamp(2rem,1.3rem+2vw,3rem)] leading-[1.1] font-semibold tracking-tight text-balance">
-              Nie każda wartościowa funkcja musi znaleźć się w pierwszej wersji
-              produktu.
-            </h2>
-            <p class="mt-6 max-w-[38rem] text-[17px] leading-[1.7] text-pretty text-paper/80 sm:text-lg">
-              Kiedy lista pomysłów rośnie, pomagam oddzielić to, co daje wartość
-              teraz, od tego, co może poczekać. Wyjaśniam koszt, ryzyko i
-              konsekwencje. Proponuję alternatywy. Decyzja zostaje po Twojej
-              stronie.
-            </p>
-
-            <ul class="mt-10 grid max-w-3xl grid-cols-1 gap-x-10 sm:grid-cols-2">
-              {[
-                "Świadome decyzje zamiast domysłów.",
-                "Konsekwencje zamiast obietnic.",
-                "Szacunek do budżetu i czasu.",
-                "Twoja decyzyjność na końcu.",
-              ].map((item) => (
-                <li class="border-t border-paper/15 py-3.5 text-[15px] leading-relaxed text-paper">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section
-      id="odpowiedzialnosc"
-      class="section-y border-t border-line bg-paper"
-    >
-      <div class="shell">
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
-          <div class="lg:col-span-3">
-            <p class="font-mono text-[10px] tracking-[0.2em] text-ink-soft uppercase lg:sticky lg:top-24">
-              04 · Odpowiedzialność
-            </p>
-          </div>
-
-          <div class="lg:col-span-9">
-            <div class="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-10">
-              <div class="md:col-span-7">
-                <h2 class="font-heading text-[clamp(2rem,1.4rem+1.8vw,2.75rem)] leading-[1.12] font-semibold tracking-tight text-balance">
-                  Ty, ja i decyzje pomiędzy nami.
-                </h2>
-                <p class="mt-5 max-w-[38rem] text-[17px] leading-[1.7] text-pretty text-ink-soft sm:text-lg">
-                  Nie przejmuję Twojego projektu. Biorę odpowiedzialność za
-                  techniczną stronę i organizację pracy, ale najważniejsze
-                  decyzje o produkcie nadal należą do Ciebie.
-                </p>
-              </div>
-
-              <figure class="md:col-span-5">
-                <Image
-                  src={thinking}
-                  alt="Karol Modelski szkicujący interfejs przy biurku"
-                  widths={[480, 720, 960, 1200]}
-                  sizes="(min-width: 1024px) 320px, (min-width: 768px) 40vw, calc(100vw - 2rem)"
-                  quality={84}
-                  loading="lazy"
-                  decoding="async"
-                  class="aspect-[4/3] w-full rounded-lg border border-line object-cover"
-                />
-                <figcaption class="mt-3 text-xs leading-relaxed text-ink-soft">
-                  Praca nad zakresem i pierwszymi szkicami — materiał
-                  ilustracyjny.
-                </figcaption>
-              </figure>
-            </div>
-
-            <div class="mt-10">
-              <ResponsibilitySplit groups={responsibilityGroups} />
-            </div>
-
-            <a
-              href="/jak-pracuje/"
-              class="mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
-            >
-              Zobacz, jak pracuję krok po kroku
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section
-      id="numerabble"
-      class="section-y border-t border-line bg-surface-muted"
-    >
-      <div class="shell">
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
-          <div class="lg:col-span-3">
-            <p class="font-mono text-[10px] tracking-[0.2em] text-ink-soft uppercase lg:sticky lg:top-24">
-              05 · Przykład
-            </p>
-          </div>
-
-          <div class="lg:col-span-9">
-            <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-              <div class="lg:col-span-5">
-                <h2 class="font-heading text-[clamp(1.75rem,1.4rem+1vw,2.25rem)] leading-[1.15] font-semibold tracking-tight text-balance">
-                  Numerabble: najpierw sprawdzić, czy gra działa.
-                </h2>
-                <p class="mt-5 text-[16px] leading-[1.7] text-pretty text-ink-soft sm:text-[17px]">
-                  Klient przez prawie 30 lat rozwijał koncepcję gry
-                  matematycznej. Miał listę przyszłych funkcji: rankingi,
-                  turnieje, rozgrywki online. Zamiast budować wszystko,
-                  wybraliśmy grywalną wersję w przeglądarce, która pozwalała
-                  sprawdzić najważniejszą mechanikę.
-                </p>
-                <p class="mt-3 text-[16px] leading-[1.7] text-pretty text-ink-soft sm:text-[17px]">
-                  To nie był kompromis jakościowy, tylko decyzja o kolejności.
-                  Podczas testów doprecyzowaliśmy zasady i zachowanie gry.
-                </p>
-                <a
-                  href="/realizacje/numerabble/"
-                  class="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
-                >
-                  Zobacz pełną historię Numerabble
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </a>
-              </div>
-
-              <figure class="lg:col-span-7">
-                <div class="overflow-hidden rounded-lg border border-line bg-paper">
-                  <video
-                    controls
-                    muted
-                    playsinline
-                    preload="none"
-                    poster="/showcase/numerabble-gameplay.webp"
-                    width="960"
-                    height="720"
-                    aria-label="Fragment rzeczywistej rozgrywki Numerabble — plansza, żetony gracza i panel punktacji"
-                    class="block aspect-[4/3] w-full object-cover"
-                  >
-                    <source
-                      src="/showcase/numerabble-gameplay.webm"
-                      type="video/webm"
-                    />
-                    Twoja przeglądarka nie obsługuje nagrań wideo.
-                    <a href="/showcase/numerabble-gameplay.webm">
-                      Otwórz nagranie
-                    </a>
-                    .
-                  </video>
-                </div>
-                <figcaption class="mt-3 text-sm leading-relaxed text-ink-soft">
-                  Fragment rzeczywistej rozgrywki. Nagranie bez dźwięku.
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="zasady" class="section-y border-t border-line bg-paper">
-      <div class="shell">
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
-          <div class="lg:col-span-3">
-            <p class="font-mono text-[10px] tracking-[0.2em] text-ink-soft uppercase lg:sticky lg:top-24">
-              06 · Zasady
-            </p>
-          </div>
-
-          <div class="lg:col-span-9">
-            <h2 class="font-heading text-[clamp(2rem,1.4rem+1.8vw,2.75rem)] leading-[1.12] font-semibold tracking-tight text-balance">
-              Pięć zasad, które porządkują współpracę.
-            </h2>
-            <p class="mt-5 max-w-[38rem] text-[17px] leading-[1.7] text-pretty text-ink-soft sm:text-lg">
-              Nie są to hasła na ścianie. To sposób, w jaki prowadzę projekty i
-              podejmuję decyzje. Zasady są proste, ale konsekwentnie stosowane.
-            </p>
-
-            <div class="mt-8">
-              <PrincipleList items={principles} />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section
-      id="dopasowanie"
-      class="section-y border-t border-line bg-surface-muted"
-    >
-      <div class="shell">
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
-          <div class="lg:col-span-3">
-            <p class="font-mono text-[10px] tracking-[0.2em] text-ink-soft uppercase lg:sticky lg:top-24">
-              07 · Dopasowanie
-            </p>
-          </div>
-
-          <div class="lg:col-span-9">
-            <h2 class="font-heading text-[clamp(2rem,1.4rem+1.8vw,2.75rem)] leading-[1.12] font-semibold tracking-tight text-balance">
-              Dla kogo to dobre dopasowanie?
-            </h2>
-
-            <div class="mt-8">
-              <FitColumns
-                good={goodFit}
-                bad={badFit}
-                note="Nie obiecuję sukcesu rynkowego. Mogę pomóc zbudować produkt i przygotować go do sprawdzenia w praktyce."
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="profile" class="section-y border-t border-line bg-paper">
-      <div class="shell">
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
-          <div class="lg:col-span-3">
-            <p class="font-mono text-[10px] tracking-[0.2em] text-ink-soft uppercase lg:sticky lg:top-24">
-              08 · Profile
-            </p>
-          </div>
-
-          <div class="lg:col-span-9">
-            <h2 class="font-heading text-[clamp(2rem,1.4rem+1.8vw,2.75rem)] leading-[1.12] font-semibold tracking-tight text-balance">
-              Możesz sprawdzić, kim jestem.
-            </h2>
-            <p class="mt-5 max-w-[38rem] text-[17px] leading-[1.7] text-pretty text-ink-soft sm:text-lg">
-              Nie musisz opierać się wyłącznie na tym, co napisałem na tej
-              stronie. Zajrzyj do publicznych profili i przykładów realizacji.
-            </p>
-
-            <ul class="mt-8 grid grid-cols-1 gap-x-10 gap-y-5 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-3">
-              {profileLinks.map(({ label, href, description }) => (
-                <li>
+            <ul class="mt-8 border-t border-paper/15">
+              {current.map(({ name, description, href }) => (
+                <li class="border-b border-paper/15">
                   <a
                     href={href}
-                    target={href.startsWith("http") ? "_blank" : undefined}
-                    rel={href.startsWith("http") ? "me noopener" : undefined}
-                    class="group inline-flex min-h-11 flex-col justify-center gap-1 text-sm"
+                    class="group flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
                   >
-                    <span class="font-medium text-ink underline decoration-line underline-offset-4 transition-colors group-hover:decoration-signal">
-                      {label}
+                    <span class="font-heading text-xl leading-snug font-semibold text-paper transition-colors group-hover:text-signal-bright sm:text-2xl">
+                      <span class="u-sweep">{name}</span>
                     </span>
-                    <span class="text-xs leading-relaxed text-ink-soft">
-                      {description}
-                    </span>
+                    <span class="text-sm text-paper/70">{description}</span>
                   </a>
                 </li>
               ))}
             </ul>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <section
-      id="kontakt"
-      class="force-dark on-ink section-y border-t border-line bg-ink text-paper"
-    >
-      <div class="shell">
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
-          <div class="lg:col-span-3">
-            <p class="font-mono text-[10px] tracking-[0.2em] text-paper/65 uppercase lg:sticky lg:top-24">
-              09 · Rozmowa
-            </p>
-            <figure class="mt-6 hidden max-w-[14rem] lg:block">
-              <Image
-                src={supplementaryPortrait}
-                alt="Karol Modelski w jasnym wnętrzu, siedzący w fotelu"
-                widths={[240, 360, 480]}
-                sizes="224px"
-                quality={84}
-                loading="lazy"
-                decoding="async"
-                class="aspect-[3/4] w-full rounded-lg border border-paper/15 object-cover"
-              />
-            </figure>
-          </div>
-
-          <div class="lg:col-span-9">
-            <h2 class="max-w-3xl font-heading text-[clamp(2rem,1.3rem+2vw,3.25rem)] leading-[1.08] font-semibold tracking-tight text-balance">
-              Chętnie poznam Twój pomysł.
-            </h2>
-            <p class="mt-5 max-w-[38rem] text-[17px] leading-[1.7] text-pretty text-paper/80 sm:text-lg">
-              Opowiesz mi, co chcesz stworzyć. W 20 minut sprawdzimy pierwszy
-              krok — bez zobowiązań i bez konieczności przygotowywania
-              dokumentacji technicznej.
-            </p>
-
-            <div class="mt-8">
-              <a
-                href={consultationUrl}
-                class={cn(
-                  buttonVariants({ size: "lg" }),
-                  "h-auto min-h-12 w-full gap-2 rounded-[6px] bg-paper px-6 py-3 text-center text-base text-balance whitespace-normal text-ink hover:bg-paper/85 sm:w-auto"
-                )}
-              >
-                Umów bezpłatną rozmowę
-                <ArrowRight aria-hidden="true" />
-              </a>
-              <p class="mt-4 text-sm leading-relaxed text-paper/60">
-                20 minut · Online · Bezpłatnie · Bez zobowiązań
-              </p>
-              <p class="mt-2 text-sm leading-relaxed text-paper/60">
-                Możliwość podpisania NDA przed rozmową.
-              </p>
-              <a
-                href="/checklista/"
-                class="mt-3 inline-flex min-h-11 items-center text-sm text-paper/60 underline decoration-paper/25 underline-offset-4 transition-colors hover:text-paper hover:decoration-signal"
-              >
-                Wolisz najpierw uporządkować pomysł? Pobierz checklistę.
-              </a>
-            </div>
-
-            <p class="mt-10 border-t border-paper/15 pt-5 font-heading text-lg font-semibold text-paper">
-              Do usłyszenia! Karol
+          <div class="lg:col-span-4 lg:col-start-9 lg:self-end">
+            <a
+              href="/newsletter/"
+              class={cn(
+                buttonVariants({ size: "lg" }),
+                "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] bg-paper px-6 py-3 text-center text-base text-balance whitespace-normal text-ink hover:bg-paper/85"
+              )}
+            >
+              Śledź kolejne etapy
+              <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
+            </a>
+            <p class="mt-3 text-sm text-paper/70">
+              Dołącz do Dziennika Foundera.
             </p>
           </div>
         </div>
@@ -744,3 +446,56 @@ const aboutSchema = {
 
   <CompactFooter />
 </Layout>
+
+<style>
+  /* Wejście hero — krótkie, transform+opacity, szanuje reduced-motion. */
+  .about-rise {
+    animation: about-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+  @keyframes about-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Wielki numer rozdziału — folio prowadzące przez narrację. */
+  .chapter-n {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+    line-height: 0.9;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    color: color-mix(in oklch, var(--ink) 16%, transparent);
+  }
+
+  /* Ciągły cytat z tekstu rozdziału — magazynowy moment pauzy. */
+  .pull-quote {
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--signal);
+    font-family: var(--font-editorial);
+    font-size: clamp(1.6rem, 1.15rem + 1.8vw, 2.5rem);
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-rise {
+      animation: none;
+    }
+  }
+  @media print {
+    .about-rise {
+      animation: none;
+      opacity: 1;
+    }
+  }
+</style>

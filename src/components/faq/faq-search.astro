@@ -16,9 +16,9 @@
       type="search"
       name="faq"
       autocomplete="off"
-      placeholder="np. cena, termin, NDA"
+      placeholder="np. Growth Lab, CRM, newsletter"
       aria-describedby="faq-status"
-      class="h-12 w-full rounded-lg border border-line bg-card pr-24 pl-4 text-base text-ink placeholder:text-ink-soft/70 focus-visible:border-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+      class="h-12 w-full rounded-lg border border-line bg-card pr-24 pl-4 text-base text-ink placeholder:text-ink-soft focus-visible:border-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
     />
     <button
       type="button"
@@ -93,7 +93,8 @@
       items.forEach((item) => {
         const inCategory =
           category === "all" ||
-          item.closest("[data-faq-group]")?.id === category
+          item.closest<HTMLElement>("[data-faq-group]")?.dataset.faqGroupId ===
+            category
         const matches = !needle || (item.dataset.search || "").includes(needle)
         const show = inCategory && matches
         item.hidden = !show

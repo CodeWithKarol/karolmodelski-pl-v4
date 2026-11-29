@@ -40,11 +40,20 @@ export default defineConfig({
       styles: ["normal"],
       subsets: ["latin", "latin-ext"],
     },
+    {
+      provider: fontProviders.fontsource(),
+      name: "Newsreader",
+      cssVariable: "--font-newsreader",
+      weights: ["400 600"],
+      styles: ["normal"],
+      subsets: ["latin", "latin-ext"],
+    },
   ],
   integrations: [
     react(),
     sitemap({
-      filter: (page) => !page.includes("/rozmowa/potwierdzenie"),
+      filter: (page) =>
+        !page.includes("/rozmowa/potwierdzenie") && !page.includes("/lab/"),
       serialize(item) {
         item.lastmod = lastmod
         return item

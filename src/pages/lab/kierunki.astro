@@ -1,0 +1,1638 @@
+---
+import { Image } from "astro:assets"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
+import Layout from "@/layouts/main.astro"
+import SiteHeader from "@/components/site-header.astro"
+import CompactFooter from "@/components/compact-footer.astro"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+import portrait from "@/assets/images/karol-modelski-portrait.webp"
+import wystapienie from "@/assets/images/karol-modelski-wystapienie.webp"
+
+/**
+ * Strona testowa — trzy kierunki wizualne na tych samych treściach.
+ * Nie jest linkowana w nawigacji i ma noindex. Produkcja zostaje bez zmian.
+ * Copy jest przeniesione 1:1 z home-hero / home-focus / home-ventures.
+ */
+
+const areas = [
+  {
+    name: "Budowanie biznesu",
+    description:
+      "Modele biznesowe, produktowanie usług, rentowność, organizacja pracy i rozwój zespołów.",
+  },
+  {
+    name: "Marketing i Growth",
+    description:
+      "Pozyskiwanie klientów, tworzenie ofert, komunikacja marketingowa i eksperymenty wzrostowe.",
+  },
+  {
+    name: "Sprzedaż i psychologia klienta",
+    description:
+      "Zrozumienie potrzeb, budowanie zaufania i proces podejmowania decyzji zakupowych.",
+  },
+  {
+    name: "Produkty cyfrowe",
+    description:
+      "Od pierwszego pomysłu i walidacji założeń po działające rozwiązania technologiczne.",
+  },
+  {
+    name: "AI i automatyzacja",
+    description:
+      "Praktyczne wykorzystanie technologii do usprawniania procesów biznesowych.",
+  },
+  {
+    name: "Skill Stacking",
+    description:
+      "Łączenie kompetencji z różnych dziedzin, aby skuteczniej rozwiązywać coraz bardziej złożone problemy.",
+  },
+]
+
+const ventures = [
+  {
+    index: "01",
+    name: "Tau Technologies",
+    role: "Digital Product Studio",
+    description:
+      "Wspólnie z zespołem buduję butikowe studio tworzące aplikacje i dedykowane rozwiązania technologiczne dla przedsiębiorców.",
+    href: "/przedsiewziecia/#tau-technologies",
+    linkLabel: "Poznaj Tau Technologies",
+  },
+  {
+    index: "02",
+    name: "Growth Lab",
+    role: "Business & Marketing Experiments",
+    description:
+      "Moje laboratorium biznesowe, w którym testuję sposoby pozyskiwania klientów, tworzenia ofert i usprawniania procesów we własnych przedsięwzięciach.",
+    href: "/growth-lab/",
+    linkLabel: "Poznaj Growth Lab",
+  },
+  {
+    index: "03",
+    name: "Kolejne przedsięwzięcia",
+    role: "Research & Development",
+    description:
+      "Obserwuję problemy pojawiające się podczas prowadzenia biznesu i poszukuję możliwości tworzenia nowych produktów oraz usług.",
+  },
+]
+
+const variants = [
+  {
+    id: "a",
+    letter: "A",
+    name: "Founder Editorial",
+    note: "Pełny kadr portretu, gigantyczna typografia nachodząca na zdjęcie, reszta sekcji spokojna.",
+  },
+  {
+    id: "b",
+    letter: "B",
+    name: "Technical Brutalist",
+    note: "Hairline'y, indeksy mono, wielkie wersaliki i pełny blok koloru akcentu.",
+  },
+  {
+    id: "c",
+    letter: "C",
+    name: "Editorial Collage",
+    note: "Kolaż dwóch zdjęć, obrócone karty, asymetryczna siatka i twardy cień zamiast ramki.",
+  },
+]
+
+const heroLine = "Buduję biznesy technologiczne."
+const heroSub = "Pokazuję, jak robię to od środka."
+const heroLede =
+  "Zaczynałem od programowania. Dzisiaj łączę technologię, tworzenie produktów, marketing i sprzedaż, rozwijając własne przedsięwzięcia."
+const heroCopy =
+  "Dokumentuję tę drogę — decyzje, eksperymenty, błędy i wnioski."
+const areasLede =
+  "Interesuje mnie nie tylko to, jak tworzyć produkty, ale również jak budować wokół nich działające biznesy."
+---
+
+<Layout
+  title="Kierunki wizualne — test"
+  description="Testowe warianty układu strony głównej: Founder Editorial, Technical Brutalist, Editorial Collage."
+  noindex
+>
+  <SiteHeader variant="page" />
+
+  <main id="main">
+    <section class="lab-intro">
+      <div class="shell">
+        <p class="eyebrow">Lab / kierunki wizualne</p>
+        <h1 class="display-2 mt-6 max-w-[26ch]">
+          Trzy warianty tej samej treści.
+        </h1>
+        <p class="copy mt-5 max-w-[62ch]">
+          Ta podstrona służy wyłącznie do porównania kierunku. Każdy wariant ma
+          ten sam hero i te same dwie sekcje (obszary oraz przedsięwzięcia),
+          więc różnica dotyczy wyłącznie sposobu kadrowania, skali i rytmu.
+          Strona testowa — nie jest linkowana w nawigacji i nie jest
+          indeksowana.
+        </p>
+
+        <ul class="lab-intro__list">
+          {variants.map((variant) => (
+            <li>
+              <a href={`#${variant.id}`} class="lab-intro__card">
+                <span class="lab-intro__letter" aria-hidden="true">
+                  {variant.letter}
+                </span>
+                <span>
+                  <span class="lab-intro__name">{variant.name}</span>
+                  <span class="lab-intro__note">{variant.note}</span>
+                </span>
+                <ArrowRight
+                  className="ml-auto size-4 shrink-0"
+                  aria-hidden="true"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================== WARIANT A ============================== -->
+    <section id="a" class="lab-variant">
+      <div class="lab-band">
+        <div class="lab-gutter lab-band__inner">
+          <span class="lab-band__letter">A</span>
+          <span class="lab-band__name">Founder Editorial</span>
+          <span class="lab-band__note">
+            Pełny kadr · typografia nachodząca na zdjęcie
+          </span>
+        </div>
+      </div>
+
+      <div class="lab-a-hero">
+        <div class="lab-a-hero__media">
+          <Image
+            src={portrait}
+            alt="Karol Modelski"
+            widths={[640, 900, 1280, 1600]}
+            sizes="(min-width: 960px) 58vw, 100vw"
+            quality={86}
+            loading="eager"
+          />
+        </div>
+
+        <p class="lab-a-hero__mark" aria-hidden="true">
+          Karol Modelski / 2026
+        </p>
+
+        <div class="lab-a-hero__inner lab-gutter">
+          <p class="eyebrow">Technologia / Biznes / Rozwój</p>
+
+          <h3 class="lab-a-h1">
+            {heroLine}
+            <span>{heroSub}</span>
+          </h3>
+
+          <p class="lede lab-a-lede mt-7">{heroLede}</p>
+
+          <div class="lab-a-actions">
+            <a
+              href="/newsletter/"
+              class={cn(
+                buttonVariants({ size: "lg" }),
+                "h-auto min-h-12 gap-2 rounded-[6px] px-6 py-3 text-base"
+              )}
+            >
+              Dołącz do Dziennika Foundera
+              <ArrowRight />
+            </a>
+            <a
+              href="/przedsiewziecia/"
+              class={cn(
+                buttonVariants({ variant: "outline", size: "lg" }),
+                "h-auto min-h-12 gap-2 rounded-[6px] px-6 py-3 text-base"
+              )}
+            >
+              Poznaj moje przedsięwzięcia
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-a-areas">
+        <div class="shell lab-a-areas__inner">
+          <p class="eyebrow">02 · Obszary</p>
+          <h3 class="display-2 mt-6 max-w-[18ch]">
+            Na styku technologii i przedsiębiorczości.
+          </h3>
+          <p class="copy mt-5 max-w-[52ch]">{areasLede}</p>
+
+          <p class="lab-a-areas__word" aria-hidden="true">
+            NA STYKU
+          </p>
+
+          <ol class="lab-a-areas__list">
+            {areas.map((area, i) => (
+              <li class="lab-a-areas__item">
+                <span class="lab-a-areas__num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h4 class="lab-a-areas__name">{area.name}</h4>
+                <p class="lab-a-areas__desc">{area.description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+
+      <div class="lab-a-ventures force-dark on-ink bg-ink text-paper">
+        <div class="shell">
+          <p class="eyebrow">03 · Przedsięwzięcia</p>
+          <h3 class="display-2 mt-6">Moje przedsięwzięcia.</h3>
+
+          <ul class="lab-a-ventures__list">
+            {ventures.map((venture) => (
+              <li>
+                {venture.href ? (
+                  <a href={venture.href} class="lab-a-row">
+                    <span class="lab-a-row__num" aria-hidden="true">
+                      {venture.index}
+                    </span>
+                    <span class="lab-a-row__name">
+                      {venture.name}
+                      <span class="lab-a-row__role">{venture.role}</span>
+                    </span>
+                    <span class="lab-a-row__desc">{venture.description}</span>
+                    <ArrowUpRight
+                      className="lab-a-row__arrow size-5"
+                      aria-hidden="true"
+                    />
+                  </a>
+                ) : (
+                  <div class="lab-a-row lab-a-row--static">
+                    <span class="lab-a-row__num" aria-hidden="true">
+                      {venture.index}
+                    </span>
+                    <span class="lab-a-row__name">
+                      {venture.name}
+                      <span class="lab-a-row__role">{venture.role}</span>
+                    </span>
+                    <span class="lab-a-row__desc">{venture.description}</span>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== WARIANT B ============================== -->
+    <section id="b" class="lab-variant">
+      <div class="lab-band">
+        <div class="lab-gutter lab-band__inner">
+          <span class="lab-band__letter">B</span>
+          <span class="lab-band__name">Technical Brutalist</span>
+          <span class="lab-band__note">
+            Indeksy mono · hairline'y · blok akcentu
+          </span>
+        </div>
+      </div>
+
+      <div class="lab-b-hero">
+        <div class="lab-gutter">
+          <div class="lab-b-meta">
+            <span>Index / 001</span>
+            <span>Karol Modelski</span>
+            <span>Technologia — Biznes — Rozwój</span>
+            <span class="lab-b-meta__end">PL / 2026</span>
+          </div>
+
+          <h3 class="lab-b-h1">
+            Buduję biznesy
+            <br />
+            technologiczne.
+          </h3>
+
+          <div class="lab-b-grid">
+            <p class="lab-b-lede">{heroLede}</p>
+            <div class="lab-b-side">
+              <p class="lab-b-copy">{heroCopy}</p>
+              <a href="/przedsiewziecia/" class="lab-b-link">
+                Poznaj moje przedsięwzięcia
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-b-signal force-light">
+          <div class="lab-gutter lab-b-signal__inner">
+            <p class="lab-b-signal__text">{heroSub}</p>
+            <a href="/newsletter/" class="lab-b-signal__cta">
+              Dołącz do Dziennika Foundera
+              <ArrowRight className="size-5" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-b-areas">
+        <div class="lab-gutter">
+          <div class="lab-b-head">
+            <p class="lab-b-tag">02 — Obszary</p>
+            <p class="lab-b-head__note">{areasLede}</p>
+          </div>
+
+          <ol class="lab-b-table">
+            {areas.map((area, i) => (
+              <li class="lab-b-table__row">
+                <span class="lab-b-table__num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span class="lab-b-table__name">{area.name}</span>
+                <span class="lab-b-table__desc">{area.description}</span>
+                <ArrowUpRight
+                  className="lab-b-table__arrow size-4"
+                  aria-hidden="true"
+                />
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+
+      <div class="lab-b-ventures">
+        <div class="lab-gutter">
+          <div class="lab-b-head">
+            <p class="lab-b-tag">03 — Przedsięwzięcia</p>
+            <p class="lab-b-head__note">Moje przedsięwzięcia.</p>
+          </div>
+
+          <div class="lab-b-cards">
+            {ventures.map((venture) => (
+              <div class="lab-b-card">
+                <span class="lab-b-card__num" aria-hidden="true">
+                  {venture.index}
+                </span>
+                <span class="lab-b-card__role">{venture.role}</span>
+                <h4 class="lab-b-card__name">{venture.name}</h4>
+                <p class="lab-b-card__desc">{venture.description}</p>
+                {venture.href && (
+                  <a href={venture.href} class="lab-b-link">
+                    {venture.linkLabel}
+                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== WARIANT C ============================== -->
+    <section id="c" class="lab-variant">
+      <div class="lab-band">
+        <div class="lab-gutter lab-band__inner">
+          <span class="lab-band__letter">C</span>
+          <span class="lab-band__name">Editorial Collage</span>
+          <span class="lab-band__note">
+            Kolaż · obrót · twardy cień zamiast ramki
+          </span>
+        </div>
+      </div>
+
+      <div class="lab-c-hero">
+        <div class="shell lab-c-hero__grid">
+          <div class="lab-c-hero__type">
+            <p class="eyebrow">Technologia / Biznes / Rozwój</p>
+            <h3 class="lab-c-h1">
+              Buduję biznesy
+              <span class="lab-c-h1__accent">technologiczne.</span>
+              <span class="lab-c-h1__sub">{heroSub}</span>
+            </h3>
+
+            <p class="lab-c-lede">{heroLede}</p>
+
+            <div class="lab-c-actions">
+              <a href="/newsletter/" class="lab-c-btn">
+                Dołącz do Dziennika Foundera
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </a>
+              <a href="/przedsiewziecia/" class="lab-c-link">
+                Poznaj moje przedsięwzięcia
+              </a>
+            </div>
+          </div>
+
+          <figure class="lab-c-photo lab-c-photo--main">
+            <Image
+              src={portrait}
+              alt="Karol Modelski"
+              widths={[480, 720, 960]}
+              sizes="(min-width: 1024px) 38vw, 82vw"
+              quality={86}
+              loading="eager"
+            />
+          </figure>
+
+          <figure class="lab-c-photo lab-c-photo--small">
+            <Image
+              src={wystapienie}
+              alt="Karol Modelski podczas wystąpienia"
+              widths={[320, 480, 640]}
+              sizes="(min-width: 1024px) 16vw, 46vw"
+              quality={84}
+            />
+            <figcaption class="lab-c-caption">Wystąpienie</figcaption>
+          </figure>
+
+          <p class="lab-c-note">{heroCopy}</p>
+        </div>
+      </div>
+
+      <div class="lab-c-areas">
+        <div class="shell lab-c-areas__grid">
+          <div class="lab-c-areas__aside">
+            <p class="eyebrow">02 · Obszary</p>
+            <p class="lab-c-folio" aria-hidden="true">
+              02
+            </p>
+            <h3 class="lab-c-areas__title">
+              Na styku technologii i przedsiębiorczości.
+            </h3>
+            <p class="lab-c-areas__lede">{areasLede}</p>
+          </div>
+
+          <ol class="lab-c-areas__list">
+            {areas.map((area, i) => (
+              <li class="lab-c-areas__item">
+                <span class="lab-c-areas__num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h4 class="lab-c-areas__name">{area.name}</h4>
+                  <p class="lab-c-areas__desc">{area.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+
+      <div class="lab-c-ventures">
+        <div class="shell">
+          <div class="lab-c-ventures__head">
+            <p class="eyebrow">03 · Przedsięwzięcia</p>
+            <h3 class="display-2 mt-6">Moje przedsięwzięcia.</h3>
+          </div>
+
+          <div class="lab-c-cards">
+            {ventures.map((venture) => (
+              <div class="lab-c-card">
+                <span class="lab-c-card__num" aria-hidden="true">
+                  {venture.index}
+                </span>
+                <p class="lab-c-card__role">{venture.role}</p>
+                <h4 class="lab-c-card__name">{venture.name}</h4>
+                <p class="lab-c-card__desc">{venture.description}</p>
+                {venture.href && (
+                  <a href={venture.href} class="lab-c-card__link">
+                    {venture.linkLabel}
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-outro">
+      <div class="shell">
+        <p class="eyebrow">Koniec testu</p>
+        <p class="copy mt-5 max-w-[58ch]">
+          Warianty używają tych samych tokenów, komponentów przycisków i
+          ilustracji co produkcja — różni się wyłącznie kompozycja.
+        </p>
+        <a href="#" class="lab-b-link mt-6">
+          Wróć na górę
+          <ArrowUpRight className="size-4" aria-hidden="true" />
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <CompactFooter />
+</Layout>
+
+<style is:global>
+  .lab-gutter {
+    width: 100%;
+    padding-inline: max(1.25rem, calc((100vw - 75rem) / 2));
+  }
+
+  .lab-variant {
+    scroll-margin-top: 4.5rem;
+  }
+
+  /* ---------- intro ---------- */
+  .lab-intro {
+    padding-block: clamp(3rem, 6vw, 4.5rem) clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .lab-intro__list {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .lab-intro__list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .lab-intro__card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    height: 100%;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .lab-intro__card:hover {
+    background: var(--surface-muted);
+    border-color: color-mix(in oklch, var(--ink) 25%, transparent);
+  }
+
+  .lab-intro__letter {
+    font-family: var(--font-mono);
+    font-size: 1.75rem;
+    line-height: 1;
+    font-weight: 600;
+    color: var(--signal);
+  }
+
+  .lab-intro__name {
+    display: block;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .lab-intro__note {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- pasek wariantu ---------- */
+  .lab-band {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .lab-band__inner {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding-block: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .lab-band__letter {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    padding: 0.15rem 0.45rem;
+    border: 1px solid currentColor;
+  }
+
+  .lab-band__name {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .lab-band__note {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  @media (max-width: 40rem) {
+    .lab-band__note {
+      display: none;
+    }
+  }
+
+  /* ================= A · Founder Editorial ================= */
+  .lab-a-hero {
+    position: relative;
+    background: var(--paper);
+  }
+
+  .lab-a-hero__media {
+    position: relative;
+    height: min(56vh, 32rem);
+    overflow: hidden;
+  }
+
+  .lab-a-hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 18%;
+  }
+
+  .lab-a-hero__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      transparent 50%,
+      color-mix(in oklch, var(--paper) 75%, transparent) 80%,
+      var(--paper) 100%
+    );
+  }
+
+  .lab-a-hero__mark {
+    display: none;
+  }
+
+  .lab-a-hero__inner {
+    position: relative;
+    z-index: 2;
+    margin-top: -3rem;
+    padding-bottom: 3rem;
+  }
+
+  .lab-a-h1 {
+    max-width: 11ch;
+    margin-top: 1.5rem;
+    font-size: clamp(2.6rem, 11vw, 4.2rem);
+    line-height: 0.9;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .lab-a-h1 span {
+    display: block;
+    max-width: 24ch;
+    margin-top: 0.5em;
+    font-size: 0.38em;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ink-soft);
+  }
+
+  .lab-a-lede {
+    margin-top: 1.75rem;
+    max-width: 40ch;
+  }
+
+  .lab-a-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 40rem) {
+    .lab-a-actions {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .lab-a-hero {
+      display: flex;
+      align-items: flex-end;
+      min-height: min(88vh, 52rem);
+      overflow: hidden;
+    }
+
+    .lab-a-hero__media {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 58%;
+      height: auto;
+    }
+
+    .lab-a-hero__media img {
+      object-position: 58% 16%;
+    }
+
+    .lab-a-hero__media::after {
+      background: linear-gradient(
+        90deg,
+        var(--paper) 0%,
+        color-mix(in oklch, var(--paper) 70%, transparent) 14%,
+        transparent 44%
+      );
+    }
+
+    .lab-a-hero__inner {
+      margin-top: 0;
+      padding-top: clamp(7rem, 14vh, 10rem);
+      padding-bottom: clamp(2.5rem, 6vh, 4rem);
+    }
+
+    .lab-a-h1 {
+      max-width: 10ch;
+      font-size: clamp(4rem, 6.6vw, 6.75rem);
+    }
+
+    .lab-a-hero__mark {
+      display: block;
+      position: absolute;
+      top: 7rem;
+      right: max(1.5rem, calc((100vw - 75rem) / 2));
+      z-index: 3;
+      writing-mode: vertical-rl;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: color-mix(in oklch, var(--paper) 70%, transparent);
+    }
+  }
+
+  .lab-a-areas {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+    padding-block: clamp(4.5rem, 9vw, 8rem);
+    background: var(--paper);
+  }
+
+  .lab-a-areas__word {
+    margin-top: clamp(2rem, 4vw, 3.25rem);
+    margin-bottom: 0;
+    font-size: clamp(3.5rem, 13vw, 11rem);
+    font-size: 20cqw;
+    line-height: 0.8;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1.5px color-mix(in oklch, var(--ink) 18%, transparent);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .lab-a-areas__inner {
+    position: relative;
+    z-index: 1;
+    container-type: inline-size;
+  }
+
+  .lab-a-areas__list {
+    display: grid;
+    gap: 0 3rem;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 48rem) {
+    .lab-a-areas__list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .lab-a-areas__list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .lab-a-areas__item {
+    border-top: 1px solid var(--line);
+    padding-block: 1.4rem 1.6rem;
+  }
+
+  .lab-a-areas__num {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    color: var(--signal);
+  }
+
+  .lab-a-areas__name {
+    margin-top: 0.5rem;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .lab-a-areas__desc {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .lab-a-ventures {
+    padding-block: clamp(4rem, 7vw, 6rem);
+  }
+
+  .lab-a-ventures__list {
+    margin-top: 2.5rem;
+    border-top: 1px solid color-mix(in oklch, var(--paper) 22%, transparent);
+  }
+
+  .lab-a-row {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0.5rem 1rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid color-mix(in oklch, var(--paper) 22%, transparent);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+  }
+
+  .lab-a-row:hover {
+    background: color-mix(in oklch, var(--paper) 6%, transparent);
+  }
+
+  .lab-a-row__num {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    color: var(--signal-bright);
+    padding-top: 0.35rem;
+  }
+
+  .lab-a-row__name {
+    font-size: 1.5rem;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  .lab-a-row__role {
+    display: block;
+    margin-top: 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+
+  .lab-a-row__desc {
+    grid-column: 2;
+    max-width: 56ch;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    opacity: 0.72;
+  }
+
+  .lab-a-row__arrow {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .lab-a-row {
+      grid-template-columns: 3rem minmax(0, 1.05fr) minmax(0, 1.5fr) 1.5rem;
+      align-items: start;
+      gap: 2rem;
+      padding-block: 2rem;
+    }
+
+    .lab-a-row__desc {
+      grid-column: auto;
+    }
+
+    .lab-a-row__arrow {
+      display: block;
+      opacity: 0.5;
+      transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+    }
+
+    .lab-a-row:hover .lab-a-row__arrow {
+      transform: translate(2px, -2px);
+      opacity: 1;
+    }
+  }
+
+  /* ================= B · Technical Brutalist ================= */
+  .lab-b-hero {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .lab-b-meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .lab-b-meta span {
+    padding-block: 0.85rem;
+    padding-left: 1rem;
+    border-left: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .lab-b-meta span:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  @media (max-width: 47.99rem) {
+    .lab-b-meta span:nth-child(odd) {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .lab-b-meta {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .lab-b-meta span:first-child {
+      padding-left: 1rem;
+      border-left: 1px solid var(--line);
+    }
+
+    .lab-b-meta__end {
+      text-align: right;
+      padding-right: 0.1rem;
+    }
+  }
+
+  .lab-b-h1 {
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    font-size: clamp(2.15rem, 8.4vw, 7.5rem);
+    line-height: 0.86;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .lab-b-grid {
+    display: grid;
+    gap: 2rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  @media (min-width: 56rem) {
+    .lab-b-grid {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 4rem;
+      align-items: start;
+    }
+  }
+
+  .lab-b-lede {
+    max-width: 40ch;
+    font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+    line-height: 1.6;
+  }
+
+  .lab-b-side {
+    max-width: 46ch;
+  }
+
+  .lab-b-copy {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  .lab-b-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.25rem;
+    transition: border-color 0.2s ease;
+  }
+
+  .lab-b-link:hover {
+    border-color: var(--signal);
+  }
+
+  .lab-b-signal {
+    background: var(--signal);
+    color: var(--ink);
+  }
+
+  .lab-b-signal__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-block: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .lab-b-signal__text {
+    font-size: clamp(1.4rem, 2.8vw, 2.35rem);
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .lab-b-signal__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid currentColor;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: inherit;
+    text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .lab-b-signal__cta:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .lab-b-areas {
+    border-bottom: 1px solid var(--line);
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .lab-b-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem 2rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .lab-b-tag {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .lab-b-head__note {
+    margin-left: auto;
+    max-width: 52ch;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    text-align: right;
+  }
+
+  @media (max-width: 40rem) {
+    .lab-b-head__note {
+      margin-left: 0;
+      text-align: left;
+    }
+  }
+
+  .lab-b-table {
+    border-top: 1px solid var(--ink);
+  }
+
+  .lab-b-table__row {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0.35rem 1rem;
+    padding-block: 1.15rem;
+    border-bottom: 1px solid var(--line);
+    transition:
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .lab-b-table__row:hover {
+    background: color-mix(in oklch, var(--ink) 4%, transparent);
+    box-shadow: inset 3px 0 0 var(--signal);
+  }
+
+  .lab-b-table__num {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    color: var(--signal);
+    padding-top: 0.35rem;
+  }
+
+  .lab-b-table__name {
+    font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .lab-b-table__desc {
+    grid-column: 2;
+    max-width: 62ch;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .lab-b-table__arrow {
+    display: none;
+  }
+
+  @media (min-width: 60rem) {
+    .lab-b-table__row {
+      grid-template-columns: 3rem minmax(0, 0.85fr) minmax(0, 1.4fr) 1.5rem;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .lab-b-table__desc {
+      grid-column: auto;
+    }
+
+    .lab-b-table__arrow {
+      display: block;
+      color: var(--ink-soft);
+    }
+  }
+
+  .lab-b-ventures {
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .lab-b-cards {
+    display: grid;
+    border-top: 1px solid var(--ink);
+  }
+
+  @media (min-width: 56rem) {
+    .lab-b-cards {
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--ink);
+    }
+  }
+
+  .lab-b-card {
+    padding: 1.5rem 0 1.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  @media (min-width: 56rem) {
+    .lab-b-card {
+      padding: 1.75rem 1.75rem 2rem 0;
+      border-bottom: 0;
+      border-right: 1px solid var(--line);
+    }
+
+    .lab-b-card:last-child {
+      border-right: 0;
+      padding-right: 0;
+    }
+
+    .lab-b-card + .lab-b-card {
+      padding-left: 1.75rem;
+    }
+  }
+
+  .lab-b-card__num {
+    font-family: var(--font-mono);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    color: var(--signal);
+    line-height: 1;
+  }
+
+  .lab-b-card__role {
+    display: block;
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .lab-b-card__name {
+    margin-top: 0.5rem;
+    font-size: 1.35rem;
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .lab-b-card__desc {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .lab-b-card .lab-b-link {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+  }
+
+  /* ================= C · Editorial Collage ================= */
+  .lab-c-hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
+    background: var(--paper);
+  }
+
+  .lab-c-hero__grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .lab-c-h1 {
+    margin-top: 1.25rem;
+    font-size: clamp(2.5rem, 9.5vw, 4rem);
+    line-height: 0.92;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+  }
+
+  .lab-c-h1__accent {
+    display: block;
+    color: var(--signal);
+  }
+
+  .lab-c-h1__sub {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: 0.34em;
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--ink-soft);
+  }
+
+  .lab-c-lede {
+    margin-top: 1.5rem;
+    max-width: 42ch;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .lab-c-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 1.75rem;
+  }
+
+  .lab-c-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.1rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 5px 5px 0 var(--signal);
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+
+  .lab-c-btn:hover {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 var(--signal);
+  }
+
+  .lab-c-link {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink-soft);
+    padding-bottom: 0.15rem;
+  }
+
+  .lab-c-link:hover {
+    border-color: var(--signal);
+  }
+
+  .lab-c-photo {
+    margin: 0;
+    padding: 0.5rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: 8px 8px 0 color-mix(in oklch, var(--ink) 12%, transparent);
+  }
+
+  .lab-c-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .lab-c-photo--main {
+    transform: rotate(1.2deg);
+  }
+
+  .lab-c-photo--small {
+    width: 62%;
+    margin-top: -1.5rem;
+    transform: rotate(-2.4deg);
+  }
+
+  .lab-c-caption {
+    padding: 0.4rem 0.25rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .lab-c-note {
+    max-width: 34ch;
+    padding-left: 1rem;
+    border-left: 2px solid var(--signal);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  @media (min-width: 64rem) {
+    .lab-c-hero__grid {
+      grid-template-columns: repeat(12, 1fr);
+      gap: 0 1.25rem;
+      align-items: start;
+    }
+
+    .lab-c-hero__type {
+      grid-column: 1 / 9;
+      grid-row: 1;
+      position: relative;
+      z-index: 2;
+      padding-top: 1rem;
+    }
+
+    .lab-c-h1 {
+      max-width: 13ch;
+      font-size: clamp(3.5rem, 6.4vw, 6rem);
+    }
+
+    .lab-c-photo--main {
+      grid-column: 8 / 13;
+      grid-row: 1;
+      margin-top: 6rem;
+      transform: rotate(2deg);
+    }
+
+    .lab-c-photo--small {
+      grid-column: 7 / 10;
+      grid-row: 1;
+      align-self: end;
+      width: 100%;
+      margin-bottom: 3.5rem;
+      margin-left: -1rem;
+      transform: rotate(-3deg);
+      z-index: 3;
+    }
+
+    .lab-c-note {
+      grid-column: 1 / 5;
+      grid-row: 1;
+      align-self: end;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0;
+    }
+  }
+
+  .lab-c-areas {
+    border-top: 1px solid var(--line);
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+    background: var(--surface-muted);
+  }
+
+  .lab-c-areas__grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    .lab-c-areas__grid {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: 4rem;
+      align-items: start;
+    }
+  }
+
+  .lab-c-folio {
+    margin-top: 1rem;
+    font-size: clamp(4rem, 7vw, 6rem);
+    line-height: 0.8;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px color-mix(in oklch, var(--ink) 28%, transparent);
+  }
+
+  .lab-c-areas__title {
+    margin-top: 1rem;
+    max-width: 16ch;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .lab-c-areas__lede {
+    margin-top: 1rem;
+    max-width: 44ch;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  .lab-c-areas__list {
+    display: grid;
+    gap: 0 3rem;
+  }
+
+  @media (min-width: 48rem) {
+    .lab-c-areas__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .lab-c-areas__item {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0.75rem;
+    padding-block: 1.1rem 1.35rem;
+    border-top: 1px solid color-mix(in oklch, var(--ink) 22%, transparent);
+  }
+
+  .lab-c-areas__num {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    color: var(--signal);
+    padding-top: 0.3rem;
+  }
+
+  .lab-c-areas__name {
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .lab-c-areas__desc {
+    margin-top: 0.35rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .lab-c-ventures {
+    border-top: 1px solid var(--line);
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .lab-c-cards {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    .lab-c-cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    .lab-c-card:nth-child(2) {
+      margin-top: 3.5rem;
+      transform: rotate(-1deg);
+    }
+
+    .lab-c-card:nth-child(3) {
+      margin-top: 1.25rem;
+      transform: rotate(0.9deg);
+    }
+  }
+
+  .lab-c-card {
+    position: relative;
+    padding: 1.75rem 1.5rem 1.75rem;
+    background: var(--card);
+    border: 1px solid var(--ink);
+    box-shadow: 7px 7px 0 color-mix(in oklch, var(--ink) 14%, transparent);
+  }
+
+  .lab-c-card__num {
+    display: inline-block;
+    padding: 0.15rem 0.45rem;
+    background: var(--signal);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+  }
+
+  .lab-c-card__role {
+    margin-top: 1.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .lab-c-card__name {
+    margin-top: 0.5rem;
+    font-size: 1.5rem;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .lab-c-card__desc {
+    margin-top: 0.85rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .lab-c-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink-soft);
+    padding-bottom: 0.2rem;
+  }
+
+  .lab-c-card__link:hover {
+    border-color: var(--signal);
+  }
+
+  /* ---------- outro ---------- */
+  .lab-outro {
+    border-top: 1px solid var(--line);
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lab-c-btn,
+    .lab-c-card,
+    .lab-c-photo,
+    .lab-a-row,
+    .lab-b-table__row {
+      transition: none;
+    }
+
+    .lab-c-btn:hover {
+      transform: none;
+    }
+  }
+</style>
