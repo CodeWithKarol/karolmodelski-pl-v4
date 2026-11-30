@@ -1,7 +1,7 @@
 ---
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { Menu } from "lucide-react"
+import { Menu, X } from "lucide-react"
 
 interface Props {
   /** "home" keeps in-page anchors, "page" prefixes them with "/" */
@@ -129,37 +129,91 @@ const isCurrent = (item: (typeof navItems)[number]) =>
         Dziennik Foundera
       </a>
 
-      <details class="relative lg:hidden">
+      <details id="mobile-menu" class="lg:hidden">
         <summary
           class="flex size-11 cursor-pointer list-none items-center justify-center rounded-lg border border-line text-ink [&::-webkit-details-marker]:hidden"
           aria-label="Menu"
         >
-          <Menu className="size-5" />
+          <Menu className="menu-icon-open size-5" aria-hidden="true" />
+          <X className="menu-icon-close size-5" aria-hidden="true" />
         </summary>
-        <div class="absolute top-full right-0 mt-2 w-72 rounded-xl border border-line bg-paper p-2 shadow-lg">
-          <nav aria-label="Nawigacja mobilna" class="flex flex-col">
-            {navItems.map((item) => (
+
+        <div class="menu-panel absolute inset-x-0 top-full z-30 overflow-y-auto overscroll-contain border-t border-line bg-paper">
+          <div class="flex min-h-full flex-col px-4 pt-6 pb-10">
+            <div class="flex items-baseline justify-between gap-4 border-b border-line pb-3">
+              <p class="tag-mono text-ink-soft">Spis</p>
+              <p class="tag-mono text-ink-soft/70">
+                {String(navItems.length).padStart(2, "0")}
+              </p>
+            </div>
+
+            <nav aria-label="Nawigacja mobilna">
+              <ul>
+                {navItems.map((item, index) => (
+                  <li
+                    class="menu-item border-b border-line"
+                    style={`--i:${index}`}
+                  >
+                    <a
+                      href={item.href}
+                      aria-current={isCurrent(item) ? "page" : undefined}
+                      class:list={[
+                        "group flex items-baseline gap-4 py-5",
+                        { "is-active": isCurrent(item) },
+                      ]}
+                    >
+                      <span
+                        class:list={[
+                          "tag-mono shrink-0",
+                          isCurrent(item) ? "text-signal" : "text-ink-soft",
+                        ]}
+                        aria-hidden="true"
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span class="display-3 flex-1">{item.label}</span>
+                      <span
+                        class:list={[
+                          "mt-1 size-1.5 shrink-0 self-center transition-colors",
+                          isCurrent(item)
+                            ? "bg-signal"
+                            : "bg-line group-hover:bg-signal",
+                        ]}
+                        aria-hidden="true"
+                      ></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div class="mt-auto pt-10">
               <a
-                href={item.href}
-                aria-current={isCurrent(item) ? "page" : undefined}
-                class:list={[
-                  "rounded-lg px-3 py-3 text-sm text-ink-soft hover:bg-secondary hover:text-ink",
-                  { "is-active": isCurrent(item) },
-                ]}
+                href={newsletterUrl}
+                class={cn(
+                  buttonVariants({ size: "lg" }),
+                  "h-12 w-full rounded-[6px] text-sm"
+                )}
               >
-                {item.label}
+                Dziennik Foundera
               </a>
-            ))}
-          </nav>
-          <a
-            href={newsletterUrl}
-            class={cn(
-              buttonVariants({ size: "sm" }),
-              "mt-1 h-11 w-full rounded-[6px] text-sm"
-            )}
-          >
-            Dołącz do newslettera
-          </a>
+
+              <div class="mt-6 flex flex-col gap-2 border-t border-line pt-4">
+                <a
+                  href="mailto:kontakt@karolmodelski.pl"
+                  class="font-mono text-xs tracking-[0.02em] text-ink-soft transition-colors hover:text-ink"
+                >
+                  kontakt@karolmodelski.pl
+                </a>
+                <a
+                  href="https://wa.me/48664598563"
+                  class="font-mono text-xs tracking-[0.02em] text-ink-soft transition-colors hover:text-ink"
+                >
+                  +48 664 598 563
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </details>
     </div>
@@ -172,3 +226,22 @@ const isCurrent = (item: (typeof navItems)[number]) =>
     ></span>
   )}
 </header>
+
+<script>
+  const menu = document.getElementById("mobile-menu")
+
+  if (menu) {
+    const sync = () => document.body.classList.toggle("menu-open", menu.open)
+
+    menu.addEventListener("toggle", sync)
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) menu.open = false
+    })
+
+    const desktop = window.matchMedia("(min-width: 1024px)")
+    desktop.addEventListener("change", (event) => {
+      if (event.matches) menu.open = false
+    })
+  }
+</script>
