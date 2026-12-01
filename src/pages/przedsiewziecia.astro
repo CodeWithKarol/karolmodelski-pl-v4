@@ -14,14 +14,15 @@ const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
 const pageURL = new URL("/przedsiewziecia/", siteURL).toString()
 const siteRoot = new URL("/", siteURL).toString()
 
-const metaTitle = "Przedsięwzięcia – Karol Modelski"
+const metaTitle = "Moje przedsięwzięcia – Karol Modelski"
 const metaDescription =
-  "Tau Technologies, Growth Lab i kierunki dalszego rozwoju. Łączę kompetencje technologiczne z przedsiębiorczością."
+  "Poznaj Tau Technologies, Growth Lab i kierunki rozwoju moich inicjatyw."
 
 const navItems = [
+  { href: "#sposob-dzialania", label: "Sposób działania" },
   { href: "#tau-technologies", label: "Tau Technologies" },
   { href: "#growth-lab", label: "Growth Lab" },
-  { href: "#dalej", label: "Co dalej?" },
+  { href: "#kolejne", label: "Kolejne produkty" },
 ]
 
 const breadcrumbSchema = {
@@ -63,8 +64,21 @@ const breadcrumbSchema = {
       breadcrumb="Przedsięwzięcia"
       eyebrow="Przedsięwzięcia · Kierunki działalności"
       title="Przedsięwzięcia, które rozwijam."
-      lede="Łączę kompetencje technologiczne z przedsiębiorczością. Zamiast zaczynać od wielu niezależnych firm, rozwijam jedno główne przedsięwzięcie i uczę się na jego rzeczywistych wyzwaniach."
+      lede="Technologia jest dla mnie punktem wyjścia do tworzenia wartości. Rozwijam przedsięwzięcia, ucząc się na realnych problemach klientów i własnego biznesu."
     >
+      <Fragment slot="actions">
+        <a
+          href="#tau-technologies"
+          class={cn(
+            buttonVariants({ size: "lg" }),
+            "h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
+          )}
+        >
+          Poznaj Tau Technologies
+          <ArrowRight />
+        </a>
+      </Fragment>
+
       <IllustrationPlate slot="aside" caption="Kierunki" index="Il. 11">
         <Illustration name="11-skill-stack" loading="eager" class="w-full" />
       </IllustrationPlate>
@@ -90,10 +104,32 @@ const breadcrumbSchema = {
       </div>
     </nav>
 
+    <section
+      id="sposob-dzialania"
+      class="section-y border-t border-line bg-surface-muted"
+    >
+      <div class="shell">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
+          <div class="lg:col-span-5">
+            <p class="eyebrow">01 · Sposób działania</p>
+            <h2 class="display-2 mt-6">Mój sposób działania</h2>
+          </div>
+
+          <div class="lg:col-span-6 lg:col-start-7">
+            <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
+              Najpierw problem i odbiorca. Następnie pierwsza wersja
+              rozwiązania, weryfikacja założeń i ekonomika. Dopiero wtedy
+              kolejne etapy rozwoju.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <VentureSection
       id="tau-technologies"
-      index="01"
-      title="Tau Technologies"
+      index="02"
+      title="Tau Technologies — rozwijane studio"
       role="Digital Product Studio"
       status="Wspólne przedsięwzięcie"
       illustration="02-product"
@@ -102,16 +138,21 @@ const breadcrumbSchema = {
       figurePosition="start"
     >
       <p class="copy">
-        Wspólnie z zespołem buduję butikowe studio produktów cyfrowych.
-        Projektujemy aplikacje i dedykowane systemy, pomagając klientom przejść
-        od pomysłu do działającego rozwiązania.
+        Wspólnie z zespołem buduję butikowe studio produktów cyfrowych. Tworzymy
+        aplikacje mobilne, webowe oraz dedykowane systemy wspierające
+        działalność przedsiębiorstw. Łączymy planowanie produktu, projektowanie
+        i technologię.
+      </p>
+      <p class="copy">
+        Aktualny kierunek: dopracowanie oferty, komunikacji i powtarzalnego
+        procesu współpracy.
       </p>
     </VentureSection>
 
     <VentureSection
       id="growth-lab"
-      index="02"
-      title="Growth Lab"
+      index="03"
+      title="Growth Lab — eksperymenty we własnym biznesie"
       role="Business & Marketing Experiments"
       status="Laboratorium biznesowe"
       illustration="03-growth"
@@ -119,15 +160,19 @@ const breadcrumbSchema = {
       tone="dark"
       figurePosition="end"
       href="/growth-lab/"
-      linkLabel="Poznaj Growth Lab"
+      linkLabel="Zobacz Growth Lab"
     >
       <p class="copy">
-        Przestrzeń do eksperymentowania z marketingiem, sprzedażą i procesami
-        biznesowymi we własnych przedsięwzięciach.
+        Sprawdzam, jak pozyskiwać klientów, budować ofertę i usprawniać
+        sprzedaż. Zapisuję hipotezy, metody i wnioski. To nie jest agencja ani
+        aktywna oferta usług.
       </p>
     </VentureSection>
 
-    <section id="dalej" class="section-y border-t border-line bg-surface-muted">
+    <section
+      id="kolejne"
+      class="section-y border-t border-line bg-surface-muted"
+    >
       <div class="shell">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div class="lg:order-2 lg:col-span-5 lg:col-start-8">
@@ -138,19 +183,17 @@ const breadcrumbSchema = {
 
           <div class="lg:order-1 lg:col-span-6">
             <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <span class="tag-mono text-signal">03</span>
-              <span class="tag-mono text-ink-soft">Research & Development</span>
+              <span class="tag-mono text-signal">04</span>
+              <span class="tag-mono text-ink-soft">Obszar poszukiwań</span>
             </div>
 
-            <h2 class="display-2 mt-4">Co dalej?</h2>
+            <h2 class="display-2 mt-4">Kolejne produkty</h2>
 
-            <div class="mt-6 space-y-4">
-              <p class="copy">
-                Szukam problemów, które warto rozwiązać za pomocą technologii.
-                Kolejne produkty i usługi będę przedstawiał w miarę ich rozwoju,
-                odróżniając pomysły od działających przedsięwzięć.
-              </p>
-            </div>
+            <p class="copy mt-6">
+              Obserwuję problemy pojawiające się przy prowadzeniu firmy. Pomysły
+              na własne narzędzia traktuję jako hipotezy, zanim zainwestuję w
+              ich realizację. Nie przedstawiam ich jako gotowych produktów.
+            </p>
 
             <a
               href="/newsletter/"
@@ -159,7 +202,7 @@ const breadcrumbSchema = {
                 "mt-8 h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
               )}
             >
-              Śledź moją drogę w Dzienniku Foundera
+              Śledź rozwój przedsięwzięć w Dzienniku Foundera
               <ArrowRight />
             </a>
           </div>

@@ -88,13 +88,23 @@ const normalize = (value: string) =>
     ))}
   </div>
 
-  <p
+  <div
     class="mt-10 border border-line bg-paper p-6 text-sm text-ink-soft"
     data-wiedza-empty
     hidden
   >
-    Brak artykułów spełniających wybrane kryteria.
-  </p>
+    <p>
+      Nie znaleziono artykułów pasujących do wyszukiwania. Spróbuj innej frazy
+      lub wyczyść filtry.
+    </p>
+    <button
+      type="button"
+      data-wiedza-reset
+      class="mt-3 inline-flex min-h-11 cursor-pointer items-center font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+    >
+      Wyczyść filtry
+    </button>
+  </div>
 </div>
 
 <script>
@@ -114,6 +124,9 @@ const normalize = (value: string) =>
     )
     const count = library.querySelector<HTMLElement>("[data-wiedza-count]")
     const empty = library.querySelector<HTMLElement>("[data-wiedza-empty]")
+    const reset = library.querySelector<HTMLButtonElement>(
+      "[data-wiedza-reset]"
+    )
 
     let category = "all"
     let query = ""
@@ -158,6 +171,21 @@ const normalize = (value: string) =>
 
     search?.addEventListener("input", () => {
       query = normalize(search.value.trim())
+      apply()
+    })
+
+    reset?.addEventListener("click", () => {
+      category = "all"
+      query = ""
+      if (search) search.value = ""
+
+      filters.forEach((button) => {
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.wiedzaFilter === "all")
+        )
+      })
+
       apply()
     })
   }
