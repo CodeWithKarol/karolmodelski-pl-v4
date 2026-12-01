@@ -11,18 +11,17 @@ import { cn } from "@/lib/utils"
 import { ArrowRight } from "lucide-react"
 
 const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
-const pageURL = new URL("/moje-biznesy/", siteURL).toString()
+const pageURL = new URL("/przedsiewziecia/", siteURL).toString()
 const siteRoot = new URL("/", siteURL).toString()
 
-const metaTitle = "Moje przedsięwzięcia | Karol Modelski"
+const metaTitle = "Przedsięwzięcia – Karol Modelski"
 const metaDescription =
-  "Poznaj wspólne studio produktów cyfrowych, Growth Lab oraz Dziennik Foundera i kierunki dalszego rozwoju."
+  "Tau Technologies, Growth Lab i kierunki dalszego rozwoju. Łączę kompetencje technologiczne z przedsiębiorczością."
 
 const navItems = [
-  { href: "#studio", label: "Studio produktów cyfrowych" },
+  { href: "#tau-technologies", label: "Tau Technologies" },
   { href: "#growth-lab", label: "Growth Lab" },
-  { href: "#dziennik", label: "Dziennik Foundera" },
-  { href: "#przyszlosc", label: "Przyszłość" },
+  { href: "#dalej", label: "Co dalej?" },
 ]
 
 const breadcrumbSchema = {
@@ -38,7 +37,7 @@ const breadcrumbSchema = {
     {
       "@type": "ListItem",
       position: 2,
-      name: "Moje przedsięwzięcia",
+      name: "Przedsięwzięcia",
       item: pageURL,
     },
   ],
@@ -57,21 +56,15 @@ const breadcrumbSchema = {
     Przejdź do treści
   </a>
 
-  <SiteHeader variant="page" current="moje-biznesy" />
+  <SiteHeader variant="page" current="przedsiewziecia" />
 
   <main id="main">
     <PageHero
-      breadcrumb="Moje przedsięwzięcia"
-      eyebrow="Marka osobista · Kierunki działalności"
-      title="Moje przedsięwzięcia"
-      lede="Jedna marka osobista. Różne kierunki rozwoju."
+      breadcrumb="Przedsięwzięcia"
+      eyebrow="Przedsięwzięcia · Kierunki działalności"
+      title="Przedsięwzięcia, które rozwijam."
+      lede="Łączę kompetencje technologiczne z przedsiębiorczością. Zamiast zaczynać od wielu niezależnych firm, rozwijam jedno główne przedsięwzięcie i uczę się na jego rzeczywistych wyzwaniach."
     >
-      <p class="copy max-w-xl">
-        Chcę budować kompetencje i przedsięwzięcia na styku technologii i
-        biznesu. Nie utożsamiam swojej marki osobistej z jedną usługą. Każdy
-        projekt ma własną rolę i znajduje się na innym etapie.
-      </p>
-
       <IllustrationPlate slot="aside" caption="Kierunki" index="Il. 11">
         <Illustration name="11-skill-stack" loading="eager" class="w-full" />
       </IllustrationPlate>
@@ -98,25 +91,20 @@ const breadcrumbSchema = {
     </nav>
 
     <VentureSection
-      id="studio"
+      id="tau-technologies"
       index="01"
-      title="Studio produktów cyfrowych"
-      role="Budowanie produktów"
-      status="Wspólne przedsięwzięcie · W rozwoju"
+      title="Tau Technologies"
+      role="Digital Product Studio"
+      status="Wspólne przedsięwzięcie"
       illustration="02-product"
       illustrationIndex="Il. 02"
       surface="sand"
       figurePosition="start"
     >
       <p class="copy">
-        Razem z zespołem rozwijam działalność, która pomaga przechodzić od
-        pomysłu do działającego produktu cyfrowego. Łączymy kompetencje
-        produktowe, projektowe i techniczne.
-      </p>
-      <p class="copy">
-        To kontynuacja działalności rozpoczętej pod moim nazwiskiem. Pracujemy
-        nad wyodrębnieniem wspólnej marki. Moja rola obejmuje rozwój biznesu,
-        marketing, sprzedaż i relacje z klientami.
+        Wspólnie z zespołem buduję butikowe studio produktów cyfrowych.
+        Projektujemy aplikacje i dedykowane systemy, pomagając klientom przejść
+        od pomysłu do działającego rozwiązania.
       </p>
     </VentureSection>
 
@@ -124,8 +112,8 @@ const breadcrumbSchema = {
       id="growth-lab"
       index="02"
       title="Growth Lab"
-      role="Eksperymentowanie"
-      status="Projekt eksperymentalny · Nauka i walidacja"
+      role="Business & Marketing Experiments"
+      status="Laboratorium biznesowe"
       illustration="03-growth"
       illustrationIndex="Il. 03"
       tone="dark"
@@ -134,39 +122,12 @@ const breadcrumbSchema = {
       linkLabel="Poznaj Growth Lab"
     >
       <p class="copy">
-        Rozwijam własny proces pozyskiwania klientów: od kampanii Meta Ads i
-        oferty do rozmów i kolejnych decyzji sprzedażowych. Dokumentuję wnioski
-        i stopniowo szukam sposobów uporządkowania ręcznej pracy.
-      </p>
-      <p class="copy">
-        Nie jest to obecnie odrębna agencja ani gotowa oferta sprzedażowa.
+        Przestrzeń do eksperymentowania z marketingiem, sprzedażą i procesami
+        biznesowymi we własnych przedsięwzięciach.
       </p>
     </VentureSection>
 
-    <VentureSection
-      id="dziennik"
-      index="03"
-      title="Dziennik Foundera"
-      role="Dokumentowanie wiedzy"
-      status="Projekt wydawniczy · Newsletter"
-      illustration="10-journal"
-      illustrationIndex="Il. 10"
-      surface="paper"
-      figurePosition="start"
-      href="/newsletter/"
-      linkLabel="Dołącz do Dziennika Foundera"
-    >
-      <p class="copy">
-        Miejsce, w którym chcę dzielić się wiedzą z budowania firmy, rozwijania
-        kompetencji i eksperymentów biznesowych. Marka osobista i newsletter
-        mają pozostać niezależne od pojedynczego przedsięwzięcia.
-      </p>
-    </VentureSection>
-
-    <section
-      id="przyszlosc"
-      class="section-y border-t border-line bg-surface-muted"
-    >
+    <section id="dalej" class="section-y border-t border-line bg-surface-muted">
       <div class="shell">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div class="lg:order-2 lg:col-span-5 lg:col-start-8">
@@ -177,24 +138,30 @@ const breadcrumbSchema = {
 
           <div class="lg:order-1 lg:col-span-6">
             <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <span class="tag-mono text-signal">04</span>
-              <span class="tag-mono text-ink-soft">Kierunki rozwoju</span>
+              <span class="tag-mono text-signal">03</span>
+              <span class="tag-mono text-ink-soft">Research & Development</span>
             </div>
 
-            <h2 class="display-2 mt-4">Co chciałbym budować w przyszłości?</h2>
+            <h2 class="display-2 mt-4">Co dalej?</h2>
 
             <div class="mt-6 space-y-4">
               <p class="copy">
-                Interesują mnie produktowane usługi i własne produkty cyfrowe
-                rozwiązujące powtarzalne problemy biznesowe. Zanim zdecyduję się
-                na kolejne przedsięwzięcie, chcę sprawdzić potrzeby rynku oraz
-                własną zdolność do dostarczenia wartości.
-              </p>
-              <p class="copy">
-                Nie przedstawiam pomysłów jako działających firm. Będę
-                informować o kolejnych krokach, gdy rzeczywiście je podejmę.
+                Szukam problemów, które warto rozwiązać za pomocą technologii.
+                Kolejne produkty i usługi będę przedstawiał w miarę ich rozwoju,
+                odróżniając pomysły od działających przedsięwzięć.
               </p>
             </div>
+
+            <a
+              href="/newsletter/"
+              class={cn(
+                buttonVariants({ variant: "outline", size: "lg" }),
+                "mt-8 h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
+              )}
+            >
+              Śledź moją drogę w Dzienniku Foundera
+              <ArrowRight />
+            </a>
           </div>
         </div>
       </div>
@@ -207,14 +174,12 @@ const breadcrumbSchema = {
       <div class="shell">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-7">
-            <p class="eyebrow">05 · Kontakt</p>
-            <h2 class="display-2 mt-6">
-              Śledź moje działania lub zaproponuj współpracę
-            </h2>
+            <p class="eyebrow">04 · Kontakt</p>
+            <h2 class="display-2 mt-6">Porozmawiajmy o przedsięwzięciach</h2>
             <p class="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-paper/80 sm:text-xl">
-              O kolejnych krokach informuję w Dzienniku Foundera. Jeżeli masz
-              pomysł na rozmowę, materiał edukacyjny, wspólny eksperyment albo
-              inną formę współpracy — napisz do mnie.
+              Jeżeli interesuje Cię współpraca przy projektach cyfrowych lub
+              wymiana doświadczeń związanych z budowaniem biznesu, napisz do
+              mnie.
             </p>
           </div>
 
@@ -226,19 +191,9 @@ const breadcrumbSchema = {
                 "h-auto min-h-12 w-full gap-2 rounded-[6px] bg-paper px-6 py-3 text-center text-base text-balance whitespace-normal text-ink hover:bg-paper/85"
               )}
             >
-              Zaproponuj współpracę
+              Skontaktuj się ze mną
               <ArrowRight />
             </a>
-
-            <div class="mt-6 border-t border-paper/15 pt-5">
-              <a
-                href="/newsletter/"
-                class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper underline decoration-paper/25 underline-offset-4 transition-colors hover:decoration-signal"
-              >
-                Śledź moje działania
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </a>
-            </div>
           </div>
         </div>
       </div>

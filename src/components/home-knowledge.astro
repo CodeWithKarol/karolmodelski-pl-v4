@@ -1,0 +1,56 @@
+---
+import { ArrowRight } from "lucide-react"
+import Illustration from "@/components/illustration.astro"
+import IllustrationPlate from "@/components/illustration-plate.astro"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+---
+
+<section id="wiedza" class="section-y border-t border-line bg-surface-muted">
+  <div class="shell">
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="order-2 lg:order-1 lg:col-span-5">
+        <IllustrationPlate caption="Wiedza" index="Il. 09">
+          <Illustration name="09-knowledge" class="w-full" />
+        </IllustrationPlate>
+      </div>
+
+      <div class="order-1 lg:order-2 lg:col-span-6 lg:col-start-7">
+        <p class="eyebrow">06 · Wiedza</p>
+
+        <h2 class="display-2 mt-6">
+          Wiedza, którą próbuję wykorzystać w praktyce.
+        </h2>
+
+        <p class="copy mt-6">
+          Zbieram i porządkuję koncepcje dotyczące marketingu, sprzedaży,
+          psychologii klienta, technologii i przedsiębiorczości.
+        </p>
+
+        <p class="copy mt-4">
+          Opisuję nie tylko to, czego dowiedziałem się z książek i innych
+          źródeł, ale także to, jak próbuję zastosować tę wiedzę podczas
+          rozwijania własnego biznesu.
+        </p>
+
+        <p class="copy mt-4">
+          Znajdziesz tutaj artykuły, modele myślenia, analizy i praktyczne
+          wnioski.
+        </p>
+
+        <div class="mt-8">
+          <a
+            href="/wiedza/"
+            class={cn(
+              buttonVariants({ variant: "outline", size: "lg" }),
+              "h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
+            )}
+          >
+            Przeglądaj bibliotekę wiedzy
+            <ArrowRight />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

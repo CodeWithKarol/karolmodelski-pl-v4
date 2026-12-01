@@ -1,0 +1,61 @@
+---
+import NewsletterSignup from "@/components/newsletter-signup.astro"
+
+const inside = [
+  "Rzeczywiste historie z budowania biznesu",
+  "Wiedza testowana w praktyce",
+  "Decyzje, błędy i wnioski",
+]
+---
+
+<section
+  id="newsletter"
+  class="on-ink section-y border-t border-paper/15 bg-ink text-paper"
+>
+  <div class="shell">
+    <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-6">
+        <p class="eyebrow">07 · Cotygodniowy newsletter</p>
+
+        <h2 class="display-2 mt-6">Dziennik Foundera.</h2>
+
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-paper/80 sm:text-xl">
+          Nie opowiadam o budowaniu biznesu po osiągnięciu sukcesu. Dokumentuję,
+          jak próbuję go zbudować.
+        </p>
+
+        <p class="copy mt-4 max-w-xl">
+          Kulisy rozwijania przedsięwzięć technologicznych, eksperymenty
+          marketingowe, decyzje biznesowe i lekcje, których uczę się po drodze.
+        </p>
+
+        <ul class="mt-8 grid gap-3 border-t border-paper/15 pt-6">
+          {inside.map((item) => (
+            <li class="flex items-baseline gap-3 text-sm text-paper/80">
+              <span
+                class="mt-1 size-1.5 shrink-0 bg-signal"
+                aria-hidden="true"
+              ></span>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="lg:col-span-5 lg:col-start-8">
+        <div class="force-light border border-paper/20 bg-paper p-6 text-ink sm:p-7">
+          <p class="tag-mono text-ink-soft">Zapis</p>
+
+          <div class="mt-5">
+            <NewsletterSignup />
+          </div>
+
+          <p class="mt-5 border-t border-line pt-4 text-xs leading-relaxed text-ink-soft">
+            Planowana częstotliwość: jedna wiadomość tygodniowo. Możesz
+            zrezygnować w dowolnym momencie.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

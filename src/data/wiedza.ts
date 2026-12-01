@@ -1,6 +1,7 @@
 export const WIEDZA_CATEGORY_IDS = [
-  "budowanie-firmy",
-  "marketing-i-sprzedaz",
+  "marketing-i-growth",
+  "sprzedaz-i-psychologia-klienta",
+  "budowanie-biznesu",
   "produkty-cyfrowe",
   "ai-i-automatyzacja",
   "skill-stacking",
@@ -12,8 +13,12 @@ export const WIEDZA_CATEGORIES: {
   id: WiedzaCategory
   label: string
 }[] = [
-  { id: "budowanie-firmy", label: "Budowanie firmy" },
-  { id: "marketing-i-sprzedaz", label: "Marketing i sprzedaż" },
+  { id: "marketing-i-growth", label: "Marketing i Growth" },
+  {
+    id: "sprzedaz-i-psychologia-klienta",
+    label: "Sprzedaż i psychologia klienta",
+  },
+  { id: "budowanie-biznesu", label: "Budowanie biznesu" },
   { id: "produkty-cyfrowe", label: "Produkty cyfrowe" },
   { id: "ai-i-automatyzacja", label: "AI i automatyzacja" },
   { id: "skill-stacking", label: "Skill Stacking" },

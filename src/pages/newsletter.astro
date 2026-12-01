@@ -15,37 +15,11 @@ const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
 const pageURL = new URL("/newsletter/", siteURL).toString()
 const siteRoot = new URL("/", siteURL).toString()
 
-const metaTitle = "Dziennik Foundera – newsletter | Karol Modelski"
+const metaTitle = "Dziennik Foundera – Newsletter Karola Modelskiego"
 const metaDescription =
-  "Bezpłatny newsletter o budowaniu biznesów technologicznych, eksperymentach marketingowych i nauce sprzedaży."
+  "Cotygodniowy newsletter o budowaniu biznesu bez wyreżyserowanego zakończenia. Decyzje, eksperymenty i wnioski z własnych przedsięwzięć."
 
-const topics = [
-  {
-    title: "Co buduję",
-    description:
-      "Decyzje związane z rozwijaniem studia technologicznego, marki osobistej i kolejnych pomysłów biznesowych.",
-  },
-  {
-    title: "Eksperyment",
-    description:
-      "Co testuję w marketingu i sprzedaży, dlaczego wybrałem dane podejście i jak chcę ocenić rezultat.",
-  },
-  {
-    title: "Liczby i obserwacje",
-    description:
-      "Zweryfikowane dane, jeśli mogę je udostępnić, oraz ograniczenia interpretacji. Nie każdy tydzień przynosi rozstrzygający wynik.",
-  },
-  {
-    title: "Lekcja z praktyki",
-    description:
-      "Jeden konkretny wniosek, również z książek i rozmów, skonfrontowany z tym, co robię we własnej działalności.",
-  },
-  {
-    title: "Co dalej",
-    description:
-      "Kolejne pytania, decyzje i obszary, które zamierzam sprawdzić.",
-  },
-]
+const edition = ["Jedna historia", "Jeden rzeczywisty problem", "Wnioski"]
 
 const breadcrumbSchema = {
   "@type": "BreadcrumbList",
@@ -85,14 +59,24 @@ const breadcrumbSchema = {
   <main id="main">
     <PageHero
       breadcrumb="Newsletter"
-      eyebrow="Newsletter"
+      eyebrow="Cotygodniowy newsletter"
       title="Dziennik Foundera"
-      lede="Nie opowiadam o tym, jak zbudować biznes po osiągnięciu sukcesu. Dokumentuję, jak próbuję go zbudować."
+      lede="Budowanie biznesu. Bez wyreżyserowanego zakończenia."
       align="start"
     >
-      <p class="copy">
-        Jestem inżynierem, który rozwija własny biznes technologiczny i uczy się
-        marketingu, sprzedaży, zarządzania oraz przedsiębiorczości w praktyce.
+      <p class="copy max-w-xl">
+        Większość historii o przedsiębiorczości poznajemy wtedy, gdy ich
+        bohaterowie wiedzą już, co doprowadziło ich do sukcesu.
+      </p>
+
+      <p class="copy mt-4 max-w-xl">
+        Ja chcę dokumentować ten proces wcześniej.
+      </p>
+
+      <p class="copy mt-4 max-w-xl">
+        Kiedy podejmuję decyzje, których rezultatów jeszcze nie znam. Kiedy
+        testuję nowe pomysły, uczę się sprzedaży, rozwijam zespół i próbuję
+        znaleźć najlepszy kierunek dla swoich przedsięwzięć.
       </p>
 
       <p class="mt-8 flex items-center gap-3 border-t border-line pt-5 font-heading text-lg leading-snug font-semibold text-balance">
@@ -118,42 +102,13 @@ const breadcrumbSchema = {
         <div class="mt-5">
           <NewsletterSignup />
         </div>
+
+        <p class="mt-5 border-t border-line pt-4 text-xs leading-relaxed text-ink-soft">
+          Planowana częstotliwość: jedna wiadomość tygodniowo. Możesz
+          zrezygnować w dowolnym momencie.
+        </p>
       </div>
     </PageHero>
-
-    <section class="section-y border-t border-line bg-surface-muted">
-      <div class="shell">
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
-          <div class="lg:col-span-4">
-            <p class="eyebrow">Obietnica</p>
-            <h2 class="sr-only">Obietnica Dziennika Foundera</h2>
-          </div>
-
-          <div class="lg:col-span-7 lg:col-start-6">
-            <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
-              Co tydzień dzielę się jedną historią z budowania firmy. Opisuję
-              decyzje, które podejmuję, eksperymenty, które prowadzę, problemy,
-              z którymi się mierzę, oraz wnioski, do których dochodzę.
-            </p>
-
-            <p class="copy mt-5">
-              Nie mam gotowych odpowiedzi na wszystkie pytania. Mam za to
-              rzeczywiste projekty, klientów, zespół i własne doświadczenia,
-              którymi mogę się dzielić.
-            </p>
-
-            <p class="copy mt-5">
-              Jeśli również budujesz coś własnego lub dopiero planujesz
-              rozpocząć swoją przedsiębiorczą drogę — zapraszam.
-            </p>
-
-            <p class="display-3 mt-8 border-t border-line pt-6">
-              Budujmy, testujmy i uczmy się po drodze.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section
       id="zawartosc"
@@ -165,25 +120,43 @@ const breadcrumbSchema = {
             <p class="eyebrow">01 · Zawartość</p>
             <h2 class="display-2 mt-6">Co znajdziesz w kolejnych wydaniach?</h2>
 
-            <ol class="mt-10 border-t border-line">
-              {topics.map(({ title, description }, index) => (
-                <li class="grid grid-cols-[2.25rem_1fr] items-baseline gap-4 border-b border-line py-5 sm:grid-cols-[3.5rem_1fr] sm:gap-6">
-                  <span class="tag-mono text-signal" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <h3 class="font-heading text-xl leading-snug font-semibold text-balance text-ink">
-                      {title}
-                    </h3>
-                    <p class="copy mt-3 text-base">{description}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <p class="copy mt-6">
+              Dziennik Foundera to cotygodniowy zapis tej drogi.
+            </p>
+
+            <p class="copy mt-4">
+              Każde wydanie to jedna historia, jeden rzeczywisty problem i
+              wnioski, które mogą pomóc również Tobie w rozwijaniu własnego
+              biznesu.
+            </p>
+
+            <ul class="mt-8 grid gap-3 border-t border-line pt-6">
+              <li class="flex items-baseline gap-3 text-sm text-ink">
+                <span
+                  class="mt-1 size-1.5 shrink-0 bg-signal"
+                  aria-hidden="true"
+                ></span>
+                Rzeczywiste historie z budowania biznesu
+              </li>
+              <li class="flex items-baseline gap-3 text-sm text-ink">
+                <span
+                  class="mt-1 size-1.5 shrink-0 bg-signal"
+                  aria-hidden="true"
+                ></span>
+                Wiedza testowana w praktyce
+              </li>
+              <li class="flex items-baseline gap-3 text-sm text-ink">
+                <span
+                  class="mt-1 size-1.5 shrink-0 bg-signal"
+                  aria-hidden="true"
+                ></span>
+                Decyzje, błędy i wnioski
+              </li>
+            </ul>
           </div>
 
           <div class="lg:col-span-4 lg:col-start-9 lg:self-center">
-            <NewsletterPreview sections={topics.map((topic) => topic.title)} />
+            <NewsletterPreview sections={edition} />
           </div>
         </div>
       </div>
@@ -191,28 +164,16 @@ const breadcrumbSchema = {
 
     <section id="dla-kogo" class="section-y border-t border-line bg-paper">
       <div class="shell">
-        <p class="eyebrow">02 · Dla kogo i dlaczego</p>
+        <p class="eyebrow">02 · Dla kogo</p>
 
-        <div class="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <h2 class="display-3">Dla kogo piszę?</h2>
+        <div class="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-7">
+            <h2 class="display-3">Dla kogo?</h2>
             <p class="copy mt-4">
-              Dla przedsiębiorców, osób myślących o własnej firmie i
-              specjalistów technicznych, którzy chcą rozwijać kompetencje
-              biznesowe. Nie trzeba znać programowania ani prowadzić kampanii
-              reklamowych.
-            </p>
-          </div>
-
-          <div
-            id="dlaczego"
-            class="border-t border-line pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-16"
-          >
-            <h2 class="display-3">Dlaczego newsletter?</h2>
-            <p class="copy mt-4">
-              Chcę stworzyć miejsce, w którym mogę regularnie porządkować wiedzę
-              i dzielić się nią niezależnie od algorytmów platform
-              społecznościowych. Co tydzień wysyłam jedno wydanie.
+              Dla specjalistów, którzy chcą rozwijać własne przedsięwzięcia. Dla
+              przedsiębiorców zainteresowanych technologią, marketingiem i
+              sprzedażą. Dla osób, które wolą poznawać proces, a nie tylko jego
+              końcowe rezultaty.
             </p>
           </div>
         </div>
@@ -228,8 +189,7 @@ const breadcrumbSchema = {
           <div class="lg:col-span-7">
             <p class="eyebrow">03 · Zapis</p>
             <h2 class="display-2 mt-6">
-              Prawdziwe doświadczenia. Konkretne pytania. Wnioski bez udawania
-              pewności.
+              Dokumentuję drogę, zanim poznam jej zakończenie.
             </h2>
 
             <div class="mt-8 flex flex-col items-start gap-4 border-t border-paper/15 pt-5 sm:flex-row sm:gap-8">
@@ -256,7 +216,7 @@ const breadcrumbSchema = {
                 "mt-8 h-auto min-h-12 w-full gap-2 rounded-[6px] bg-paper px-6 py-3 text-center text-base text-balance whitespace-normal text-ink hover:bg-paper/85 sm:w-auto"
               )}
             >
-              Zapisuję się bezpłatnie
+              Dołącz do Dziennika Foundera
               <ArrowRight />
             </a>
           </div>

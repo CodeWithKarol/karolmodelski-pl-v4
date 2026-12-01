@@ -3,20 +3,23 @@ import Layout from "@/layouts/main.astro"
 import SiteHeader from "@/components/site-header.astro"
 import CompactFooter from "@/components/compact-footer.astro"
 import HomeHero from "@/components/home-hero.astro"
-import ProductStart from "@/components/product-start.astro"
-import WhatImBuilding from "@/components/what-im-building.astro"
-import WhatIWrite from "@/components/what-i-write.astro"
-import StatementBreak from "@/components/statement-break.astro"
-import PersonalIntroduction from "@/components/personal-introduction.astro"
-import FinalCTA from "@/components/final-cta.astro"
+import HomeIntroduction from "@/components/home-introduction.astro"
+import HomeFocus from "@/components/home-focus.astro"
+import HomeVentures from "@/components/home-ventures.astro"
+import HomePhilosophy from "@/components/home-philosophy.astro"
+import HomeGrowthLab from "@/components/home-growth-lab.astro"
+import HomeKnowledge from "@/components/home-knowledge.astro"
+import HomeNewsletter from "@/components/home-newsletter.astro"
+import HomeContact from "@/components/home-contact.astro"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { ArrowRight } from "lucide-react"
 ---
 
 <Layout
-  title="Karol Modelski – przedsiębiorczość, technologia i growth"
-  description="Dokumentuję budowanie biznesów technologicznych, naukę marketingu i sprzedaży oraz eksperymenty biznesowe. Poznaj Dziennik Foundera."
+  title="Karol Modelski – Przedsiębiorca technologiczny"
+  description="Buduję biznesy technologiczne i dokumentuję ten proces. Poznaj moje przedsięwzięcia, eksperymenty marketingowe, wiedzę i Dziennik Foundera."
+  enableMailerLite
 >
   <a
     href="#main"
@@ -29,16 +32,14 @@ import { ArrowRight } from "lucide-react"
 
   <main id="main">
     <HomeHero />
-    <ProductStart />
-    <WhatImBuilding />
-    <WhatIWrite />
-    <StatementBreak
-      eyebrow="Dziennik Foundera"
-      statement="Nie z perspektywy człowieka, który zna wszystkie odpowiedzi, ale przedsiębiorcy, który szuka ich w praktyce."
-      attribution="Karol Modelski"
-    />
-    <PersonalIntroduction />
-    <FinalCTA />
+    <HomeIntroduction />
+    <HomeFocus />
+    <HomeVentures />
+    <HomePhilosophy />
+    <HomeGrowthLab />
+    <HomeKnowledge />
+    <HomeNewsletter />
+    <HomeContact />
   </main>
 
   <div
@@ -52,7 +53,7 @@ import { ArrowRight } from "lucide-react"
         "h-11 w-full gap-2 rounded-[6px] px-4 text-base whitespace-nowrap"
       )}
     >
-      Dołącz do newslettera
+      Dołącz do Dziennika Foundera
       <ArrowRight />
     </a>
   </div>

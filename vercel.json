@@ -2,6 +2,21 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/moje-biznesy",
+      "destination": "/przedsiewziecia/",
+      "permanent": true
+    },
+    {
+      "source": "/moje-biznesy/",
+      "destination": "/przedsiewziecia/",
+      "permanent": true
+    },
+    {
+      "source": "/moje-biznesy/:path*",
+      "destination": "/przedsiewziecia/",
+      "permanent": true
+    },
+    {
       "source": "/rozmowa/potwierdzenie",
       "destination": "/kontakt/",
       "permanent": true

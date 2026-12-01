@@ -11,7 +11,7 @@ interface Props {
     | "eksperymenty"
     | "wiedza"
     | "o-mnie"
-    | "moje-biznesy"
+    | "przedsiewziecia"
     | "jak-pracuje"
     | "newsletter"
   /** Globalny pasek postępu — na artykułach zastępuje go dedykowany ReadingProgress. */
@@ -29,9 +29,9 @@ const navItems = [
   { label: "Wiedza", href: "/wiedza/", current: "wiedza" },
   { label: "O mnie", href: "/o-mnie/", current: "o-mnie" },
   {
-    label: "Moje przedsięwzięcia",
-    href: "/moje-biznesy/",
-    current: "moje-biznesy",
+    label: "Przedsięwzięcia",
+    href: "/przedsiewziecia/",
+    current: "przedsiewziecia",
   },
 ]
 
@@ -228,7 +228,9 @@ const isCurrent = (item: (typeof navItems)[number]) =>
 </header>
 
 <script>
-  const menu = document.getElementById("mobile-menu")
+  const menu = document.getElementById(
+    "mobile-menu"
+  ) as HTMLDetailsElement | null
 
   if (menu) {
     const sync = () => document.body.classList.toggle("menu-open", menu.open)

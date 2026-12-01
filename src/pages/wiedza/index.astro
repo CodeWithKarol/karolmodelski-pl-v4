@@ -10,55 +10,20 @@ import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { ArrowRight } from "lucide-react"
 import { getCollection } from "astro:content"
+import { WIEDZA_CATEGORIES } from "@/data/wiedza"
 import { wiedzaImageFor } from "@/data/wiedza-images"
 
 const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
 const pageURL = new URL("/wiedza/", siteURL).toString()
 const siteRoot = new URL("/", siteURL).toString()
 
-const metaTitle = "Wiedza – biznes, technologia i sprzedaż | Karol Modelski"
+const metaTitle = "Wiedza – Marketing, sprzedaż, technologia i biznes"
 const metaDescription =
-  "Notatki i materiały o przedsiębiorczości, produktach cyfrowych, marketingu, sprzedaży i rozwijaniu kompetencji."
+  "Koncepcje, modele myślenia i praktyczne wnioski z rozwijania własnych przedsięwzięć technologicznych."
 
 const entries = (await getCollection("wiedza")).sort(
   (a, b) => a.data.order - b.data.order
 )
-
-const topics = [
-  {
-    title: "Budowanie firmy",
-    description:
-      "Wybór niszy, produktowanie usług, rentowność, delegowanie, organizacja pracy i zwiększanie wartości istniejących relacji z klientami.",
-  },
-  {
-    title: "Marketing i sprzedaż",
-    description:
-      "Profil idealnego klienta, psychologia decyzji zakupowych, tworzenie ofert, Meta Ads, konwersja, rozmowy sprzedażowe i follow-up.",
-  },
-  {
-    title: "Produkty cyfrowe",
-    description:
-      "Walidacja pomysłów, MVP, priorytety, zarządzanie zakresem i przełożenie potrzeb użytkownika na rozwiązanie technologiczne.",
-  },
-  {
-    title: "AI i automatyzacja",
-    description:
-      "Praktyczne zastosowania narzędzi, analiza powtarzalnych czynności i pytanie, kiedy automatyzacja daje realną wartość.",
-  },
-  {
-    title: "Skill Stacking",
-    description:
-      "Rozwijanie kompetencji na styku inżynierii, produktu i przedsiębiorczości. Notatki z nauki oraz próby wykorzystania zdobytej wiedzy w praktyce.",
-  },
-]
-
-const questions = [
-  "Jak znaleźć niszę z realnym problemem i siłą nabywczą?",
-  "Jak odróżnić wartościowe zgłoszenie od przypadkowego kontaktu?",
-  "Jak mierzyć efekty marketingu na poziomie podpisanych umów?",
-  "Jak zwiększać przychody bez proporcjonalnego zwiększania liczby klientów?",
-  "Kiedy ręczny proces jest wystarczający, a kiedy warto go automatyzować?",
-]
 
 const breadcrumbSchema = {
   "@type": "BreadcrumbList",
@@ -97,10 +62,20 @@ const breadcrumbSchema = {
   <main id="main">
     <PageHero
       breadcrumb="Wiedza"
-      eyebrow="Wiedza · Biznes, technologia i sprzedaż"
-      title="Wiedza z budowania biznesu"
-      lede="Uczę się poprzez praktykę, rozmowy z klientami, lekturę i eksperymenty. W tym miejscu chcę porządkować wnioski, które mogą pomóc również innym osobom rozwijającym własne przedsięwzięcia."
+      eyebrow="Wiedza · Biblioteka przedsiębiorcy"
+      title="Biblioteka wiedzy przedsiębiorcy."
+      lede="Koncepcje, modele myślenia i praktyczne wnioski, które zbieram podczas rozwijania własnych przedsięwzięć."
     >
+      <p class="copy max-w-xl">
+        Łączę wiedzę z literatury biznesowej, doświadczenia inżynierskie,
+        rozmowy z klientami i obserwacje z prowadzenia biznesu.
+      </p>
+
+      <p class="copy mt-4 max-w-xl">
+        Interesuje mnie przede wszystkim możliwość zastosowania tej wiedzy w
+        rzeczywistych sytuacjach.
+      </p>
+
       <IllustrationPlate slot="aside" caption="Wiedza" index="Il. 09">
         <Illustration name="09-knowledge" loading="eager" class="w-full" />
       </IllustrationPlate>
@@ -118,70 +93,37 @@ const breadcrumbSchema = {
           </div>
 
           <p class="tag-mono text-ink-soft">
-            {String(topics.length).padStart(2, "0")} obszarów
+            {String(WIEDZA_CATEGORIES.length).padStart(2, "0")} obszarów
           </p>
         </div>
 
-        <ol class="mt-10 border-t border-line">
-          {topics.map(({ title, description }, index) => (
-            <li class="border-b border-line py-7 lg:grid lg:grid-cols-[4rem_1.1fr_1.4fr] lg:items-baseline lg:gap-8 lg:py-8">
-              <div class="flex items-baseline gap-3 lg:contents">
-                <span class="tag-mono text-signal" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 class="display-3">{title}</h3>
-              </div>
-              <p class="copy mt-3 text-base lg:mt-0">{description}</p>
+        <ol class="mt-10 grid grid-cols-1 border-t border-line sm:grid-cols-2 sm:gap-x-12">
+          {WIEDZA_CATEGORIES.map(({ label }, index) => (
+            <li class="flex items-baseline gap-4 border-b border-line py-6">
+              <span class="tag-mono text-signal" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 class="font-heading text-xl leading-snug font-semibold text-balance text-ink sm:text-2xl">
+                {label}
+              </h3>
             </li>
           ))}
         </ol>
       </div>
     </section>
 
-    <section id="pytania" class="section-y border-t border-line bg-paper">
-      <div class="shell">
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
-          <div class="lg:col-span-4">
-            <p class="eyebrow">02 · Pytania</p>
-            <h2 class="display-2 mt-6">Pytania, na które szukam odpowiedzi</h2>
-
-            <p class="mt-6 max-w-xs border-t border-line pt-5 text-sm leading-relaxed text-pretty text-ink-soft">
-              To zapowiedzi kierunków publikacji, nie lista gotowych artykułów.
-            </p>
-          </div>
-
-          <ol class="border-t border-line lg:col-span-7 lg:col-start-6">
-            {questions.map((question, index) => (
-              <li class="grid grid-cols-[2.5rem_1fr] items-baseline gap-4 border-b border-line py-5 sm:grid-cols-[4rem_1fr] sm:gap-6">
-                <span class="tag-mono text-signal" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <p class="font-heading text-lg leading-snug font-semibold text-balance text-ink sm:text-xl">
-                  {question}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <section
-      id="publikacje"
-      class="section-y border-t border-line bg-surface-muted"
-    >
+    <section id="publikacje" class="section-y border-t border-line bg-paper">
       <div class="shell">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-10">
           <div class="lg:col-span-7">
-            <p class="eyebrow">03 · Publikacje</p>
-            <h2 class="display-2 mt-6">Praktyka zamiast gotowych recept</h2>
+            <p class="eyebrow">02 · Publikacje</p>
+            <h2 class="display-2 mt-6">Wiedza sprawdzana w praktyce</h2>
           </div>
 
           <div class="lg:col-span-4 lg:col-start-9">
             <p class="copy">
-              Materiały będą wynikały z doświadczeń, dostępnych danych i
-              zdobywanej wiedzy. Staram się rozróżniać własne obserwacje od
-              hipotez i koncepcji poznanych w książkach.
+              Artykuły, modele myślenia, analizy i praktyczne wnioski z
+              rozwijania własnych przedsięwzięć.
             </p>
           </div>
         </div>
@@ -207,7 +149,7 @@ const breadcrumbSchema = {
             )}
           </div>
         ) : (
-          <div class="mt-12 flex flex-col gap-6 border border-line bg-paper p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div class="mt-12 flex flex-col gap-6 border border-line bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <div>
               <p class="tag-mono text-ink-soft">Status</p>
               <p class="mt-3 font-heading text-xl leading-snug font-semibold text-balance text-ink">
@@ -235,12 +177,13 @@ const breadcrumbSchema = {
       <div class="shell">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-7">
-            <p class="eyebrow">04 · Newsletter</p>
-            <h2 class="display-2 mt-6">Dziennik Foundera</h2>
+            <p class="eyebrow">03 · Newsletter</p>
+            <h2 class="display-2 mt-6">
+              Chcesz zobaczyć, jak wykorzystuję tę wiedzę w praktyce?
+            </h2>
             <p class="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-paper/80 sm:text-xl">
-              Newsletter o budowaniu firmy, rozwijaniu kompetencji i
-              podejmowaniu decyzji biznesowych. Dzielę się tym, czego się uczę,
-              zamiast przedstawiać każdą hipotezę jako gotową receptę.
+              Dołącz do Dziennika Foundera i śledź kolejne etapy mojej
+              przedsiębiorczej drogi.
             </p>
           </div>
 
@@ -252,19 +195,9 @@ const breadcrumbSchema = {
                 "h-auto min-h-12 w-full gap-2 rounded-[6px] bg-paper px-6 py-3 text-center text-base text-balance whitespace-normal text-ink hover:bg-paper/85"
               )}
             >
-              Otrzymuj nowe materiały
+              Dołącz do Dziennika Foundera
               <ArrowRight />
             </a>
-
-            <div class="mt-6 border-t border-paper/15 pt-5">
-              <a
-                href="/eksperymenty/"
-                class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper underline decoration-paper/25 underline-offset-4 transition-colors hover:decoration-signal"
-              >
-                Zobacz eksperymenty
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </a>
-            </div>
           </div>
         </div>
       </div>

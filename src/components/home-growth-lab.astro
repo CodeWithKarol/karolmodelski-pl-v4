@@ -1,0 +1,62 @@
+---
+import { ArrowRight } from "lucide-react"
+import Illustration from "@/components/illustration.astro"
+import IllustrationPlate from "@/components/illustration-plate.astro"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+---
+
+<section id="growth-lab" class="section-y border-t border-line bg-paper">
+  <div class="shell">
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-6">
+        <p class="eyebrow">05 · Growth Lab</p>
+
+        <h2 class="display-2 mt-6">
+          A gdyby podejść do budowania biznesu jak do eksperymentu?
+        </h2>
+
+        <p class="copy mt-6">
+          Jako inżynier przyzwyczaiłem się do analizowania problemów, testowania
+          rozwiązań i szukania przyczyn, zamiast polegania wyłącznie na
+          intuicji.
+        </p>
+
+        <p class="copy mt-4">
+          Próbuję przenieść to podejście do marketingu, sprzedaży i zarządzania
+          biznesem.
+        </p>
+
+        <p class="copy mt-4">
+          W Growth Lab dokumentuję eksperymenty prowadzone we własnych
+          przedsięwzięciach. Sprawdzam, co pomaga pozyskiwać klientów, budować
+          wartościowe oferty i tworzyć bardziej powtarzalne procesy.
+        </p>
+
+        <p class="copy mt-4">
+          Nie wszystkie odpowiedzi już znam. Właśnie dlatego powstało to
+          laboratorium.
+        </p>
+
+        <div class="mt-8">
+          <a
+            href="/growth-lab/"
+            class={cn(
+              buttonVariants({ variant: "outline", size: "lg" }),
+              "h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
+            )}
+          >
+            Zobacz, nad czym eksperymentuję
+            <ArrowRight />
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 lg:col-start-8">
+        <IllustrationPlate caption="Eksperyment" index="Il. 04">
+          <Illustration name="04-experiment" class="w-full" />
+        </IllustrationPlate>
+      </div>
+    </div>
+  </div>
+</section>

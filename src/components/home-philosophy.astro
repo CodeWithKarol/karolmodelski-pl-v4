@@ -1,0 +1,52 @@
+---
+import ProcessFlow from "@/components/process-flow.astro"
+import SectionHeading from "@/components/section-heading.astro"
+
+const cycle = [
+  { label: "Zdobywam wiedzę" },
+  { label: "Formułuję hipotezę" },
+  { label: "Sprawdzam ją w praktyce" },
+  { label: "Analizuję wyniki" },
+  { label: "Wyciągam wnioski i zmieniam działanie" },
+]
+---
+
+<section
+  id="filozofia"
+  class="on-ink section-y border-t border-paper/15 bg-ink text-paper"
+>
+  <div class="shell">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-6">
+        <SectionHeading
+          eyebrow="04 · Filozofia"
+          title="Najpierw praktyka. Później teoria staje się doświadczeniem."
+          tone="dark"
+        />
+      </div>
+
+      <div class="lg:col-span-5 lg:col-start-8">
+        <p class="copy">
+          Nie interesuje mnie kolekcjonowanie wiedzy dla samej wiedzy.
+        </p>
+
+        <p class="copy mt-4">
+          Interesuje mnie to, co dzieje się, gdy koncepcje poznane w książkach,
+          rozmowach i materiałach edukacyjnych zderzają się z rzeczywistymi
+          problemami biznesowymi.
+        </p>
+
+        <p class="copy mt-4">Dlatego staram się pracować w prostym cyklu:</p>
+      </div>
+    </div>
+
+    <div class="mt-12 border-t border-paper/15 pt-10 lg:mt-16">
+      <ProcessFlow steps={cycle} tone="dark" />
+    </div>
+
+    <p class="mt-10 max-w-2xl border-t border-paper/15 pt-6 text-lg leading-relaxed text-pretty text-paper/80 sm:text-xl">
+      Nie każdy eksperyment przynosi oczekiwany rezultat. Ale każdy dobrze
+      przeanalizowany może pomóc mi podejmować lepsze decyzje.
+    </p>
+  </div>
+</section>

@@ -4,7 +4,6 @@ import PageHero from "@/components/page-hero.astro"
 import SiteHeader from "@/components/site-header.astro"
 import CompactFooter from "@/components/compact-footer.astro"
 import PhotoFigure from "@/components/photo-figure.astro"
-import ProcessFlow from "@/components/process-flow.astro"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { ArrowRight } from "lucide-react"
@@ -16,32 +15,15 @@ const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
 const pageURL = new URL("/o-mnie/", siteURL).toString()
 const siteRoot = new URL("/", siteURL).toString()
 
-const metaTitle = "O mnie – od inżyniera do przedsiębiorcy | Karol Modelski"
+const metaTitle = "O mnie – Od programisty do przedsiębiorcy | Karol Modelski"
 const metaDescription =
-  "Poznaj moją drogę od inżynierii oprogramowania do budowania produktów, rozwijania biznesu i nauki marketingu."
+  "Moja droga od programowania i systemów dla dużych organizacji do budowania własnych przedsięwzięć technologicznych."
 
 const navItems = [
-  { href: "#kod", label: "Kod" },
-  { href: "#biznes", label: "Biznes" },
-  { href: "#marketing", label: "Marketing" },
-  { href: "#skill-stacking", label: "Skill Stacking" },
-  { href: "#wartosci", label: "Wartości" },
-  { href: "#publikacje", label: "Publikacje" },
-]
-
-/** Droga zawodowa — etapy wprost z akapitu o skill stackingu. */
-const path = [
-  { label: "Frontend development" },
-  { label: "Inżynieria produktu" },
-  { label: "Własna działalność" },
-  { label: "Kompetencje przedsiębiorcze" },
-]
-
-const beliefs = [
-  "Technologia ma sens wtedy, gdy rozwiązuje rzeczywisty problem.",
-  "Dobry produkt potrzebuje dystrybucji.",
-  "Warto najpierw zweryfikować założenia, a dopiero potem zwiększać skalę.",
-  "Długoterminowa wartość relacji z klientem może być ważniejsza niż sama liczba nowych zleceń.",
+  { href: "#oprogramowanie", label: "Oprogramowanie" },
+  { href: "#pytania", label: "Pytania" },
+  { href: "#dzisiaj", label: "Dzisiaj" },
+  { href: "#proces", label: "Proces" },
 ]
 
 const breadcrumbSchema = {
@@ -82,25 +64,15 @@ const breadcrumbSchema = {
     <PageHero
       breadcrumb="O mnie"
       eyebrow="O mnie · Przedsiębiorczość technologiczna"
-      title="Cześć, jestem Karol."
-      lede="Wywodzę się ze świata inżynierii oprogramowania. Dziś rozwijam własną działalność technologiczną i uczę się budować biznes w szerszym znaczeniu — nie tylko tworzyć produkty, ale również docierać do klientów, sprzedawać i organizować realizację."
+      title="Od programisty do przedsiębiorcy technologicznego."
+      lede="Cześć, jestem Karol Modelski."
       align="start"
     >
-      <div class="border-t border-line pt-5">
-        <p class="tag-mono text-ink-soft">Droga</p>
-        <ol class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-          {["Kod", "Produkt", "Biznes", "Marketing"].map((step, index) => (
-            <li class="flex items-center gap-3">
-              {index > 0 && (
-                <span class="text-signal" aria-hidden="true">
-                  →
-                </span>
-              )}
-              <span class="tag-mono text-ink">{step}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
+      <p class="copy max-w-xl">
+        Moja droga zawodowa zaczęła się od tworzenia oprogramowania. Przez lata
+        rozwijałem kompetencje inżynierskie, pracując między innymi nad
+        rozbudowanymi systemami dla dużych organizacji.
+      </p>
 
       <PhotoFigure
         slot="aside"
@@ -134,24 +106,25 @@ const breadcrumbSchema = {
       </div>
     </nav>
 
-    <section id="kod" class="section-y border-t border-line bg-surface-muted">
+    <section
+      id="oprogramowanie"
+      class="section-y border-t border-line bg-surface-muted"
+    >
       <div class="shell">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div class="lg:col-span-6">
-            <p class="eyebrow">01 · Kod</p>
-            <h2 class="display-2 mt-6">Od kodu do produktu</h2>
+            <p class="eyebrow">01 · Oprogramowanie</p>
+            <h2 class="display-2 mt-6">Zaczęło się od kodu</h2>
 
             <div class="mt-6 space-y-4">
               <p class="copy">
-                Programowanie było moim punktem wyjścia. Praca z technologią
-                nauczyła mnie rozkładać złożone problemy na mniejsze części,
-                myśleć o zależnościach i szukać rozwiązań, które można sprawdzić
-                w praktyce.
+                Przez lata tworzyłem oprogramowanie i rozwiązywałem problemy
+                technologiczne. Praca nad rozbudowanymi systemami nauczyła mnie
+                myśleć o zależnościach, zakresie i konsekwencjach decyzji.
               </p>
               <p class="copy">
-                Z czasem coraz większe znaczenie zyskała dla mnie perspektywa
-                produktu: co warto stworzyć, komu ma to służyć i jak ograniczyć
-                niepotrzebną złożoność.
+                Z czasem moje zainteresowania zaczęły wykraczać poza samą
+                technologię.
               </p>
             </div>
           </div>
@@ -171,27 +144,25 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    <section id="biznes" class="section-y border-t border-line bg-paper">
+    <section id="pytania" class="section-y border-t border-line bg-paper">
       <div class="shell">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
           <div class="lg:col-span-5">
-            <p class="eyebrow">02 · Biznes</p>
-            <h2 class="display-2 mt-6">Od produktu do biznesu</h2>
+            <p class="eyebrow">02 · Pytania</p>
+            <h2 class="display-2 mt-6">Poza samą technologią</h2>
           </div>
 
           <div class="lg:col-span-6 lg:col-start-7">
             <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
-              Rozwijając działalność pod własnym nazwiskiem, zacząłem zajmować
-              się również ofertą, rozmowami z klientami i koordynowaniem
-              realizacji. Dzisiaj wraz z zespołem rozwijam wspólne studio
-              produktów cyfrowych.
+              Coraz bardziej interesowało mnie to, dlaczego jedne produkty
+              znajdują swoich odbiorców, a inne nie. Jak powstają firmy, które
+              potrafią skutecznie tworzyć wartość dla klientów. Jak połączyć
+              kompetencje techniczne z marketingiem, sprzedażą i organizacją
+              biznesu.
             </p>
 
             <p class="copy mt-6 border-t border-line pt-6">
-              To doświadczenie pokazuje mi, jak wiele decyzji biznesowych
-              wykracza poza samą technologię. Potrzebne są zaufanie,
-              komunikacja, odpowiedni zakres pracy, kontrola kosztów i
-              umiejętność docierania do właściwych klientów.
+              Dzisiaj próbuję odpowiadać na te pytania w praktyce.
             </p>
           </div>
         </div>
@@ -199,40 +170,8 @@ const breadcrumbSchema = {
     </section>
 
     <section
-      id="marketing"
+      id="dzisiaj"
       class="section-y border-t border-line bg-surface-muted"
-    >
-      <div class="shell">
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
-          <div class="lg:col-span-5">
-            <p class="eyebrow">03 · Marketing</p>
-            <h2 class="display-2 mt-6">
-              Kolejna kompetencja: marketing i sprzedaż
-            </h2>
-          </div>
-
-          <div class="lg:col-span-6 lg:col-start-7">
-            <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
-              Obecnie testuję kampanie Meta Ads, dopracowuję proces obsługi
-              zgłoszeń i uczę się mierzyć jego wyniki. Nie jestem na etapie
-              oferowania innym firmom sprawdzonego systemu growth. Najpierw chcę
-              zbudować i zweryfikować go we własnym przedsięwzięciu. Temu służy{" "}
-              <a
-                href="/growth-lab/"
-                class="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
-              >
-                Growth Lab
-              </a>
-              .
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section
-      id="skill-stacking"
-      class="section-y border-t border-line bg-paper"
     >
       <div class="shell">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
@@ -249,73 +188,47 @@ const breadcrumbSchema = {
           </div>
 
           <div class="lg:col-span-6 lg:col-start-7">
-            <p class="eyebrow">04 · Skill Stacking</p>
-            <h2 class="display-2 mt-6">
-              Skill Stacking — łączenie kompetencji
-            </h2>
+            <p class="eyebrow">03 · Dzisiaj</p>
+            <h2 class="display-2 mt-6">Dzisiaj próbuję w praktyce</h2>
 
-            <p class="mt-6 text-lg leading-relaxed text-pretty text-ink sm:text-xl">
-              Moja droga prowadzi od frontend developmentu, przez inżynierię
-              produktu i własną działalność, do rozwijania kompetencji
-              przedsiębiorczych. Nie chodzi o porzucenie technologii. Chodzi o
-              dołożenie do niej wiedzy o rynku, sprzedaży i zarządzaniu.
+            <p class="copy mt-6">
+              Rozwijam wspólnie z zespołem studio produktów cyfrowych,
+              eksperymentuję z pozyskiwaniem klientów i stopniowo buduję
+              kompetencje potrzebne do prowadzenia kolejnych przedsięwzięć.
             </p>
-          </div>
-        </div>
 
-        <div class="mt-12 border-t border-line pt-10 lg:mt-16">
-          <ProcessFlow
-            steps={path}
-            caption="Ścieżka kompetencji — od technologii do przedsiębiorczości."
-          />
+            <a
+              href="/przedsiewziecia/"
+              class="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
+            >
+              Poznaj moje przedsięwzięcia
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
     <section
-      id="wartosci"
-      class="section-y border-t border-line bg-surface-muted"
-    >
-      <div class="shell">
-        <div class="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p class="eyebrow">05 · Wartości</p>
-            <h2 class="display-2 mt-6">W co wierzę?</h2>
-          </div>
-
-          <p class="tag-mono text-ink-soft">
-            {String(beliefs.length).padStart(2, "0")} zasady
-          </p>
-        </div>
-
-        <div class="mt-10 grid grid-cols-1 gap-x-12 md:grid-cols-2">
-          {beliefs.map((belief, index) => (
-            <div class="border-t border-line py-7">
-              <span class="tag-mono text-signal" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <p class="mt-3 font-heading text-xl leading-snug font-semibold text-balance text-ink sm:text-2xl">
-                {belief}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section
-      id="publikacje"
+      id="proces"
       class="force-dark on-ink section-y border-t border-line bg-ink text-paper"
     >
       <div class="shell">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-7">
-            <p class="eyebrow">06 · Publikacje</p>
-            <h2 class="display-2 mt-6">Dlaczego dzielę się tą drogą?</h2>
+            <p class="eyebrow">04 · Proces</p>
+            <h2 class="display-2 mt-6">
+              Przedsiębiorczość jako proces, nie stanowisko
+            </h2>
+
             <p class="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-paper/80 sm:text-xl">
-              Chcę uporządkować własną wiedzę i dzielić się tym, czego uczę się
-              podczas budowania firmy. Interesują mnie zarówno decyzje, które
-              przynoszą efekty, jak i te, które wymagają ponownego przemyślenia.
+              Nie traktuję przedsiębiorczości jako kolejnego stanowiska
+              zawodowego. Traktuję ją jako proces ciągłego uczenia się,
+              tworzenia wartości i podejmowania odpowiedzialności za rezultaty.
+            </p>
+
+            <p class="copy mt-4 max-w-xl">
+              Na tej stronie dokumentuję swoją drogę.
             </p>
           </div>
 
@@ -333,10 +246,10 @@ const breadcrumbSchema = {
 
             <div class="mt-6 border-t border-paper/15 pt-5">
               <a
-                href="/moje-biznesy/"
+                href="/kontakt/"
                 class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper underline decoration-paper/25 underline-offset-4 transition-colors hover:decoration-signal"
               >
-                Poznaj moje przedsięwzięcia
+                Skontaktuj się ze mną
                 <ArrowRight className="size-4" aria-hidden="true" />
               </a>
             </div>

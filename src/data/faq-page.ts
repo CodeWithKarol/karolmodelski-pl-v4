@@ -23,7 +23,7 @@ export const faqCategories: FaqCategory[] = [
       {
         id: "pytanie-1",
         question: "Czym obecnie się zajmujesz?",
-        answer: `Rozwijam wraz z zespołem studio produktów cyfrowych, uczę się marketingu i sprzedaży na potrzeby własnej działalności oraz buduję niezależną markę osobistą.`,
+        answer: `Rozwijam z zespołem Tau Technologies — butikowe studio produktów cyfrowych. Równolegle uczę się marketingu i sprzedaży na potrzeby własnej działalności oraz buduję niezależną markę osobistą.`,
       },
       {
         id: "pytanie-2",
@@ -80,7 +80,7 @@ export const faqCategories: FaqCategory[] = [
       {
         id: "pytanie-8",
         question: "Czy mogę porozmawiać o stworzeniu aplikacji?",
-        answer: `Takie projekty są związane ze wspólnym studiem produktów cyfrowych. Możesz napisać do mnie w tej sprawie.`,
+        answer: `Takie projekty są związane z Tau Technologies — butikowym studiem produktów cyfrowych. Możesz napisać do mnie w tej sprawie.`,
         link: { label: "Napisz do mnie", href: "/kontakt/" },
       },
       {
