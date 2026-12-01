@@ -1,0 +1,164 @@
+---
+import type { CollectionEntry } from "astro:content"
+import EditorialArticleCard from "@/components/editorial-article-card.astro"
+import { WIEDZA_CATEGORIES, wiedzaCategoryLabel } from "@/data/wiedza"
+import { wiedzaImageFor } from "@/data/wiedza-images"
+import { pluralPl } from "@/lib/plural"
+
+interface Props {
+  entries: CollectionEntry<"wiedza">[]
+}
+
+const { entries } = Astro.props
+
+const normalize = (value: string) =>
+  value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/ł/g, "l")
+---
+
+<div data-wiedza-library>
+  <div class="flex flex-col gap-6 border-y border-line py-6 lg:flex-row lg:items-center lg:justify-between">
+    <div class="w-full lg:max-w-sm">
+      <label for="wiedza-search" class="tag-mono text-ink-soft">
+        Szukaj
+      </label>
+      <input
+        id="wiedza-search"
+        type="search"
+        placeholder="Szukaj artykułów..."
+        autocomplete="off"
+        data-wiedza-search
+        class="mt-2 h-11 w-full rounded-[6px] border border-line bg-paper px-3 text-sm text-ink placeholder:text-ink-soft/70 focus:border-signal focus:ring-2 focus:ring-signal/30 focus:outline-none"
+      />
+    </div>
+
+    <div class="lg:text-right">
+      <p class="tag-mono text-ink-soft">Filtry</p>
+      <div
+        class="mt-2 flex flex-wrap gap-2 lg:justify-end"
+        role="group"
+        aria-label="Filtruj według kategorii"
+      >
+        <button
+          type="button"
+          data-wiedza-filter="all"
+          aria-pressed="true"
+          class="wiedza-filter tag-mono min-h-9 cursor-pointer border border-line px-3 text-ink-soft transition-colors hover:border-ink/30 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
+        >
+          Wszystkie
+        </button>
+        {WIEDZA_CATEGORIES.map(({ id, label }) => (
+          <button
+            type="button"
+            data-wiedza-filter={id}
+            aria-pressed="false"
+            class="wiedza-filter tag-mono min-h-9 cursor-pointer border border-line px-3 text-ink-soft transition-colors hover:border-ink/30 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <p class="mt-4 tag-mono text-ink-soft" aria-live="polite" data-wiedza-count>
+    {entries.length}{" "}
+    {pluralPl(entries.length, "artykuł", "artykuły", "artykułów")}
+  </p>
+
+  <div class="mt-10 grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+    {entries.map((entry) => (
+      <div
+        data-wiedza-item
+        data-category={entry.data.category}
+        data-search={normalize(
+          [
+            entry.data.title,
+            entry.data.description,
+            entry.data.teaser ?? "",
+            wiedzaCategoryLabel(entry.data.category),
+          ].join(" ")
+        )}
+      >
+        <EditorialArticleCard entry={entry} image={wiedzaImageFor(entry.id)} />
+      </div>
+    ))}
+  </div>
+
+  <p
+    class="mt-10 border border-line bg-paper p-6 text-sm text-ink-soft"
+    data-wiedza-empty
+    hidden
+  >
+    Brak artykułów spełniających wybrane kryteria.
+  </p>
+</div>
+
+<script>
+  import { pluralPl } from "@/lib/plural"
+
+  const library = document.querySelector<HTMLElement>("[data-wiedza-library]")
+
+  if (library) {
+    const items = Array.from(
+      library.querySelectorAll<HTMLElement>("[data-wiedza-item]")
+    )
+    const filters = Array.from(
+      library.querySelectorAll<HTMLButtonElement>("[data-wiedza-filter]")
+    )
+    const search = library.querySelector<HTMLInputElement>(
+      "[data-wiedza-search]"
+    )
+    const count = library.querySelector<HTMLElement>("[data-wiedza-count]")
+    const empty = library.querySelector<HTMLElement>("[data-wiedza-empty]")
+
+    let category = "all"
+    let query = ""
+
+    const apply = () => {
+      let visible = 0
+
+      items.forEach((item) => {
+        const matchesCategory =
+          category === "all" || item.dataset.category === category
+        const matchesQuery =
+          query.length === 0 || (item.dataset.search ?? "").includes(query)
+        const show = matchesCategory && matchesQuery
+
+        item.hidden = !show
+        if (show) visible += 1
+      })
+
+      if (count)
+        count.textContent = `${visible} z ${items.length} ${pluralPl(items.length, "artykuł", "artykuły", "artykułów")}`
+      if (empty) empty.hidden = visible > 0
+    }
+
+    const normalize = (value: string) =>
+      value
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/ł/g, "l")
+
+    filters.forEach((button) => {
+      button.addEventListener("click", () => {
+        category = button.dataset.wiedzaFilter ?? "all"
+
+        filters.forEach((other) => {
+          other.setAttribute("aria-pressed", String(other === button))
+        })
+
+        apply()
+      })
+    })
+
+    search?.addEventListener("input", () => {
+      query = normalize(search.value.trim())
+      apply()
+    })
+  }
+</script>

@@ -8,7 +8,6 @@ interface Props {
   variant?: "home" | "page"
   current?:
     | "growth-lab"
-    | "eksperymenty"
     | "wiedza"
     | "o-mnie"
     | "przedsiewziecia"
@@ -23,19 +22,30 @@ const { variant = "page", current, showProgress = true } = Astro.props
 const homeHref = variant === "home" ? "#" : "/"
 const newsletterUrl = "/newsletter/"
 
-const navItems = [
-  { label: "Growth Lab", href: "/growth-lab/", current: "growth-lab" },
-  { label: "Eksperymenty", href: "/eksperymenty/", current: "eksperymenty" },
-  { label: "Wiedza", href: "/wiedza/", current: "wiedza" },
+interface NavItem {
+  label: string
+  href: string
+  current?: string
+}
+
+const navItems: NavItem[] = [
   { label: "O mnie", href: "/o-mnie/", current: "o-mnie" },
   {
     label: "Przedsięwzięcia",
     href: "/przedsiewziecia/",
     current: "przedsiewziecia",
   },
+  { label: "Growth Lab", href: "/growth-lab/", current: "growth-lab" },
+  { label: "Wiedza", href: "/wiedza/", current: "wiedza" },
 ]
 
-const isCurrent = (item: (typeof navItems)[number]) =>
+const mobileItems: NavItem[] = [
+  { label: "Strona główna", href: homeHref },
+  ...navItems,
+  { label: "Kontakt", href: "/kontakt/" },
+]
+
+const isCurrent = (item: NavItem) =>
   item.current !== undefined && current === item.current
 ---
 
@@ -143,13 +153,13 @@ const isCurrent = (item: (typeof navItems)[number]) =>
             <div class="flex items-baseline justify-between gap-4 border-b border-line pb-3">
               <p class="tag-mono text-ink-soft">Spis</p>
               <p class="tag-mono text-ink-soft/70">
-                {String(navItems.length).padStart(2, "0")}
+                {String(mobileItems.length).padStart(2, "0")}
               </p>
             </div>
 
             <nav aria-label="Nawigacja mobilna">
               <ul>
-                {navItems.map((item, index) => (
+                {mobileItems.map((item, index) => (
                   <li
                     class="menu-item border-b border-line"
                     style={`--i:${index}`}
@@ -195,21 +205,17 @@ const isCurrent = (item: (typeof navItems)[number]) =>
                   "h-12 w-full rounded-[6px] text-sm"
                 )}
               >
-                Dziennik Foundera
+                Dołącz do Dziennika Foundera
               </a>
 
               <div class="mt-6 flex flex-col gap-2 border-t border-line pt-4">
                 <a
-                  href="mailto:kontakt@karolmodelski.pl"
+                  href="https://www.linkedin.com/in/karol-modelski/"
+                  rel="me noopener"
+                  target="_blank"
                   class="font-mono text-xs tracking-[0.02em] text-ink-soft transition-colors hover:text-ink"
                 >
-                  kontakt@karolmodelski.pl
-                </a>
-                <a
-                  href="https://wa.me/48664598563"
-                  class="font-mono text-xs tracking-[0.02em] text-ink-soft transition-colors hover:text-ink"
-                >
-                  +48 664 598 563
+                  LinkedIn
                 </a>
               </div>
             </div>
@@ -236,6 +242,12 @@ const isCurrent = (item: (typeof navItems)[number]) =>
     const sync = () => document.body.classList.toggle("menu-open", menu.open)
 
     menu.addEventListener("toggle", sync)
+
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menu.open = false
+      })
+    })
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && menu.open) menu.open = false

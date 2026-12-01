@@ -11,8 +11,9 @@ import { cn } from "@/lib/utils"
 import { ArrowRight } from "lucide-react"
 
 const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
-const pageURL = new URL("/eksperymenty/", siteURL).toString()
+const pageURL = new URL("/growth-lab/eksperymenty/", siteURL).toString()
 const siteRoot = new URL("/", siteURL).toString()
+const growthLabURL = new URL("/growth-lab/", siteURL).toString()
 
 const metaTitle = "Eksperymenty biznesowe i marketingowe | Karol Modelski"
 const metaDescription =
@@ -82,6 +83,12 @@ const breadcrumbSchema = {
     {
       "@type": "ListItem",
       position: 2,
+      name: "Growth Lab",
+      item: growthLabURL,
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
       name: "Eksperymenty",
       item: pageURL,
     },
@@ -101,11 +108,12 @@ const breadcrumbSchema = {
     Przejdź do treści
   </a>
 
-  <SiteHeader variant="page" current="eksperymenty" />
+  <SiteHeader variant="page" current="growth-lab" />
 
   <main id="main">
     <PageHero
       breadcrumb="Eksperymenty"
+      parent={{ label: "Growth Lab", href: "/growth-lab/" }}
       eyebrow="Eksperymenty · Growth Lab"
       title="Eksperymenty i wnioski"
       lede="Co sprawdzam podczas budowania biznesu?"

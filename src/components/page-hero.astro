@@ -6,6 +6,8 @@
  */
 interface Props {
   breadcrumb: string
+  /** Opcjonalny poziom pośredni, np. Growth Lab → Eksperymenty. */
+  parent?: { label: string; href: string }
   eyebrow: string
   title: string
   lede?: string
@@ -16,6 +18,7 @@ interface Props {
 
 const {
   breadcrumb,
+  parent,
   eyebrow,
   title,
   lede,
@@ -41,6 +44,16 @@ const hasActions = Astro.slots.has("actions")
             Strona główna
           </a>
         </li>
+        {parent && (
+          <>
+            <li aria-hidden="true">/</li>
+            <li>
+              <a class="transition-colors hover:text-ink" href={parent.href}>
+                {parent.label}
+              </a>
+            </li>
+          </>
+        )}
         <li aria-hidden="true">/</li>
         <li aria-current="page">{breadcrumb}</li>
       </ol>

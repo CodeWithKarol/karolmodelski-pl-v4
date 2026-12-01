@@ -17,6 +17,21 @@
       "permanent": true
     },
     {
+      "source": "/eksperymenty",
+      "destination": "/growth-lab/eksperymenty/",
+      "permanent": true
+    },
+    {
+      "source": "/eksperymenty/",
+      "destination": "/growth-lab/eksperymenty/",
+      "permanent": true
+    },
+    {
+      "source": "/eksperymenty/:path*",
+      "destination": "/growth-lab/eksperymenty/",
+      "permanent": true
+    },
+    {
       "source": "/rozmowa/potwierdzenie",
       "destination": "/kontakt/",
       "permanent": true
@@ -28,7 +43,7 @@
     },
     {
       "source": "/realizacje/",
-      "destination": "/eksperymenty/",
+      "destination": "/growth-lab/eksperymenty/",
       "permanent": true
     },
     {
@@ -123,7 +138,7 @@
     },
     {
       "source": "/realizacje/numerabble",
-      "destination": "/eksperymenty/",
+      "destination": "/growth-lab/eksperymenty/",
       "permanent": true
     },
     {

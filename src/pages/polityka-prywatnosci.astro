@@ -2,7 +2,7 @@
 import Layout from "@/layouts/main.astro"
 import PageHero from "@/components/page-hero.astro"
 import SiteHeader from "@/components/site-header.astro"
-import LegalFooter from "@/components/legal-footer.astro"
+import CompactFooter from "@/components/compact-footer.astro"
 import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react"
 
 const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
@@ -1387,7 +1387,7 @@ const doc = "mt-3 font-mono text-xs leading-relaxed break-words text-ink-soft"
     </section>
   </main>
 
-  <LegalFooter />
+  <CompactFooter />
 
   <script is:inline>
     ;(() => {
