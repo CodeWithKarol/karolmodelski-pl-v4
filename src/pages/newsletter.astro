@@ -5,6 +5,7 @@ import SiteHeader from "@/components/site-header.astro"
 import CompactFooter from "@/components/compact-footer.astro"
 import NewsletterSignup from "@/components/newsletter-signup.astro"
 import SimpleFaq from "@/components/simple-faq.astro"
+import SectionCopy from "@/components/section-copy.astro"
 import Illustration from "@/components/illustration.astro"
 import IllustrationPlate from "@/components/illustration-plate.astro"
 import { buttonVariants } from "@/components/ui/button"
@@ -114,63 +115,45 @@ const breadcrumbSchema = {
       </div>
     </PageHero>
 
-    <section class="section-y border-t border-line bg-surface-muted">
-      <div class="shell">
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
-          <div class="lg:col-span-5">
-            <p class="eyebrow">01 · Dlaczego</p>
-            <h2 class="display-2 mt-6">Dlaczego piszę?</h2>
-          </div>
+    <SectionCopy
+      eyebrow="01 · Dlaczego"
+      title="Dlaczego piszę?"
+      layout="statement"
+      surface="sand"
+    >
+      <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
+        Większość historii o przedsiębiorczości poznajemy po fakcie. Ja chcę
+        zapisywać decyzje wtedy, gdy ich wynik jest jeszcze nieznany. Rozwijam
+        studio, uczę się marketingu i sprzedaży, testuję pomysły oraz próbuję
+        budować powtarzalne procesy.
+      </p>
+    </SectionCopy>
 
-          <div class="lg:col-span-6 lg:col-start-7">
-            <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
-              Większość historii o przedsiębiorczości poznajemy po fakcie. Ja
-              chcę zapisywać decyzje wtedy, gdy ich wynik jest jeszcze nieznany.
-              Rozwijam studio, uczę się marketingu i sprzedaży, testuję pomysły
-              oraz próbuję budować powtarzalne procesy.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <SectionCopy
+      eyebrow="02 · Zawartość"
+      title="Co znajdziesz w środku?"
+      layout="split"
+      surface="paper"
+    >
+      <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
+        Jedna historia, rzeczywisty dylemat, sposób myślenia, decyzja i wniosek.
+        Kulisy rozwoju Tau, praktyczne zastosowania koncepcji biznesowych,
+        eksperymenty i ograniczenia wyników.
+      </p>
+    </SectionCopy>
 
-    <section class="section-y border-t border-line bg-paper">
-      <div class="shell">
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
-          <div class="lg:col-span-5">
-            <p class="eyebrow">02 · Zawartość</p>
-            <h2 class="display-2 mt-6">Co znajdziesz w środku?</h2>
-          </div>
-
-          <div class="lg:col-span-6 lg:col-start-7">
-            <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
-              Jedna historia, rzeczywisty dylemat, sposób myślenia, decyzja i
-              wniosek. Kulisy rozwoju Tau, praktyczne zastosowania koncepcji
-              biznesowych, eksperymenty i ograniczenia wyników.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-y border-t border-line bg-surface-muted">
-      <div class="shell">
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
-          <div class="lg:col-span-5">
-            <p class="eyebrow">03 · Dla kogo</p>
-            <h2 class="display-2 mt-6">Dla kogo?</h2>
-          </div>
-
-          <div class="lg:col-span-6 lg:col-start-7">
-            <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
-              Dla specjalistów budujących własne przedsięwzięcia,
-              przedsiębiorców zainteresowanych technologią oraz osób, które chcą
-              zrozumieć proces, a nie tylko rezultat.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <SectionCopy
+      eyebrow="03 · Dla kogo"
+      title="Dla kogo?"
+      layout="wide"
+      surface="sand"
+    >
+      <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
+        Dla specjalistów budujących własne przedsięwzięcia, przedsiębiorców
+        zainteresowanych technologią oraz osób, które chcą zrozumieć proces, a
+        nie tylko rezultat.
+      </p>
+    </SectionCopy>
 
     <section class="section-y border-t border-line bg-paper">
       <div class="shell">
@@ -244,13 +227,14 @@ const breadcrumbSchema = {
 
     <section class="section-y border-t border-line bg-paper">
       <div class="shell">
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
-          <div class="lg:col-span-4">
-            <p class="eyebrow">06 · FAQ</p>
-            <h2 class="display-2 mt-6">FAQ</h2>
-          </div>
+        <div class="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-10">
+          <p class="eyebrow lg:col-span-4">06 · FAQ</p>
+          <h2 class="display-2 lg:col-span-4 lg:row-start-2">FAQ</h2>
 
-          <SimpleFaq items={faq} class="lg:col-span-7 lg:col-start-6" />
+          <SimpleFaq
+            items={faq}
+            class="lg:col-span-7 lg:col-start-6 lg:row-start-2"
+          />
         </div>
       </div>
     </section>

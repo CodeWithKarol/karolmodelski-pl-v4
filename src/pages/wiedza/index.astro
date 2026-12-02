@@ -6,6 +6,7 @@ import PageHero from "@/components/page-hero.astro"
 import Illustration from "@/components/illustration.astro"
 import IllustrationPlate from "@/components/illustration-plate.astro"
 import WiedzaLibrary from "@/components/wiedza-library.astro"
+import SectionCopy from "@/components/section-copy.astro"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { ArrowRight } from "lucide-react"
@@ -134,27 +135,19 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    <section
+    <SectionCopy
       id="podejscie"
-      class="section-y border-t border-line bg-surface-muted"
+      eyebrow="03 · Podejście"
+      title="Jak podchodzę do wiedzy"
+      layout="statement"
+      surface="sand"
     >
-      <div class="shell">
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
-          <div class="lg:col-span-5">
-            <p class="eyebrow">03 · Podejście</p>
-            <h2 class="display-2 mt-6">Jak podchodzę do wiedzy</h2>
-          </div>
-
-          <div class="lg:col-span-6 lg:col-start-7">
-            <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
-              Nie chcę jedynie streszczać książek. Interesuje mnie, jak ich
-              koncepcje sprawdzają się w praktyce. Oddzielam to, co
-              przeczytałem, od tego, co sam zaobserwowałem.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+      <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
+        Nie chcę jedynie streszczać książek. Interesuje mnie, jak ich koncepcje
+        sprawdzają się w praktyce. Oddzielam to, co przeczytałem, od tego, co
+        sam zaobserwowałem.
+      </p>
+    </SectionCopy>
 
     <section
       id="newsletter"

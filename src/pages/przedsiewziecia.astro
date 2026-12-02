@@ -4,6 +4,7 @@ import PageHero from "@/components/page-hero.astro"
 import SiteHeader from "@/components/site-header.astro"
 import CompactFooter from "@/components/compact-footer.astro"
 import VentureSection from "@/components/venture-section.astro"
+import SectionCopy from "@/components/section-copy.astro"
 import Illustration from "@/components/illustration.astro"
 import IllustrationPlate from "@/components/illustration-plate.astro"
 import { buttonVariants } from "@/components/ui/button"
@@ -104,27 +105,18 @@ const breadcrumbSchema = {
       </div>
     </nav>
 
-    <section
+    <SectionCopy
       id="sposob-dzialania"
-      class="section-y border-t border-line bg-surface-muted"
+      eyebrow="01 · Sposób działania"
+      title="Mój sposób działania"
+      layout="statement"
+      surface="sand"
     >
-      <div class="shell">
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
-          <div class="lg:col-span-5">
-            <p class="eyebrow">01 · Sposób działania</p>
-            <h2 class="display-2 mt-6">Mój sposób działania</h2>
-          </div>
-
-          <div class="lg:col-span-6 lg:col-start-7">
-            <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
-              Najpierw problem i odbiorca. Następnie pierwsza wersja
-              rozwiązania, weryfikacja założeń i ekonomika. Dopiero wtedy
-              kolejne etapy rozwoju.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+      <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
+        Najpierw problem i odbiorca. Następnie pierwsza wersja rozwiązania,
+        weryfikacja założeń i ekonomika. Dopiero wtedy kolejne etapy rozwoju.
+      </p>
+    </SectionCopy>
 
     <VentureSection
       id="tau-technologies"

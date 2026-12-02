@@ -195,17 +195,18 @@ const breadcrumbSchema = {
       class="force-dark on-ink section-y border-t border-line bg-ink text-paper"
     >
       <div class="shell">
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-          <div class="lg:col-span-5">
-            <p class="eyebrow">02 · Moje zasady</p>
-            <h2 class="display-2 mt-6">Moje zasady</h2>
+        <div class="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-16">
+          <p class="eyebrow lg:col-span-5">02 · Moje zasady</p>
+
+          <div class="lg:col-span-5 lg:row-start-2">
+            <h2 class="display-2">Moje zasady</h2>
             <p class="mt-6 max-w-md text-lg leading-relaxed text-pretty text-paper/80 sm:text-xl">
               To sposób, który rozwijam, a nie gotowa metodyka z gwarantowaną
               skutecznością.
             </p>
           </div>
 
-          <div class="lg:col-span-6 lg:col-start-7">
+          <div class="lg:col-span-6 lg:col-start-7 lg:row-start-2">
             <ul class="border-t border-paper/15">
               {principles.map((principle, index) => (
                 <li class="flex items-baseline gap-4 border-b border-paper/15 py-5">

@@ -5,6 +5,7 @@ import SiteHeader from "@/components/site-header.astro"
 import CompactFooter from "@/components/compact-footer.astro"
 import PhotoFigure from "@/components/photo-figure.astro"
 import ProcessFlow from "@/components/process-flow.astro"
+import SectionCopy from "@/components/section-copy.astro"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { ArrowRight } from "lucide-react"
@@ -201,58 +202,44 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    <section id="produkt" class="section-y border-t border-line bg-paper">
-      <div class="shell">
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
-          <div class="lg:col-span-5">
-            <p class="eyebrow">02 · Produkt</p>
-            <h2 class="display-2 mt-6">Od technologii do produktu</h2>
-          </div>
-
-          <div class="lg:col-span-6 lg:col-start-7">
-            <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
-              Z czasem coraz ważniejsze stawało się dla mnie pytanie, co
-              właściwie warto zbudować. Dobry kod nie zastąpi zrozumienia
-              użytkownika. Przy tworzeniu aplikacji trzeba także ustalić
-              priorytety, porozmawiać z klientem i zdecydować, czego jeszcze nie
-              robić.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section
-      id="biznes"
-      class="section-y border-t border-line bg-surface-muted"
+    <SectionCopy
+      id="produkt"
+      eyebrow="02 · Produkt"
+      title="Od technologii do produktu"
+      layout="statement"
+      surface="paper"
     >
-      <div class="shell">
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
-          <div class="lg:col-span-5">
-            <p class="eyebrow">03 · Biznes</p>
-            <h2 class="display-2 mt-6">Od produktu do biznesu</h2>
-          </div>
+      <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
+        Z czasem coraz ważniejsze stawało się dla mnie pytanie, co właściwie
+        warto zbudować. Dobry kod nie zastąpi zrozumienia użytkownika. Przy
+        tworzeniu aplikacji trzeba także ustalić priorytety, porozmawiać z
+        klientem i zdecydować, czego jeszcze nie robić.
+      </p>
+    </SectionCopy>
 
-          <div class="lg:col-span-6 lg:col-start-7">
-            <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
-              Dzisiaj wspólnie z zespołem rozwijam Tau Technologies. Uczę się
-              pozyskiwać klientów, projektować ofertę, prowadzić sprzedaż i
-              organizować pracę tak, żeby biznes był powtarzalny i rentowny. Nie
-              mam jeszcze gotowego przepisu na skalowanie firmy. Dokumentuję
-              proces jego poszukiwania.
-            </p>
+    <SectionCopy
+      id="biznes"
+      eyebrow="03 · Biznes"
+      title="Od produktu do biznesu"
+      layout="wide"
+      surface="sand"
+    >
+      <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
+        Dzisiaj wspólnie z zespołem rozwijam Tau Technologies. Uczę się
+        pozyskiwać klientów, projektować ofertę, prowadzić sprzedaż i
+        organizować pracę tak, żeby biznes był powtarzalny i rentowny. Nie mam
+        jeszcze gotowego przepisu na skalowanie firmy. Dokumentuję proces jego
+        poszukiwania.
+      </p>
 
-            <a
-              href="/przedsiewziecia/"
-              class="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
-            >
-              Poznaj moje przedsięwzięcia
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
+      <a
+        href="/przedsiewziecia/"
+        class="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
+      >
+        Poznaj moje przedsięwzięcia
+        <ArrowRight className="size-4" aria-hidden="true" />
+      </a>
+    </SectionCopy>
 
     <section
       id="skill-stacking"

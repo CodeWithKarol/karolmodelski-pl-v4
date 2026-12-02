@@ -57,7 +57,6 @@ const breadcrumbSchema = {
       eyebrow="Kontakt"
       title="Porozmawiajmy."
       lede="Chętnie poznaję ludzi zainteresowanych technologią, tworzeniem produktów i budowaniem biznesu."
-      align="center"
     >
       <Fragment slot="actions">
         <a
@@ -141,10 +140,11 @@ const breadcrumbSchema = {
       class="section-y scroll-mt-24 border-t border-line bg-surface-muted"
     >
       <div class="shell">
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-          <div class="lg:col-span-5">
-            <p class="eyebrow">04 · Napisz do mnie</p>
-            <h2 class="display-2 mt-6">Napisz do mnie</h2>
+        <div class="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-16">
+          <p class="eyebrow lg:col-span-5">04 · Napisz do mnie</p>
+
+          <div class="lg:col-span-5 lg:row-start-2">
+            <h2 class="display-2">Napisz do mnie</h2>
             <p class="copy mt-6">
               Opowiedz krótko, w jakiej sprawie piszesz. Formularz kontaktowy
               jest w przygotowaniu — najszybciej napiszesz bezpośrednio.
@@ -163,7 +163,7 @@ const breadcrumbSchema = {
             </p>
           </div>
 
-          <div class="lg:col-span-6 lg:col-start-7">
+          <div class="lg:col-span-6 lg:col-start-7 lg:row-start-2">
             <div class="border-t border-line">
               <a
                 href="mailto:kontakt@karolmodelski.pl"

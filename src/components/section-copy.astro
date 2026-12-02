@@ -1,0 +1,76 @@
+---
+/**
+ * Sekcja „tekstowa” w trzech wariantach rytmu — żeby kolejne bloki nie były
+ * kopią tego samego układu 5/6:
+ * - `statement` — tytuł w większej skali (statement-quote), treść pod nim,
+ * - `split`     — tytuł 5/12, treść 6/12 od kolumny 7 (układ bazowy),
+ * - `wide`      — tytuł 7/12, krótka treść dociągnięta do prawej krawędzi.
+ */
+interface Props {
+  id?: string
+  eyebrow: string
+  title: string
+  layout?: "statement" | "split" | "wide"
+  surface?: "paper" | "sand"
+  class?: string
+}
+
+const {
+  id,
+  eyebrow,
+  title,
+  layout = "split",
+  surface = "paper",
+  class: className,
+} = Astro.props
+
+const background = surface === "sand" ? "bg-surface-muted" : "bg-paper"
+---
+
+<section
+  id={id}
+  class:list={["section-y border-t border-line", background, className]}
+>
+  <div class="shell">
+    {layout === "statement" ? (
+      <div>
+        <p class="eyebrow">{eyebrow}</p>
+        <h2 class="section-copy__title mt-6 max-w-[22ch]">{title}</h2>
+        <div class="mt-8 max-w-[58ch]">
+          <slot />
+        </div>
+      </div>
+    ) : layout === "wide" ? (
+      /* Eyebrow zajmuje własny rząd, więc tytuł i treść startują w tej samej
+         linii — treść nie „wisi” nad nagłówkiem. */
+      <div class="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-10">
+        <p class="eyebrow lg:col-span-7">{eyebrow}</p>
+        <h2 class="display-2 lg:col-span-7 lg:row-start-2">{title}</h2>
+        <div class="lg:col-span-5 lg:col-start-8 lg:row-start-2">
+          <slot />
+        </div>
+      </div>
+    ) : (
+      <div class="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-10">
+        <p class="eyebrow lg:col-span-5">{eyebrow}</p>
+        <h2 class="display-2 lg:col-span-5 lg:row-start-2">{title}</h2>
+        <div class="lg:col-span-6 lg:col-start-7 lg:row-start-2">
+          <slot />
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  /* Wariant „statement”: tytuł wyraźnie większy od nagłówków sekcji
+     (display-2), ale mniejszy od hero — tworzy pauzę w rytmie strony. */
+  .section-copy__title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.1rem, 1.2rem + 3.2vw, 4rem);
+    line-height: 1.02;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+</style>
