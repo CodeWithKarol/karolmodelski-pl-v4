@@ -1,62 +1,207 @@
 ---
+import { Image } from "astro:assets"
 import { ArrowRight } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import Illustration from "@/components/illustration.astro"
-import IllustrationPlate from "@/components/illustration-plate.astro"
+import portrait from "@/assets/images/karol-modelski-portrait.webp"
 ---
 
-<section class="relative overflow-hidden bg-paper">
+<section class="hero">
+  <div class="hero__media">
+    <Image
+      src={portrait}
+      alt="Karol Modelski"
+      widths={[480, 720, 1086]}
+      sizes="(min-width: 960px) 58vw, 100vw"
+      quality={86}
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      class="h-full w-full object-cover object-[50%_18%] lg:object-[58%_16%]"
+    />
+    <span class="hero__fade" aria-hidden="true"></span>
+  </div>
+
   <div
     aria-hidden="true"
-    class="grain pointer-events-none absolute inset-0 -z-10 opacity-50"
+    class="grain pointer-events-none absolute inset-0 z-[1] opacity-50"
   ></div>
 
-  <div class="shell grid grid-cols-1 gap-12 pt-12 pb-12 sm:pt-16 lg:grid-cols-12 lg:items-center lg:gap-12 lg:pt-20 lg:pb-16">
-    <div class="lg:col-span-7">
-      <p class="eyebrow">Technologia / Biznes / Rozwój</p>
+  <p class="hero__mark" aria-hidden="true">
+    Karol Modelski / 2026
+  </p>
 
-      <h1 class="display-1 mt-6">
-        Buduję biznesy technologiczne. Pokazuję, jak robię
-        to&nbsp;od&nbsp;środka.
-      </h1>
+  <div class="shell hero__inner">
+    <p class="eyebrow">Technologia / Biznes / Rozwój</p>
 
-      <p class="lede mt-7 max-w-xl">
-        Zaczynałem od programowania. Dzisiaj łączę technologię, tworzenie
-        produktów, marketing i sprzedaż, rozwijając własne przedsięwzięcia.
-      </p>
+    <h1 class="hero__title">
+      Buduję biznesy technologiczne.
+      <span>Pokazuję, jak robię to&nbsp;od&nbsp;środka.</span>
+    </h1>
 
-      <p class="copy mt-4 max-w-xl">
-        Dokumentuję tę drogę — decyzje, eksperymenty, błędy i wnioski.
-      </p>
+    <p class="lede hero__lede mt-7">
+      Zaczynałem od programowania. Dzisiaj łączę technologię, tworzenie
+      produktów, marketing i sprzedaż, rozwijając własne przedsięwzięcia.
+    </p>
 
-      <div class="mt-9 flex flex-col items-start gap-4 sm:mt-10 sm:flex-row sm:items-center">
-        <a
-          href="/newsletter/"
-          class={cn(
-            buttonVariants({ size: "lg" }),
-            "h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
-          )}
-        >
-          Dołącz do Dziennika Foundera
-          <ArrowRight />
-        </a>
-        <a
-          href="/przedsiewziecia/"
-          class={cn(
-            buttonVariants({ variant: "outline", size: "lg" }),
-            "h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
-          )}
-        >
-          Poznaj moje przedsięwzięcia
-        </a>
-      </div>
-    </div>
+    <p class="copy hero__copy mt-3">
+      Dokumentuję tę drogę — decyzje, eksperymenty, błędy i wnioski.
+    </p>
 
-    <div class="lg:col-span-5">
-      <IllustrationPlate caption="Budowanie" index="Il. 01">
-        <Illustration name="01-build" loading="eager" class="w-full" />
-      </IllustrationPlate>
+    <div class="hero__actions">
+      <a
+        href="/newsletter/"
+        class={cn(
+          buttonVariants({ size: "lg" }),
+          "h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
+        )}
+      >
+        Dołącz do Dziennika Foundera
+        <ArrowRight />
+      </a>
+      <a
+        href="/przedsiewziecia/"
+        class={cn(
+          buttonVariants({ variant: "outline", size: "lg" }),
+          "h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
+        )}
+      >
+        Poznaj moje przedsięwzięcia
+      </a>
     </div>
   </div>
 </section>
+
+<style>
+  /* Hero edytorski: pełny kadr portretu i typografia wchodząca na zdjęcie.
+     Na mobile zdjęcie jest osobnym blokiem nad treścią (ten sam układ, inna
+     kompozycja), żeby nagłówek nie walczył z twarzą o kontrast. */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--paper);
+  }
+
+  .hero__media {
+    position: relative;
+    height: min(56vh, 32rem);
+    overflow: hidden;
+  }
+
+  .hero__fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      transparent 50%,
+      color-mix(in oklch, var(--paper) 78%, transparent) 82%,
+      var(--paper) 100%
+    );
+  }
+
+  .hero__mark {
+    display: none;
+  }
+
+  .hero__inner {
+    position: relative;
+    z-index: 2;
+    margin-top: -3rem;
+    padding-bottom: 3rem;
+  }
+
+  .hero__title {
+    max-width: 11ch;
+    margin-top: 1.5rem;
+    font-family: var(--font-heading);
+    font-size: clamp(2.6rem, 11vw, 4.2rem);
+    line-height: 0.9;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .hero__title span {
+    display: block;
+    max-width: 24ch;
+    margin-top: 0.5em;
+    font-size: 0.38em;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+
+  .hero__lede {
+    max-width: 40ch;
+  }
+
+  .hero__copy {
+    max-width: 44ch;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 40rem) {
+    .hero__actions {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .hero {
+      display: flex;
+      align-items: flex-end;
+      min-height: min(88vh, 52rem);
+    }
+
+    .hero__media {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 58%;
+      height: auto;
+    }
+
+    .hero__fade {
+      background: linear-gradient(
+        90deg,
+        var(--paper) 0%,
+        color-mix(in oklch, var(--paper) 70%, transparent) 14%,
+        transparent 44%
+      );
+    }
+
+    .hero__inner {
+      margin-top: 0;
+      padding-top: clamp(7rem, 14vh, 10rem);
+      padding-bottom: clamp(2.5rem, 6vh, 4rem);
+    }
+
+    .hero__title {
+      max-width: 10ch;
+      font-size: clamp(4rem, 6.6vw, 6.75rem);
+    }
+
+    .hero__mark {
+      display: block;
+      position: absolute;
+      top: 7rem;
+      right: max(1.5rem, calc((100vw - 75rem) / 2));
+      z-index: 3;
+      writing-mode: vertical-rl;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: color-mix(in oklch, var(--paper) 72%, transparent);
+    }
+  }
+</style>
