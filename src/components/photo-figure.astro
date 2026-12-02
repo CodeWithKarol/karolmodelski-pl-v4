@@ -3,8 +3,8 @@ import { Image } from "astro:assets"
 import type { ImageMetadata } from "astro"
 
 /**
- * Zdjęcie w ramce „odbitki”: cienka linia, podpis mono i numer.
- * Spójne z ramkami ilustracji, ale przeznaczone dla fotografii.
+ * Zdjęcie redakcyjne: pełny kadr bez ramki i bez „polaroidowego” tła.
+ * Podpis i numer na linii pod zdjęciem — jak podpis w druku.
  */
 interface Props {
   src: ImageMetadata
@@ -33,21 +33,19 @@ const {
 ---
 
 <figure class:list={[className]}>
-  <div class="border border-line bg-paper p-1.5">
-    <Image
-      src={src}
-      alt={alt}
-      widths={widths}
-      sizes={sizes}
-      quality={84}
-      loading={priority ? "eager" : "lazy"}
-      decoding="async"
-      class={`w-full object-cover ${aspect}`}
-    />
-  </div>
+  <Image
+    src={src}
+    alt={alt}
+    widths={widths}
+    sizes={sizes}
+    quality={84}
+    loading={priority ? "eager" : "lazy"}
+    decoding="async"
+    class={`w-full object-cover ${aspect}`}
+  />
 
   {caption && (
-    <figcaption class="tag-mono mt-3 flex items-baseline justify-between gap-3 text-ink-soft">
+    <figcaption class="tag-mono mt-4 flex items-baseline justify-between gap-3 border-t border-line pt-3 text-ink-soft">
       <span>{caption}</span>
       {index && <span class="text-ink-soft/70">{index}</span>}
     </figcaption>
