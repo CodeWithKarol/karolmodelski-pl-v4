@@ -28,35 +28,32 @@ import portrait from "@/assets/images/karol-modelski-portrait.webp"
   ></div>
 
   <p class="hero__mark" aria-hidden="true">
-    Karol Modelski / 2026
+    Karol Modelski · 2026
   </p>
 
   <div class="shell hero__inner">
-    <p class="eyebrow">Technologia / Biznes / Rozwój</p>
+    <p class="eyebrow">Przedsiębiorca technologiczny</p>
 
     <h1 class="hero__title">
-      Buduję biznesy technologiczne.
-      <span>Pokazuję, jak robię to&nbsp;od&nbsp;środka.</span>
+      <span>Od technologii</span>
+      <span class="hero__title-2">do przedsiębiorczości.</span>
     </h1>
 
     <p class="lede hero__lede mt-7">
-      Zaczynałem od programowania. Dzisiaj łączę technologię, tworzenie
-      produktów, marketing i sprzedaż, rozwijając własne przedsięwzięcia.
-    </p>
-
-    <p class="copy hero__copy mt-3">
-      Dokumentuję tę drogę — decyzje, eksperymenty, błędy i wnioski.
+      Rozwijam własne przedsięwzięcia, łącząc technologię ze światem biznesu.
+      Dzielę się decyzjami, eksperymentami i wnioskami z tej drogi — również
+      wtedy, gdy nie znam jeszcze odpowiedzi.
     </p>
 
     <div class="hero__actions">
       <a
-        href="/newsletter/"
+        href="/o-mnie/"
         class={cn(
           buttonVariants({ size: "lg" }),
           "h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
         )}
       >
-        Dołącz do Dziennika Foundera
+        Poznaj mnie
         <ArrowRight />
       </a>
       <a
@@ -66,7 +63,7 @@ import portrait from "@/assets/images/karol-modelski-portrait.webp"
           "h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
         )}
       >
-        Poznaj moje przedsięwzięcia
+        Moje przedsięwzięcia
       </a>
     </div>
   </div>
@@ -110,35 +107,32 @@ import portrait from "@/assets/images/karol-modelski-portrait.webp"
     padding-bottom: 3rem;
   }
 
+  /* Dwuwierszowy nagłówek: pierwsza linia w pełnej skali, druga nieco
+     mniejsza i w kolorze ink-soft — razem jedna, czytelna deklaracja. */
   .hero__title {
-    max-width: 11ch;
+    max-width: 16ch;
     margin-top: 1.5rem;
     font-family: var(--font-heading);
-    font-size: clamp(2.6rem, 11vw, 4.2rem);
-    line-height: 0.9;
+    font-size: clamp(2.15rem, 8.4vw, 3.5rem);
+    line-height: 0.96;
     font-weight: 600;
     letter-spacing: -0.045em;
-    text-wrap: balance;
   }
 
   .hero__title span {
     display: block;
-    max-width: 24ch;
-    margin-top: 0.5em;
-    font-size: 0.38em;
-    line-height: 1.2;
+  }
+
+  .hero__title-2 {
+    margin-top: 0.12em;
+    font-size: 0.62em;
     font-weight: 500;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.035em;
     color: var(--ink-soft);
-    text-wrap: pretty;
   }
 
   .hero__lede {
     max-width: 40ch;
-  }
-
-  .hero__copy {
-    max-width: 44ch;
   }
 
   .hero__actions {
@@ -186,8 +180,8 @@ import portrait from "@/assets/images/karol-modelski-portrait.webp"
     }
 
     .hero__title {
-      max-width: 10ch;
-      font-size: clamp(4rem, 6.6vw, 6.75rem);
+      max-width: 18ch;
+      font-size: clamp(3.4rem, 6vw, 5.75rem);
     }
 
     .hero__mark {

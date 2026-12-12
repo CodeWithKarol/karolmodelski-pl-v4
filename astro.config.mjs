@@ -44,7 +44,8 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      filter: (page) => !page.includes("/rozmowa/potwierdzenie"),
+      filter: (page) =>
+        !page.includes("/rozmowa/potwierdzenie") && !page.includes("/lab/"),
       serialize(item) {
         item.lastmod = lastmod
         return item

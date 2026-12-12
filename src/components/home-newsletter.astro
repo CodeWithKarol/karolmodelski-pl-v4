@@ -1,37 +1,39 @@
 ---
+import { ArrowRight } from "lucide-react"
 import NewsletterSignup from "@/components/newsletter-signup.astro"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 
 const inside = [
-  "Rzeczywiste historie z budowania biznesu",
-  "Wiedza testowana w praktyce",
-  "Decyzje, błędy i wnioski",
+  "Jedna historia, rzeczywisty dylemat, decyzja i wniosek",
+  "Kulisy rozwoju Tau Technologies",
+  "Eksperymenty Growth Lab i ograniczenia wyników",
 ]
 ---
 
 <section
   id="newsletter"
-  class="on-ink section-y border-t border-paper/15 bg-ink text-paper"
+  class="section-y border-t border-line bg-surface-muted text-ink"
 >
   <div class="shell">
     <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-6">
-        <p class="eyebrow">07 · Cotygodniowy newsletter</p>
+        <p class="eyebrow">04 · Dziennik Foundera</p>
 
-        <h2 class="display-2 mt-6">Dziennik Foundera.</h2>
+        <h2 class="display-2 mt-6">
+          Historie biznesowe, których zakończenia jeszcze nie znam.
+        </h2>
 
-        <p class="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-paper/80 sm:text-xl">
-          Nie opowiadam o budowaniu biznesu po osiągnięciu sukcesu. Dokumentuję,
-          jak próbuję go zbudować.
+        <p class="copy mt-6">
+          Większość historii o budowaniu firm poznajemy po fakcie. Mnie
+          interesuje to, co dzieje się wcześniej: decyzje podejmowane przy
+          niepełnych informacjach, szukanie klientów, zmiana kierunku,
+          eksperymenty, które nie zawsze działają.
         </p>
 
-        <p class="copy mt-4 max-w-xl">
-          Kulisy rozwijania przedsięwzięć technologicznych, eksperymenty
-          marketingowe, decyzje biznesowe i lekcje, których uczę się po drodze.
-        </p>
-
-        <ul class="mt-8 grid gap-3 border-t border-paper/15 pt-6">
+        <ul class="mt-8 grid gap-3 border-t border-line pt-6">
           {inside.map((item) => (
-            <li class="flex items-baseline gap-3 text-sm text-paper/80">
+            <li class="flex items-baseline gap-3 text-sm text-ink-soft">
               <span
                 class="mt-1 size-1.5 shrink-0 bg-signal"
                 aria-hidden="true"
@@ -40,10 +42,23 @@ const inside = [
             </li>
           ))}
         </ul>
+
+        <div class="mt-8">
+          <a
+            href="/newsletter/"
+            class={cn(
+              buttonVariants({ variant: "outline", size: "lg" }),
+              "h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
+            )}
+          >
+            Poznaj Dziennik Foundera
+            <ArrowRight />
+          </a>
+        </div>
       </div>
 
       <div class="lg:col-span-5 lg:col-start-8">
-        <div class="force-light border border-paper/20 bg-paper p-6 text-ink sm:p-7">
+        <div class="force-light border border-line bg-white p-6 text-ink sm:p-7">
           <p class="tag-mono text-ink-soft">Zapis</p>
 
           <div class="mt-5">
@@ -51,8 +66,8 @@ const inside = [
           </div>
 
           <p class="mt-5 border-t border-line pt-4 text-xs leading-relaxed text-ink-soft">
-            Planowana częstotliwość: jedna wiadomość tygodniowo. Możesz
-            zrezygnować w dowolnym momencie.
+            Częstotliwość wysyłki do ustalenia. Możesz zrezygnować w dowolnym
+            momencie.
           </p>
         </div>
       </div>

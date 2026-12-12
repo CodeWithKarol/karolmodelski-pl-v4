@@ -5,27 +5,29 @@ const ventures = [
   {
     index: "01",
     name: "Tau Technologies",
-    role: "Digital Product Studio",
+    role: "Studio produktów cyfrowych",
     description:
-      "Wspólnie z zespołem buduję butikowe studio tworzące aplikacje i dedykowane rozwiązania technologiczne dla przedsiębiorców.",
+      "Razem z zespołem pomagamy przedsiębiorcom przełożyć wiedzę, doświadczenie i pomysły na produkty cyfrowe. Łączymy myślenie produktowe, projektowanie i technologię, żeby sprawdzić, co naprawdę warto zbudować.",
     href: "/przedsiewziecia/#tau-technologies",
     linkLabel: "Poznaj Tau Technologies",
   },
   {
     index: "02",
     name: "Growth Lab",
-    role: "Business & Marketing Experiments",
+    role: "Eksperymenty we własnym biznesie",
     description:
-      "Moje laboratorium biznesowe, w którym testuję sposoby pozyskiwania klientów, tworzenia ofert i usprawniania procesów we własnych przedsięwzięciach.",
+      "Sprawdzam, jak pozyskiwać klientów, projektować oferty, usprawniać sprzedaż i budować powtarzalne procesy. Hipotezy testuję na własnym biznesie i zapisuję wnioski.",
     href: "/growth-lab/",
     linkLabel: "Poznaj Growth Lab",
   },
   {
     index: "03",
-    name: "Kolejne przedsięwzięcia",
-    role: "Research & Development",
+    name: "Własne produkty",
+    role: "Obszar poszukiwań",
     description:
-      "Obserwuję problemy pojawiające się podczas prowadzenia biznesu i poszukuję możliwości tworzenia nowych produktów oraz usług.",
+      "Szukam problemów, które warto rozwiązać z pomocą technologii. Analizuję pomysły, modele biznesowe i możliwości tworzenia własnych produktów.",
+    href: "/przedsiewziecia/#kolejne",
+    linkLabel: "Poznaj moje przedsięwzięcia",
   },
 ]
 
@@ -35,11 +37,17 @@ const rowClass =
 
 <section
   id="przedsiewziecia"
-  class="section-y border-t border-line bg-surface-muted text-ink"
+  class="section-y border-t border-line bg-paper text-ink"
 >
   <div class="shell">
-    <p class="eyebrow">03 · Przedsięwzięcia</p>
-    <h2 class="display-2 mt-6">Moje przedsięwzięcia.</h2>
+    <p class="eyebrow">02 · Przedsięwzięcia</p>
+    <h2 class="display-2 mt-6">Od pomysłu do działającego biznesu.</h2>
+
+    <p class="copy mt-6 max-w-2xl">
+      Rozwijam własne inicjatywy na styku technologii, produktów cyfrowych i
+      przedsiębiorczości. Każda z nich pozwala mi patrzeć na budowanie firmy z
+      innej strony.
+    </p>
 
     <ul class="mt-10 border-t border-ink/20">
       {ventures.map((venture) => (

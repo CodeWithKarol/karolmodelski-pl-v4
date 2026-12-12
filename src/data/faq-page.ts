@@ -23,7 +23,7 @@ export const faqCategories: FaqCategory[] = [
       {
         id: "pytanie-1",
         question: "Czym obecnie się zajmujesz?",
-        answer: `Rozwijam z zespołem Tau Technologies — butikowe studio produktów cyfrowych. Równolegle uczę się marketingu i sprzedaży na potrzeby własnej działalności oraz buduję niezależną markę osobistą.`,
+        answer: `Razem z zespołem rozwijam Tau Technologies — studio produktów cyfrowych. Równolegle uczę się marketingu i sprzedaży na potrzeby własnej działalności oraz buduję markę osobistą.`,
       },
       {
         id: "pytanie-2",
@@ -68,7 +68,7 @@ export const faqCategories: FaqCategory[] = [
       {
         id: "pytanie-7",
         question: "Czy newsletter jest płatny?",
-        answer: `Nie. Dziennik Foundera jest planowany jako bezpłatny newsletter. Możesz zrezygnować z subskrypcji w dowolnym momencie.`,
+        answer: `Nie. Dziennik Foundera jest bezpłatny. Z subskrypcji możesz zrezygnować w dowolnym momencie.`,
       },
     ],
   },
@@ -80,7 +80,7 @@ export const faqCategories: FaqCategory[] = [
       {
         id: "pytanie-8",
         question: "Czy mogę porozmawiać o stworzeniu aplikacji?",
-        answer: `Takie projekty są związane z Tau Technologies — butikowym studiem produktów cyfrowych. Możesz napisać do mnie w tej sprawie.`,
+        answer: `Takie projekty są związane z Tau Technologies — studiem produktów cyfrowych. Możesz napisać do mnie w tej sprawie.`,
         link: { label: "Napisz do mnie", href: "/kontakt/" },
       },
       {

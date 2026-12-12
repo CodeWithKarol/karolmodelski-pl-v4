@@ -1,13 +1,25 @@
 ---
-import ProcessFlow from "@/components/process-flow.astro"
-import SectionHeading from "@/components/section-heading.astro"
-
-const cycle = [
-  { label: "Zdobywam wiedzę" },
-  { label: "Formułuję hipotezę" },
-  { label: "Sprawdzam ją w praktyce" },
-  { label: "Analizuję wyniki" },
-  { label: "Wyciągam wnioski i zmieniam działanie" },
+const questions = [
+  {
+    area: "Technologia",
+    question:
+      "Jak wykorzystać technologię do rozwiązywania problemów biznesowych?",
+  },
+  {
+    area: "Produkty",
+    question:
+      "Jak zdecydować, co warto zbudować, zanim zainwestujemy w realizację?",
+  },
+  {
+    area: "Marketing i sprzedaż",
+    question:
+      "Jak docierać do właściwych klientów i tworzyć oferty, które odpowiadają na ich potrzeby?",
+  },
+  {
+    area: "Przedsiębiorczość",
+    question:
+      "Jak budować organizację, rozwijać kompetencje i podejmować lepsze decyzje?",
+  },
 ]
 ---
 
@@ -18,35 +30,45 @@ const cycle = [
   <div class="shell">
     <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-6">
-        <SectionHeading
-          eyebrow="04 · Filozofia"
-          title="Najpierw praktyka. Później teoria staje się doświadczeniem."
-          tone="dark"
-        />
+        <p class="eyebrow">03 · Filozofia</p>
+        <h2 class="display-2 mt-6">
+          Interesuje mnie to, co działa w praktyce.
+        </h2>
       </div>
 
       <div class="lg:col-span-5 lg:col-start-8">
         <p class="copy">
-          Nie interesuje mnie kolekcjonowanie wiedzy dla samej wiedzy.
+          Wiedza biznesowa jest dla mnie punktem wyjścia, a nie gotową
+          odpowiedzią.
         </p>
 
         <p class="copy mt-4">
-          Interesuje mnie to, co dzieje się, gdy koncepcje poznane w książkach,
-          rozmowach i materiałach edukacyjnych zderzają się z rzeczywistymi
-          problemami biznesowymi.
+          Czytam, analizuję, formułuję hipotezy i sprawdzam je w rzeczywistych
+          sytuacjach. Interesuje mnie zarówno to, dlaczego coś działa, jak i to,
+          dlaczego nie przynosi oczekiwanych rezultatów.
         </p>
-
-        <p class="copy mt-4">Dlatego staram się pracować w prostym cyklu:</p>
       </div>
     </div>
 
-    <div class="mt-12 border-t border-paper/15 pt-10 lg:mt-16">
-      <ProcessFlow steps={cycle} tone="dark" />
+    <div class="mt-12 grid grid-cols-1 gap-x-12 border-t border-paper/15 pt-10 md:grid-cols-2 lg:mt-16">
+      {questions.map(({ area, question }, index) => (
+        <div class="border-b border-paper/15 py-7">
+          <span class="tag-mono text-signal-bright" aria-hidden="true">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <h3 class="mt-2 font-heading text-xl leading-snug font-semibold text-balance sm:text-2xl">
+            {area}
+          </h3>
+          <p class="mt-2 text-[0.9375rem] leading-relaxed text-pretty text-paper/80">
+            {question}
+          </p>
+        </div>
+      ))}
     </div>
 
-    <p class="mt-10 max-w-2xl border-t border-paper/15 pt-6 text-lg leading-relaxed text-pretty text-paper/80 sm:text-xl">
+    <p class="mt-10 max-w-2xl text-lg leading-relaxed text-pretty text-paper/80 sm:text-xl">
       Nie każdy eksperyment przynosi oczekiwany rezultat. Ale każdy dobrze
-      przeanalizowany może pomóc mi podejmować lepsze decyzje.
+      przeanalizowany pomaga mi podejmować lepsze decyzje.
     </p>
   </div>
 </section>

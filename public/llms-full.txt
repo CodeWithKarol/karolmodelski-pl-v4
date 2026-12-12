@@ -4,7 +4,7 @@
 
 ## Kim jestem
 
-Buduję biznesy technologiczne. Pokazuję, jak robię to od środka. Zaczynałem od programowania. Dzisiaj łączę technologię, tworzenie produktów, marketing i sprzedaż, rozwijając własne przedsięwzięcia. Dokumentuję tę drogę — decyzje, eksperymenty, błędy i wnioski.
+Karol Modelski — przedsiębiorca technologiczny. Od technologii do przedsiębiorczości: rozwijam własne przedsięwzięcia, łącząc technologię ze światem biznesu. Dzielę się decyzjami, eksperymentami i wnioskami z tej drogi — również wtedy, gdy nie znam jeszcze odpowiedzi.
 
 - Strona: https://www.karolmodelski.pl
 - E-mail: kontakt@karolmodelski.pl
@@ -17,149 +17,107 @@ Buduję biznesy technologiczne. Pokazuję, jak robię to od środka. Zaczynałem
 
 ## 00 · Wstęp
 
-### Buduję biznesy technologiczne. Pokazuję, jak robię to od środka.
+### Od technologii do przedsiębiorczości.
 
-Technologia / Biznes / Rozwój
+Przedsiębiorca technologiczny
 
-Zaczynałem od programowania. Dzisiaj łączę technologię, tworzenie produktów, marketing i sprzedaż, rozwijając własne przedsięwzięcia.
+Rozwijam własne przedsięwzięcia, łącząc technologię ze światem biznesu.
 
-Dokumentuję tę drogę — decyzje, eksperymenty, błędy i wnioski.
+Dzielę się decyzjami, eksperymentami i wnioskami z tej drogi — również wtedy, gdy nie znam jeszcze odpowiedzi.
 
-**Wezwania do działania:** Dołącz do Dziennika Foundera → https://www.karolmodelski.pl/newsletter/ · Poznaj moje przedsięwzięcia → https://www.karolmodelski.pl/przedsiewziecia/
-
----
-
-## 01 · Wprowadzenie (#wprowadzenie)
-
-### Zaczęło się od technologii. Dzisiaj chodzi o coś więcej.
-
-Przez lata rozwijałem się jako programista, koncentrując się na tworzeniu oprogramowania i rozwiązywaniu problemów technologicznych.
-
-Z czasem zacząłem dostrzegać, że zbudowanie dobrego produktu wymaga znacznie więcej niż umiejętności programowania.
-
-Trzeba zrozumieć klientów, stworzyć wartościową ofertę, nauczyć się ją sprzedawać, zorganizować pracę zespołu i podejmować decyzje biznesowe.
-
-Dzisiaj rozwijam te kompetencje, budując własne przedsięwzięcia technologiczne. Ta strona jest miejscem, w którym dokumentuję ten proces.
-
-**Wezwanie do działania:** Poznaj moją historię → https://www.karolmodelski.pl/o-mnie/
+**Wezwania do działania:** Poznaj mnie → https://www.karolmodelski.pl/o-mnie/ · Moje przedsięwzięcia → https://www.karolmodelski.pl/przedsiewziecia/
 
 ---
 
-## 02 · Obszary zainteresowań (#obszary)
+## 01 · O mnie (#o-mnie)
 
-### Na styku technologii i przedsiębiorczości.
+### Od pisania kodu do prowadzenia biznesu.
 
-Interesuje mnie nie tylko to, jak tworzyć produkty, ale również jak budować wokół nich działające biznesy.
+Moja droga zaczęła się od programowania. Z czasem coraz bardziej interesowało mnie nie tylko to, jak tworzyć oprogramowanie, ale przede wszystkim to, co warto zbudować, dla kogo i dlaczego.
 
-- **Budowanie biznesu** — Modele biznesowe, produktowanie usług, rentowność, organizacja pracy i rozwój zespołów.
-- **Marketing i Growth** — Pozyskiwanie klientów, tworzenie ofert, komunikacja marketingowa i eksperymenty wzrostowe.
-- **Sprzedaż i psychologia klienta** — Zrozumienie potrzeb, budowanie zaufania i proces podejmowania decyzji zakupowych.
-- **Produkty cyfrowe** — Od pierwszego pomysłu i walidacji założeń po działające rozwiązania technologiczne.
-- **AI i automatyzacja** — Praktyczne wykorzystanie technologii do usprawniania procesów biznesowych.
-- **Skill Stacking** — Łączenie kompetencji z różnych dziedzin, aby skuteczniej rozwiązywać coraz bardziej złożone problemy.
+Dzisiaj rozwijam własne przedsięwzięcia i uczę się budować biznes wokół rzeczywistych potrzeb klientów.
 
-**Wezwanie do działania:** Przeglądaj bibliotekę wiedzy → https://www.karolmodelski.pl/wiedza/
+Technologia pozostaje moim fundamentem. Przedsiębiorczość jest kierunkiem, w którym się rozwijam.
+
+**Wezwanie do działania:** Więcej o mnie → https://www.karolmodelski.pl/o-mnie/
 
 ---
 
-## 03 · Moje przedsięwzięcia (#przedsiewziecia)
+## 02 · Przedsięwzięcia (#przedsiewziecia)
 
-### Moje przedsięwzięcia.
+### Od pomysłu do działającego biznesu.
 
-#### Tau Technologies · Digital Product Studio
+Rozwijam własne inicjatywy na styku technologii, produktów cyfrowych i przedsiębiorczości. Każda z nich pozwala mi patrzeć na budowanie firmy z innej strony.
 
-Wspólnie z zespołem buduję butikowe studio tworzące aplikacje i dedykowane rozwiązania technologiczne dla przedsiębiorców.
+#### Tau Technologies · Studio produktów cyfrowych
+
+Razem z zespołem pomagamy przedsiębiorcom przełożyć wiedzę, doświadczenie i pomysły na produkty cyfrowe. Łączymy myślenie produktowe, projektowanie i technologię, żeby sprawdzić, co naprawdę warto zbudować.
 
 **Wezwanie do działania:** Poznaj Tau Technologies → https://www.karolmodelski.pl/przedsiewziecia/#tau-technologies
 
-#### Growth Lab · Business & Marketing Experiments
+#### Growth Lab · Eksperymenty we własnym biznesie
 
-Moje laboratorium biznesowe, w którym testuję sposoby pozyskiwania klientów, tworzenia ofert i usprawniania procesów we własnych przedsięwzięciach.
+Sprawdzam, jak pozyskiwać klientów, projektować oferty, usprawniać sprzedaż i budować powtarzalne procesy. Hipotezy testuję na własnym biznesie i zapisuję wnioski.
 
 **Wezwanie do działania:** Poznaj Growth Lab → https://www.karolmodelski.pl/growth-lab/
 
-#### Kolejne przedsięwzięcia · Research & Development
+#### Własne produkty · Obszar poszukiwań
 
-Obserwuję problemy pojawiające się podczas prowadzenia biznesu i poszukuję możliwości tworzenia nowych produktów oraz usług.
+Szukam problemów, które warto rozwiązać z pomocą technologii. Analizuję pomysły, modele biznesowe i możliwości tworzenia własnych produktów.
 
----
-
-## 04 · Moja filozofia (#filozofia)
-
-### Najpierw praktyka. Później teoria staje się doświadczeniem.
-
-Nie interesuje mnie kolekcjonowanie wiedzy dla samej wiedzy.
-
-Interesuje mnie to, co dzieje się, gdy koncepcje poznane w książkach, rozmowach i materiałach edukacyjnych zderzają się z rzeczywistymi problemami biznesowymi.
-
-Dlatego staram się pracować w prostym cyklu:
-
-1. Zdobywam wiedzę.
-2. Formułuję hipotezę.
-3. Sprawdzam ją w praktyce.
-4. Analizuję wyniki.
-5. Wyciągam wnioski i zmieniam sposób działania.
-
-Nie każdy eksperyment przynosi oczekiwany rezultat. Ale każdy dobrze przeanalizowany może pomóc mi podejmować lepsze decyzje.
+**Wezwanie do działania:** Poznaj moje przedsięwzięcia → https://www.karolmodelski.pl/przedsiewziecia/
 
 ---
 
-## 05 · Growth Lab (#growth-lab)
+## 03 · Filozofia (#filozofia)
 
-### A gdyby podejść do budowania biznesu jak do eksperymentu?
+### Interesuje mnie to, co działa w praktyce.
 
-Jako inżynier przyzwyczaiłem się do analizowania problemów, testowania rozwiązań i szukania przyczyn, zamiast polegania wyłącznie na intuicji.
+Wiedza biznesowa jest dla mnie punktem wyjścia, a nie gotową odpowiedzią.
 
-Próbuję przenieść to podejście do marketingu, sprzedaży i zarządzania biznesem.
+Czytam, analizuję, formułuję hipotezy i sprawdzam je w rzeczywistych sytuacjach. Interesuje mnie zarówno to, dlaczego coś działa, jak i to, dlaczego nie przynosi oczekiwanych rezultatów.
 
-W Growth Lab dokumentuję eksperymenty prowadzone we własnych przedsięwzięciach. Sprawdzam, co pomaga pozyskiwać klientów, budować wartościowe oferty i tworzyć bardziej powtarzalne procesy.
+- **Technologia** — Jak wykorzystać technologię do rozwiązywania problemów biznesowych?
+- **Produkty** — Jak zdecydować, co warto zbudować, zanim zainwestujemy w realizację?
+- **Marketing i sprzedaż** — Jak docierać do właściwych klientów i tworzyć oferty, które odpowiadają na ich potrzeby?
+- **Przedsiębiorczość** — Jak budować organizację, rozwijać kompetencje i podejmować lepsze decyzje?
 
-Nie wszystkie odpowiedzi już znam. Właśnie dlatego powstało to laboratorium.
-
-**Wezwanie do działania:** Zobacz, nad czym eksperymentuję → https://www.karolmodelski.pl/growth-lab/
-
----
-
-## 06 · Wiedza (#wiedza)
-
-### Wiedza, którą próbuję wykorzystać w praktyce.
-
-Zbieram i porządkuję koncepcje dotyczące marketingu, sprzedaży, psychologii klienta, technologii i przedsiębiorczości.
-
-Opisuję nie tylko to, czego dowiedziałem się z książek i innych źródeł, ale także to, jak próbuję zastosować tę wiedzę podczas rozwijania własnego biznesu.
-
-Znajdziesz tutaj artykuły, modele myślenia, analizy i praktyczne wnioski.
-
-**Wezwanie do działania:** Przeglądaj bibliotekę wiedzy → https://www.karolmodelski.pl/wiedza/
+Nie każdy eksperyment przynosi oczekiwany rezultat. Ale każdy dobrze przeanalizowany pomaga mi podejmować lepsze decyzje.
 
 ---
 
-## 07 · Dziennik Foundera (#newsletter)
+## 04 · Dziennik Foundera (#newsletter)
 
-### Dziennik Foundera.
+### Historie biznesowe, których zakończenia jeszcze nie znam.
 
-Cotygodniowy newsletter.
+Większość historii o budowaniu firm poznajemy po fakcie. Mnie interesuje to, co dzieje się wcześniej: decyzje podejmowane przy niepełnych informacjach, szukanie klientów, zmiana kierunku, eksperymenty, które nie zawsze działają.
 
-Nie opowiadam o budowaniu biznesu po osiągnięciu sukcesu. Dokumentuję, jak próbuję go zbudować.
+- Jedna historia, rzeczywisty dylemat, decyzja i wniosek
+- Kulisy rozwoju Tau Technologies
+- Eksperymenty Growth Lab i ograniczenia wyników
 
-Kulisy rozwijania przedsięwzięć technologicznych, eksperymenty marketingowe, decyzje biznesowe i lekcje, których uczę się po drodze.
+**Wezwania do działania:** Poznaj Dziennik Foundera → https://www.karolmodelski.pl/newsletter/ · Zapis przez formularz MailerLite na stronie https://www.karolmodelski.pl/newsletter/#zapis
 
-- Rzeczywiste historie z budowania biznesu
-- Wiedza testowana w praktyce
-- Decyzje, błędy i wnioski
-
-**Wezwanie do działania:** Dołącz do Dziennika Foundera → https://www.karolmodelski.pl/newsletter/
-
-Planowana częstotliwość: jedna wiadomość tygodniowo. Możesz zrezygnować w dowolnym momencie.
+Częstotliwość wysyłki do ustalenia. Możesz zrezygnować w dowolnym momencie.
 
 ---
 
-## 08 · Kontakt (#kontakt)
+## 05 · Wiedza (#wiedza)
 
-### Dobre przedsięwzięcia często zaczynają się od dobrej rozmowy.
+### Od wiedzy do działania.
 
-Jeżeli interesuje Cię budowanie biznesów technologicznych, rozwijanie produktów lub wymiana doświadczeń związanych z przedsiębiorczością — chętnie Cię poznam.
+Koncepcje biznesowe, modele myślenia i praktyczne obserwacje z obszaru technologii, marketingu, sprzedaży oraz rozwoju firmy.
 
-Jeżeli natomiast szukasz zespołu, który pomoże Ci stworzyć aplikację lub dedykowane rozwiązanie technologiczne, poznaj Tau Technologies.
+Opisuję nie tylko to, czego się uczę, ale też to, jak próbuję tej wiedzy użyć.
 
-**Wezwania do działania:** Skontaktuj się ze mną → https://www.karolmodelski.pl/kontakt/ · Poznaj Tau Technologies → https://www.karolmodelski.pl/przedsiewziecia/#tau-technologies
+**Wezwanie do działania:** Przeglądaj bibliotekę → https://www.karolmodelski.pl/wiedza/
+
+---
+
+## 06 · Kontakt (#kontakt)
+
+### Dobre przedsięwzięcia często zaczynają się od rozmowy.
+
+Jeżeli budujesz własną firmę, rozwijasz produkt technologiczny lub widzisz przestrzeń do wspólnego działania — chętnie Cię poznam.
+
+**Wezwanie do działania:** Porozmawiajmy → https://www.karolmodelski.pl/kontakt/

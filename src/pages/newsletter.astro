@@ -16,7 +16,7 @@ const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
 const pageURL = new URL("/newsletter/", siteURL).toString()
 const siteRoot = new URL("/", siteURL).toString()
 
-const metaTitle = "Dziennik Foundera – Newsletter Karola Modelskiego"
+const metaTitle = "Dziennik Foundera — Karol Modelski"
 const metaDescription =
   "Historie, decyzje i eksperymenty z budowania biznesu technologicznego."
 
@@ -30,7 +30,8 @@ const topics = [
 const faq = [
   {
     question: "Jak często?",
-    answer: "Planowana jest jedna wiadomość tygodniowo.",
+    answer:
+      "Częstotliwość wysyłki zostanie ustalona po uruchomieniu newslettera.",
   },
   {
     question: "Czy to newsletter o programowaniu?",
@@ -85,7 +86,7 @@ const breadcrumbSchema = {
   <main id="main">
     <PageHero
       breadcrumb="Newsletter"
-      eyebrow="Cotygodniowy newsletter"
+      eyebrow="Dziennik Foundera · Newsletter"
       title="Dziennik Foundera"
       lede="Budowanie biznesu. Bez wyreżyserowanego zakończenia."
       align="start"
@@ -197,8 +198,8 @@ const breadcrumbSchema = {
             <h2 class="display-2 mt-6">Zapis</h2>
 
             <p class="copy mt-6">
-              Adres e-mail. Planowana częstotliwość: jedna wiadomość tygodniowo.
-              Możesz zrezygnować w dowolnym momencie.
+              Zostaw adres e-mail. Częstotliwość wysyłki jest jeszcze do
+              ustalenia. Możesz zrezygnować w dowolnym momencie.
             </p>
 
             <a
