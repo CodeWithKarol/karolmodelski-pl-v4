@@ -232,6 +232,39 @@ main section li:hover {
   background-color: color-mix(in oklch, var(--ink) 3.5%, transparent);
 }
 
+/* Kotwice sekcji nie chowają się pod sticky nagłówkiem (h-16 = 4rem). */
+main > section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Edytorskie podkreślenie odnośników: sweep od lewej przy hover/focus.
+   Klasa opt-in (.u-sweep) — nie zmienia globalnych stylów linków. */
+.u-sweep {
+  position: relative;
+}
+.u-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+a:hover .u-sweep::after,
+a:focus-visible .u-sweep::after,
+.u-sweep:hover::after {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .u-sweep::after {
+    transition: none;
+  }
+}
+
 /* Rytm i szerokości strony głównej
    mobile 56px · tablet 80px · desktop 112–144px */
 .section-y {
@@ -1020,5 +1053,14 @@ body.menu-open #mobile-cta {
   }
   html {
     scroll-behavior: auto;
+  }
+  /* Mikrointerakcje (hover strzałek, sweep, skalowanie zdjęć) też szanują
+     preferencję — globalny reset czasu trwania animacji i przejść. */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

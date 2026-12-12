@@ -10,8 +10,8 @@ import wystapienie from "@/assets/images/karol-modelski-wystapienie.webp"
   <div class="shell">
     <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
       <div class="order-2 lg:order-1 lg:col-span-6">
-        <figure>
-          <div class="overflow-hidden">
+        <figure class="group">
+          <div class="overflow-hidden border border-line bg-white">
             <Image
               src={wystapienie}
               alt="Karol Modelski podczas szkolenia z automatyzacji testów (Playwright)"
@@ -19,11 +19,14 @@ import wystapienie from "@/assets/images/karol-modelski-wystapienie.webp"
               sizes="(min-width: 1024px) 36rem, 100vw"
               loading="lazy"
               decoding="async"
-              class="aspect-[4/5] max-h-[34rem] w-full object-cover object-top"
+              class="aspect-[4/5] max-h-[34rem] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
             />
           </div>
-          <figcaption class="tag-mono mt-3 text-ink-soft">
-            Szkolenie · Playwright
+          <figcaption class="mt-3 flex items-baseline justify-between gap-4 border-t border-line pt-3">
+            <span class="tag-mono text-ink-soft">Szkolenie · Playwright</span>
+            <span class="tag-mono text-ink-soft/70" aria-hidden="true">
+              Fot. 01
+            </span>
           </figcaption>
         </figure>
       </div>
@@ -54,11 +57,11 @@ import wystapienie from "@/assets/images/karol-modelski-wystapienie.webp"
             href="/o-mnie/"
             class={cn(
               buttonVariants({ variant: "outline", size: "lg" }),
-              "h-auto min-h-11 w-full gap-2 rounded-[6px] px-5 py-2.5 text-center text-sm text-balance whitespace-normal sm:w-auto sm:text-base"
+              "group/button h-auto min-h-11 w-full gap-2 rounded-[6px] px-5 py-2.5 text-center text-sm text-balance whitespace-normal sm:w-auto sm:text-base"
             )}
           >
             Więcej o mnie
-            <ArrowRight />
+            <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
           </a>
         </div>
       </div>

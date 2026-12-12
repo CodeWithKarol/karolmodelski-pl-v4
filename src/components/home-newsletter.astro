@@ -48,26 +48,33 @@ const inside = [
             href="/newsletter/"
             class={cn(
               buttonVariants({ variant: "outline", size: "lg" }),
-              "h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
+              "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
             )}
           >
             Poznaj Dziennik Foundera
-            <ArrowRight />
+            <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
           </a>
         </div>
       </div>
 
       <div class="lg:col-span-5 lg:col-start-8">
-        <div class="force-light border border-line bg-white p-6 text-ink sm:p-7">
-          <p class="tag-mono text-ink-soft">Zapis</p>
+        <div class="force-light relative border border-line bg-white p-6 text-ink sm:p-7">
+          <span
+            class="absolute inset-x-0 top-0 h-[3px] bg-signal"
+            aria-hidden="true"
+          ></span>
+          <div class="flex items-baseline justify-between gap-4">
+            <p class="tag-mono text-ink-soft">Zapis</p>
+            <p class="tag-mono text-ink-soft/70">Dziennik Foundera</p>
+          </div>
 
           <div class="mt-5">
             <NewsletterSignup />
           </div>
 
           <p class="mt-5 border-t border-line pt-4 text-xs leading-relaxed text-ink-soft">
-            Częstotliwość wysyłki do ustalenia. Możesz zrezygnować w dowolnym
-            momencie.
+            Po zapisie potwierdź adres linkiem w wiadomości. Częstotliwość
+            wysyłki do ustalenia. Możesz zrezygnować w dowolnym momencie.
           </p>
         </div>
       </div>

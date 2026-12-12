@@ -1,9 +1,19 @@
 ---
 import { Image } from "astro:assets"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, ArrowDown } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import portrait from "@/assets/images/karol-modelski-portrait.webp"
+
+/** Spis treści strony głównej — edytorskie folio i kotwice nawigacji. */
+const index = [
+  { n: "01", label: "O mnie", href: "#o-mnie" },
+  { n: "02", label: "Przedsięwzięcia", href: "#przedsiewziecia" },
+  { n: "03", label: "Filozofia", href: "#filozofia" },
+  { n: "04", label: "Dziennik", href: "#newsletter" },
+  { n: "05", label: "Wiedza", href: "#wiedza" },
+  { n: "06", label: "Kontakt", href: "#kontakt" },
+]
 ---
 
 <section class="hero">
@@ -32,29 +42,31 @@ import portrait from "@/assets/images/karol-modelski-portrait.webp"
   </p>
 
   <div class="shell hero__inner">
-    <p class="eyebrow">Przedsiębiorca technologiczny</p>
+    <p class="eyebrow hero__rise" style="--d:0ms">
+      Przedsiębiorca technologiczny
+    </p>
 
-    <h1 class="hero__title">
+    <h1 class="hero__title hero__rise" style="--d:70ms">
       <span>Od technologii</span>
       <span class="hero__title-2">do przedsiębiorczości.</span>
     </h1>
 
-    <p class="lede hero__lede mt-7">
+    <p class="lede hero__lede hero__rise mt-7" style="--d:140ms">
       Rozwijam własne przedsięwzięcia, łącząc technologię ze światem biznesu.
       Dzielę się decyzjami, eksperymentami i wnioskami z tej drogi — również
       wtedy, gdy nie znam jeszcze odpowiedzi.
     </p>
 
-    <div class="hero__actions">
+    <div class="hero__actions hero__rise" style="--d:210ms">
       <a
         href="/o-mnie/"
         class={cn(
           buttonVariants({ size: "lg" }),
-          "h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
+          "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
         )}
       >
         Poznaj mnie
-        <ArrowRight />
+        <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
       </a>
       <a
         href="/przedsiewziecia/"
@@ -66,6 +78,33 @@ import portrait from "@/assets/images/karol-modelski-portrait.webp"
         Moje przedsięwzięcia
       </a>
     </div>
+
+    <nav
+      class="hero__index hero__rise"
+      style="--d:280ms"
+      aria-label="Spis treści strony"
+    >
+      <span class="hero__index-label" aria-hidden="true">
+        Spis treści
+      </span>
+      <ol>
+        {index.map(({ n, label, href }) => (
+          <li>
+            <a href={href} class="hero__index-link">
+              <span class="hero__index-n" aria-hidden="true">
+                {n}
+              </span>
+              <span class="u-sweep">{label}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <a href="#o-mnie" class="hero__scroll" aria-label="Przewiń do treści">
+      <span>Przewiń</span>
+      <ArrowDown className="size-4" aria-hidden="true" />
+    </a>
   </div>
 </section>
 
@@ -107,16 +146,17 @@ import portrait from "@/assets/images/karol-modelski-portrait.webp"
     padding-bottom: 3rem;
   }
 
-  /* Dwuwierszowy nagłówek: pierwsza linia w pełnej skali, druga nieco
-     mniejsza i w kolorze ink-soft — razem jedna, czytelna deklaracja. */
+  /* Dwuwierszowy nagłówek: obie linie w pełnym kontraście, druga nieco
+     mniejsza — razem jedna, mocna deklaracja. */
   .hero__title {
     max-width: 16ch;
     margin-top: 1.5rem;
     font-family: var(--font-heading);
-    font-size: clamp(2.15rem, 8.4vw, 3.5rem);
+    font-size: clamp(2.35rem, 9vw, 3.75rem);
     line-height: 0.96;
     font-weight: 600;
     letter-spacing: -0.045em;
+    color: var(--ink);
   }
 
   .hero__title span {
@@ -124,11 +164,11 @@ import portrait from "@/assets/images/karol-modelski-portrait.webp"
   }
 
   .hero__title-2 {
-    margin-top: 0.12em;
-    font-size: 0.62em;
-    font-weight: 500;
-    letter-spacing: -0.035em;
-    color: var(--ink-soft);
+    margin-top: 0.1em;
+    font-size: 0.66em;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    color: var(--ink);
   }
 
   .hero__lede {
@@ -143,6 +183,55 @@ import portrait from "@/assets/images/karol-modelski-portrait.webp"
     margin-top: 2rem;
   }
 
+  /* Wejście hero: krótkie, transform+opacity, szanuje reduced-motion. */
+  .hero__rise {
+    animation: hero-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Spis treści — folio na dole hero (desktop). */
+  .hero__index {
+    display: none;
+  }
+
+  .hero__scroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    transition: color 0.2s ease;
+  }
+  .hero__scroll:hover {
+    color: var(--ink);
+  }
+  .hero__scroll svg {
+    animation: hero-nudge 2.4s ease-in-out infinite;
+  }
+  @keyframes hero-nudge {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(4px);
+    }
+  }
+
   @media (min-width: 40rem) {
     .hero__actions {
       flex-direction: row;
@@ -154,7 +243,7 @@ import portrait from "@/assets/images/karol-modelski-portrait.webp"
     .hero {
       display: flex;
       align-items: flex-end;
-      min-height: min(88vh, 52rem);
+      min-height: min(92vh, 56rem);
     }
 
     .hero__media {
@@ -176,7 +265,7 @@ import portrait from "@/assets/images/karol-modelski-portrait.webp"
     .hero__inner {
       margin-top: 0;
       padding-top: clamp(7rem, 14vh, 10rem);
-      padding-bottom: clamp(2.5rem, 6vh, 4rem);
+      padding-bottom: clamp(2rem, 5vh, 3.5rem);
     }
 
     .hero__title {
@@ -196,6 +285,71 @@ import portrait from "@/assets/images/karol-modelski-portrait.webp"
       letter-spacing: 0.24em;
       text-transform: uppercase;
       color: color-mix(in oklch, var(--paper) 72%, transparent);
+    }
+
+    .hero__scroll {
+      display: none;
+    }
+
+    .hero__index {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+      max-width: 32rem;
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+    }
+    .hero__index-label {
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+    .hero__index ol {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .hero__index-link {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      min-height: 2rem;
+      font-size: 0.8125rem;
+      color: var(--ink-soft);
+      transition: color 0.2s ease;
+    }
+    .hero__index-link:hover,
+    .hero__index-link:focus-visible {
+      color: var(--ink);
+    }
+    .hero__index-n {
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      letter-spacing: 0.1em;
+      color: var(--signal);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__rise {
+      animation: none;
+    }
+    .hero__scroll svg {
+      animation: none;
+    }
+  }
+  @media print {
+    .hero__rise {
+      animation: none;
+      opacity: 1;
     }
   }
 </style>
