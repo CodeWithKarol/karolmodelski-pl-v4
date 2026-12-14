@@ -1,8 +1,8 @@
 # Karol Modelski
 
-> Przedsiębiorca technologiczny. Rozwijam własne przedsięwzięcia i dokumentuję tę drogę — decyzje, eksperymenty i wnioski.
+> Przedsiębiorca technologiczny. Od tworzenia oprogramowania do budowania własnych przedsięwzięć.
 
-Karol Modelski jest przedsiębiorcą technologicznym. Zaczynał od programowania; dziś łączy technologię, myślenie produktowe i przedsiębiorczość. Marka osobista dokumentuje drogę i sposób myślenia. Tau Technologies odpowiada za ofertę, kompetencje zespołu i realizacje. Growth Lab to nauka i testy na własnym biznesie, nie oferta usługowa. Własne produkty pozostają hipotezami, dopóki nie zostaną zweryfikowane.
+Karol Modelski jest przedsiębiorcą technologicznym. Wspólnie z zespołem rozwija Tau Technologies — studio produktów cyfrowych, które pomaga przedsiębiorcom zamieniać wiedzę, metody i pomysły biznesowe w produkty cyfrowe. To jego główne przedsięwzięcie; odpowiada w nim za rozwój biznesu, ofertę, relacje z klientami i organizację współpracy. Growth Lab to wewnętrzna przestrzeń eksperymentów marketingowych i sprzedażowych, nie oferta usługowa. Własne produkty pozostają obszarem poszukiwań i hipotez. Swoją drogę — decyzje, eksperymenty i wnioski — dokumentuje w Dzienniku Foundera.
 
 Strona: https://www.karolmodelski.pl
 Język: polski
@@ -13,14 +13,14 @@ NIP: 6112800950
 
 - [Pełna treść strony](https://www.karolmodelski.pl/llms-full.txt): Rozwinięty, tekstowy odpowiednik strony głównej — sekcje: o mnie, przedsięwzięcia, filozofia, dziennik foundera, wiedza, kontakt.
 - [O mnie](https://www.karolmodelski.pl/o-mnie/): Droga od frontend developmentu i systemów dla dużych organizacji do Tau Technologies, marketingu, sprzedaży i organizacji biznesu. Skill stacking i zasady pracy.
-- [Przedsięwzięcia](https://www.karolmodelski.pl/przedsiewziecia/): Tau Technologies (studio produktów cyfrowych rozwijane z zespołem), Growth Lab (eksperymenty we własnym biznesie) oraz obszar poszukiwań kolejnych produktów. Pomysły są oddzielane od działających przedsięwzięć.
+- [Przedsięwzięcia](https://www.karolmodelski.pl/przedsiewziecia/): Tau Technologies (główne przedsięwzięcie: studio produktów cyfrowych rozwijane z zespołem, rola Karola: rozwój biznesu, oferta, relacje z klientami, organizacja współpracy), Growth Lab (eksperymenty we własnym biznesie) oraz obszar poszukiwań własnych produktów. Pomysły są oddzielane od działających przedsięwzięć.
 - [Growth Lab](https://www.karolmodelski.pl/growth-lab/): Biznes jako eksperyment. Obszary: pozyskiwanie klientów, oferta i copywriting, sprzedaż, konwersja, analityka i automatyzacja po zrozumieniu procesu. Metoda: pytanie → hipoteza → pomiar → test → wynik → wniosek. Nie jest agencją ani ofertą usług growth.
 - [Eksperymenty](https://www.karolmodelski.pl/growth-lab/eksperymenty/): Lista eksperymentów Growth Lab. #001 „Od Meta Ads do podpisanej umowy” (status: Plan; mierniki: wydatki, kwalifikacja, rozmowy, oferty, umowy). #002 „Landing page Tau: rezultat vs partnerstwo” (status: Pomysł; miernik: kwalifikowane leady / sesje; test nieuruchomiony). Wyniki publikowane tylko po weryfikacji.
 - [Wiedza](https://www.karolmodelski.pl/wiedza/): Biblioteka wiedzy przedsiębiorcy — koncepcje i praktyczne wnioski z literatury biznesowej, technologii i budowania własnych przedsięwzięć. Kategorie: Marketing i Growth, Sprzedaż i psychologia klienta, Budowanie biznesu, Produkty cyfrowe, AI i automatyzacja, Skill Stacking. Brak opublikowanych artykułów; wyszukiwarka i filtry pojawią się z pierwszymi tekstami.
-- [Newsletter](https://www.karolmodelski.pl/newsletter/): Dziennik Foundera — newsletter o budowaniu biznesu bez znanego zakończenia. Każde wydanie: jedna historia, rzeczywisty dylemat, decyzja i wniosek. Tematy zapowiedziane nie są jeszcze opublikowanymi wydaniami. Zapis przez formularz MailerLite, potwierdzenie linkiem w e-mailu (double opt-in); częstotliwość wysyłki do ustalenia; archiwum w przygotowaniu.
+- [Newsletter](https://www.karolmodelski.pl/newsletter/): Dziennik Foundera — newsletter dokumentujący rozwój Tau Technologies, eksperymenty i kolejne etapy drogi od programisty do przedsiębiorcy. Każde wydanie: jedna historia, rzeczywisty dylemat, decyzja i wniosek. Tematy zapowiedziane nie są jeszcze opublikowanymi wydaniami. Zapis przez formularz MailerLite, potwierdzenie linkiem w e-mailu (double opt-in); częstotliwość wysyłki do ustalenia; archiwum w przygotowaniu.
 - [Jak pracuję](https://www.karolmodelski.pl/jak-pracuje/): Podejście do walidacji pomysłów, eksperymentów marketingowych i rozwoju procesów biznesowych.
 - [FAQ](https://www.karolmodelski.pl/faq/): 9 odpowiedzi w 4 kategoriach — działalność i Growth Lab (czym się zajmuję, czy Growth Lab to agencja, czy można zamówić wdrożenie), eksperymenty i dane (Meta Ads, brak CRM, publikacja wyników), newsletter (odbiorcy, bezpłatna subskrypcja) oraz kontakt i współpraca (aplikacje, wymiana doświadczeń).
-- [Kontakt](https://www.karolmodelski.pl/kontakt/): Wymiana doświadczeń, współpraca i projekty cyfrowe (Tau Technologies). Kontakt przez e-mail lub WhatsApp.
+- [Kontakt](https://www.karolmodelski.pl/kontakt/): Wymiana doświadczeń, współpraca i projekty cyfrowe (Tau Technologies). Kontakt przez e-mail, telefon lub WhatsApp.
 - [Polityka prywatności](https://www.karolmodelski.pl/polityka-prywatnosci/): Zasady przetwarzania danych osobowych i stosowania plików cookies — administrator (Karol Modelski, NIP 6112800950), cele i podstawy prawne, odbiorcy, okresy retencji i prawa użytkownika.
 
 ## Profile oficjalne

@@ -1,22 +1,25 @@
 ---
 import { ArrowUpRight } from "lucide-react"
 
+const featured = {
+  index: "01",
+  name: "Tau Technologies",
+  role: "Studio produktów cyfrowych",
+  description:
+    "Wspólnie z zespołem rozwijam studio pomagające przedsiębiorcom zamieniać autorską wiedzę, metody i pomysły biznesowe w produkty cyfrowe. Łączymy strategię produktową, projektowanie i technologię, aby ustalić, co warto zbudować, i przygotować rozwiązanie do sprawdzenia w praktyce.",
+  roleNote:
+    "W Tau odpowiadam za rozwój biznesu, ofertę, relacje z klientami i organizację współpracy. To właśnie tutaj uczę się budować firmę technologiczną, która nie opiera się wyłącznie na sprzedaży mojego czasu.",
+  href: "/przedsiewziecia/#tau-technologies",
+  linkLabel: "Poznaj Tau Technologies",
+}
+
 const ventures = [
-  {
-    index: "01",
-    name: "Tau Technologies",
-    role: "Studio produktów cyfrowych",
-    description:
-      "Razem z zespołem pomagamy przedsiębiorcom przełożyć wiedzę, doświadczenie i pomysły na produkty cyfrowe. Łączymy myślenie produktowe, projektowanie i technologię, żeby sprawdzić, co naprawdę warto zbudować.",
-    href: "/przedsiewziecia/#tau-technologies",
-    linkLabel: "Poznaj Tau Technologies",
-  },
   {
     index: "02",
     name: "Growth Lab",
     role: "Eksperymenty we własnym biznesie",
     description:
-      "Sprawdzam, jak pozyskiwać klientów, projektować oferty, usprawniać sprzedaż i budować powtarzalne procesy. Hipotezy testuję na własnym biznesie i zapisuję wnioski.",
+      "Badam, jak pozyskiwać klientów, projektować oferty, usprawniać sprzedaż i budować powtarzalne procesy biznesowe. Testuję hipotezy we własnym biznesie i dokumentuję wnioski.",
     href: "/growth-lab/",
     linkLabel: "Poznaj Growth Lab",
   },
@@ -25,7 +28,7 @@ const ventures = [
     name: "Własne produkty",
     role: "Obszar poszukiwań",
     description:
-      "Szukam problemów, które warto rozwiązać z pomocą technologii. Analizuję pomysły, modele biznesowe i możliwości tworzenia własnych produktów.",
+      "Szukam problemów, które warto rozwiązać za pomocą technologii. Analizuję pomysły, modele biznesowe i możliwości tworzenia własnych produktów.",
     href: "/przedsiewziecia/#kolejne",
     linkLabel: "Poznaj moje przedsięwzięcia",
   },
@@ -40,42 +43,73 @@ const ventures = [
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div class="max-w-2xl">
         <p class="eyebrow">02 · Przedsięwzięcia</p>
-        <h2 class="display-2 mt-6">Od pomysłu do działającego biznesu.</h2>
+        <h2 class="display-2 mt-6">Od pomysłu do rzeczywistego biznesu.</h2>
         <p class="copy mt-6">
-          Rozwijam własne inicjatywy na styku technologii, produktów cyfrowych i
-          przedsiębiorczości. Każda z nich pozwala mi patrzeć na budowanie firmy
-          z innej strony.
+          Moim głównym przedsięwzięciem jest Tau Technologies. Growth Lab i
+          poszukiwania własnych produktów pozwalają mi sprawdzać kolejne pomysły
+          i rozwijać kompetencje przedsiębiorcy.
         </p>
       </div>
       <p class="tag-mono text-ink-soft" aria-hidden="true">
-        {String(ventures.length).padStart(2, "0")} przedsięwzięcia
+        {String(ventures.length + 1).padStart(2, "0")} przedsięwzięcia
       </p>
     </div>
 
-    <ul class="ventures mt-12 border-t border-ink/20">
+    {/* Przedsięwzięcie główne — pełna szerokość. */}
+    <a
+      href={featured.href}
+      class="group mt-12 grid grid-cols-1 gap-8 border-t border-ink/20 pt-10 lg:grid-cols-12 lg:gap-12"
+    >
+      <div class="lg:col-span-5">
+        <div class="flex items-baseline gap-4">
+          <span
+            class="venture-n text-[clamp(2.5rem,1.5rem+3vw,4rem)]"
+            aria-hidden="true"
+          >
+            {featured.index}
+          </span>
+          <span class="tag-mono text-ink-soft">{featured.role}</span>
+        </div>
+        <h3 class="mt-4 font-heading text-[clamp(2rem,1.4rem+2.4vw,3.25rem)] leading-[1.04] font-semibold tracking-tight text-balance">
+          <span class="u-sweep">{featured.name}</span>
+        </h3>
+        <span class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ink">
+          {featured.linkLabel}
+          <ArrowUpRight
+            className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
+        </span>
+      </div>
+
+      <div class="lg:col-span-7">
+        <p class="copy text-base sm:text-lg">{featured.description}</p>
+        <p class="copy mt-4">{featured.roleNote}</p>
+      </div>
+    </a>
+
+    {/* Pozostałe przedsięwzięcia — mniejsze, w dwóch kolumnach. */}
+    <ul class="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 border-t border-ink/15 pt-10 md:grid-cols-2">
       {ventures.map((venture) => (
-        <li class="border-b border-ink/15">
-          <a href={venture.href} class="venture group">
-            <span class="venture__n" aria-hidden="true">
-              {venture.index}
-            </span>
-
-            <span class="venture__id">
-              <span class="venture__name">
-                <span class="u-sweep">{venture.name}</span>
+        <li>
+          <a href={venture.href} class="group flex h-full flex-col">
+            <div class="flex items-baseline gap-3">
+              <span class="venture-n text-2xl" aria-hidden="true">
+                {venture.index}
               </span>
-              <span class="venture__role">{venture.role}</span>
+              <span class="tag-mono text-ink-soft">{venture.role}</span>
+            </div>
+            <h3 class="mt-3 font-heading text-2xl leading-tight font-semibold tracking-[-0.02em]">
+              <span class="u-sweep">{venture.name}</span>
+            </h3>
+            <p class="copy mt-3 text-base">{venture.description}</p>
+            <span class="mt-5 inline-flex items-center gap-2 text-sm font-medium text-ink">
+              {venture.linkLabel}
+              <ArrowUpRight
+                className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </span>
-
-            <span class="venture__desc">
-              {venture.description}
-              <span class="venture__cta">
-                {venture.linkLabel}
-                <ArrowUpRight className="size-4" aria-hidden="true" />
-              </span>
-            </span>
-
-            <ArrowUpRight className="venture__arrow" aria-hidden="true" />
           </a>
         </li>
       ))}
@@ -84,144 +118,22 @@ const ventures = [
 </section>
 
 <style>
-  /* Edytorski indeks przedsięwzięć: wielki numer-folio, mocna nazwa,
-     rola jako etykieta mono, opis i strzałka. Hover odsłania akcent i CTA. */
-  .venture {
-    display: grid;
-    grid-template-columns: 2.75rem 1fr;
-    grid-template-areas:
-      "n id"
-      "n desc";
-    gap: 0.5rem 1rem;
-    align-items: start;
-    padding-block: 1.75rem;
-    color: inherit;
-    transition: background-color 0.25s ease;
-  }
-  .venture:hover,
-  .venture:focus-visible {
-    background-color: color-mix(in oklch, var(--ink) 3.5%, transparent);
-  }
-  .venture:focus-visible {
-    outline: 2px solid var(--signal);
-    outline-offset: -2px;
-  }
-
-  .venture__n {
-    grid-area: n;
+  /* Numer-folio przedsięwzięć — spójny z resztą serwisu. */
+  .venture-n {
     font-family: var(--font-heading);
     font-size: 1.75rem;
     line-height: 1;
     font-weight: 600;
     letter-spacing: -0.03em;
-    color: color-mix(in oklch, var(--ink) 22%, transparent);
+    color: color-mix(in oklch, var(--ink) 20%, transparent);
     transition: color 0.25s ease;
-    padding-top: 0.15rem;
   }
-  .venture:hover .venture__n,
-  .venture:focus-visible .venture__n {
+  a:hover .venture-n,
+  a:focus-visible .venture-n {
     color: var(--signal);
   }
-
-  .venture__id {
-    grid-area: id;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-  .venture__name {
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-    line-height: 1.1;
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    color: var(--ink);
-  }
-  .venture__role {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-  }
-
-  .venture__desc {
-    grid-area: desc;
-    max-width: 56ch;
-    font-size: 0.9375rem;
-    line-height: 1.65;
-    color: var(--ink-soft);
-  }
-  .venture__cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    margin-top: 0.75rem;
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--ink);
-  }
-  .venture__cta svg {
-    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  .venture:hover .venture__cta svg {
-    transform: translate(2px, -2px);
-  }
-
-  .venture__arrow {
-    display: none;
-  }
-
-  @media (min-width: 64rem) {
-    .venture {
-      grid-template-columns: 5rem minmax(0, 1fr) minmax(0, 1.35fr) 2rem;
-      grid-template-areas: "n id desc arrow";
-      gap: 0 2rem;
-      align-items: start;
-      padding-block: 2.25rem;
-    }
-    .venture__n {
-      font-size: 2.75rem;
-      padding-top: 0;
-    }
-    .venture__name {
-      font-size: 1.875rem;
-    }
-    .venture__id {
-      gap: 0.6rem;
-      padding-top: 0.35rem;
-    }
-    .venture__desc {
-      padding-top: 0.4rem;
-      font-size: 1rem;
-    }
-    /* Na desktopie CTA tekstowe chowamy — wiersz jest linkiem, strzałka prowadzi. */
-    .venture__cta {
-      display: none;
-    }
-    .venture__arrow {
-      display: block;
-      grid-area: arrow;
-      width: 1.5rem;
-      height: 1.5rem;
-      margin-top: 0.5rem;
-      color: var(--ink-soft);
-      transition:
-        transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
-        color 0.25s ease;
-    }
-    .venture:hover .venture__arrow,
-    .venture:focus-visible .venture__arrow {
-      transform: translate(3px, -3px);
-      color: var(--signal);
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .venture,
-    .venture__n,
-    .venture__cta svg,
-    .venture__arrow {
+    .venture-n {
       transition: none;
     }
   }

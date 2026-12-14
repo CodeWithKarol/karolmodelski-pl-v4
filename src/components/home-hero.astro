@@ -37,13 +37,9 @@ const index = [
     class="grain pointer-events-none absolute inset-0 z-[1] opacity-50"
   ></div>
 
-  <p class="hero__mark" aria-hidden="true">
-    Karol Modelski · 2026
-  </p>
-
   <div class="shell hero__inner">
     <p class="eyebrow hero__rise" style="--d:0ms">
-      Przedsiębiorca technologiczny
+      Karol Modelski · Przedsiębiorca technologiczny
     </p>
 
     <h1 class="hero__title hero__rise" style="--d:70ms">
@@ -52,36 +48,41 @@ const index = [
     </h1>
 
     <p class="lede hero__lede hero__rise mt-7" style="--d:140ms">
-      Rozwijam własne przedsięwzięcia, łącząc technologię ze światem biznesu.
-      Dzielę się decyzjami, eksperymentami i wnioskami z tej drogi — również
-      wtedy, gdy nie znam jeszcze odpowiedzi.
+      Od tworzenia oprogramowania do budowania własnych przedsięwzięć.
     </p>
 
-    <div class="hero__actions hero__rise" style="--d:210ms">
+    <p class="copy hero__copy hero__rise mt-4" style="--d:190ms">
+      Wspólnie z zespołem rozwijam Tau Technologies — studio produktów
+      cyfrowych. Na tej stronie pokazuję, jak buduję własny biznes: od tworzenia
+      oferty i pozyskiwania klientów po decyzje produktowe, eksperymenty i
+      rozwój zespołu. Również wtedy, gdy nie znam jeszcze odpowiedzi.
+    </p>
+
+    <div class="hero__actions hero__rise" style="--d:240ms">
       <a
-        href="/o-mnie/"
+        href="/przedsiewziecia/#tau-technologies"
         class={cn(
           buttonVariants({ size: "lg" }),
           "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
         )}
       >
-        Poznaj mnie
+        Poznaj Tau Technologies
         <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
       </a>
       <a
-        href="/przedsiewziecia/"
+        href="/o-mnie/"
         class={cn(
           buttonVariants({ variant: "outline", size: "lg" }),
           "h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
         )}
       >
-        Moje przedsięwzięcia
+        Poznaj moją drogę
       </a>
     </div>
 
     <nav
       class="hero__index hero__rise"
-      style="--d:280ms"
+      style="--d:300ms"
       aria-label="Spis treści strony"
     >
       <span class="hero__index-label" aria-hidden="true">
@@ -135,10 +136,6 @@ const index = [
     );
   }
 
-  .hero__mark {
-    display: none;
-  }
-
   .hero__inner {
     position: relative;
     z-index: 2;
@@ -172,7 +169,11 @@ const index = [
   }
 
   .hero__lede {
-    max-width: 40ch;
+    max-width: 44ch;
+  }
+
+  .hero__copy {
+    max-width: 52ch;
   }
 
   .hero__actions {
@@ -271,20 +272,6 @@ const index = [
     .hero__title {
       max-width: 18ch;
       font-size: clamp(3.4rem, 6vw, 5.75rem);
-    }
-
-    .hero__mark {
-      display: block;
-      position: absolute;
-      top: 7rem;
-      right: max(1.5rem, calc((100vw - 75rem) / 2));
-      z-index: 3;
-      writing-mode: vertical-rl;
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: color-mix(in oklch, var(--paper) 72%, transparent);
     }
 
     .hero__scroll {
