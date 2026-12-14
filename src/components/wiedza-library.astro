@@ -17,6 +17,20 @@ const normalize = (value: string) =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/ł/g, "l")
+
+/** Lead editorialny: wyróżniony wpis, a przy braku — pierwszy w kolejności. */
+const lead = entries.find((entry) => entry.data.featured) ?? entries[0]
+const rest = entries.filter((entry) => entry !== lead)
+
+const searchData = (entry: CollectionEntry<"wiedza">) =>
+  normalize(
+    [
+      entry.data.title,
+      entry.data.description,
+      entry.data.teaser ?? "",
+      wiedzaCategoryLabel(entry.data.category),
+    ].join(" ")
+  )
 ---
 
 <div data-wiedza-library>
@@ -69,24 +83,38 @@ const normalize = (value: string) =>
     {pluralPl(entries.length, "artykuł", "artykuły", "artykułów")}
   </p>
 
-  <div class="mt-10 grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-    {entries.map((entry) => (
-      <div
-        data-wiedza-item
-        data-category={entry.data.category}
-        data-search={normalize(
-          [
-            entry.data.title,
-            entry.data.description,
-            entry.data.teaser ?? "",
-            wiedzaCategoryLabel(entry.data.category),
-          ].join(" ")
-        )}
-      >
-        <EditorialArticleCard entry={entry} image={wiedzaImageFor(entry.id)} />
-      </div>
-    ))}
-  </div>
+  {lead && (
+    <div
+      data-wiedza-item
+      data-category={lead.data.category}
+      data-search={searchData(lead)}
+      class="mt-10 border-b border-line pb-12"
+    >
+      <EditorialArticleCard
+        entry={lead}
+        image={wiedzaImageFor(lead.id)}
+        variant="featured"
+        priority
+      />
+    </div>
+  )}
+
+  {rest.length > 0 && (
+    <div class="mt-10 grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+      {rest.map((entry) => (
+        <div
+          data-wiedza-item
+          data-category={entry.data.category}
+          data-search={searchData(entry)}
+        >
+          <EditorialArticleCard
+            entry={entry}
+            image={wiedzaImageFor(entry.id)}
+          />
+        </div>
+      ))}
+    </div>
+  )}
 
   <div
     class="mt-10 border border-line bg-paper p-6 text-sm text-ink-soft"
