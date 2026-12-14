@@ -1,11 +1,9 @@
 ---
 import Layout from "@/layouts/main.astro"
-import PageHero from "@/components/page-hero.astro"
 import SiteHeader from "@/components/site-header.astro"
 import CompactFooter from "@/components/compact-footer.astro"
 import PhotoFigure from "@/components/photo-figure.astro"
 import ProcessFlow from "@/components/process-flow.astro"
-import SectionCopy from "@/components/section-copy.astro"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { ArrowRight } from "lucide-react"
@@ -110,46 +108,85 @@ const breadcrumbSchema = {
   <SiteHeader variant="page" current="o-mnie" />
 
   <main id="main">
-    <PageHero
-      breadcrumb="O mnie"
-      eyebrow="O mnie · Przedsiębiorczość technologiczna"
-      title="Od programisty do przedsiębiorcy technologicznego."
-      lede="Cześć, jestem Karol Modelski. Rozwijam własne przedsięwzięcia technologiczne i zapisuję tę drogę — decyzje, eksperymenty i wnioski."
-      align="start"
-    >
-      <Fragment slot="actions">
-        <a
-          href="/przedsiewziecia/"
-          class={cn(
-            buttonVariants({ size: "lg" }),
-            "h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
-          )}
-        >
-          Poznaj moje przedsięwzięcia
-          <ArrowRight />
-        </a>
-        <a
-          href="/newsletter/"
-          class={cn(
-            buttonVariants({ variant: "outline", size: "lg" }),
-            "h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
-          )}
-        >
-          Dołącz do Dziennika Foundera
-        </a>
-      </Fragment>
+    {/* Hero — magazynowy profil: masthead, duży portret, osobiste wprowadzenie. */}
+    <section class="about-hero relative overflow-hidden bg-paper">
+      <div
+        aria-hidden="true"
+        class="grain pointer-events-none absolute inset-0 -z-10 opacity-50"
+      ></div>
 
-      <PhotoFigure
-        slot="aside"
-        src={portrait}
-        alt="Karol Modelski w grafitowym swetrze"
-        caption="Portret"
-        index="Fot. 01"
-        aspect="aspect-[4/5]"
-        sizes="(min-width: 1024px) 40vw, calc(100vw - 2rem)"
-        priority
-      />
-    </PageHero>
+      <div class="shell pt-6 pb-14 sm:pt-8 sm:pb-20">
+        <nav aria-label="Ścieżka nawigacji" class="border-b border-line pb-4">
+          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] tracking-[0.14em] text-ink-soft uppercase">
+            <li>
+              <a class="transition-colors hover:text-ink" href="/">
+                Strona główna
+              </a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-ink">
+              O mnie
+            </li>
+          </ol>
+        </nav>
+
+        <div class="mt-10 grid grid-cols-1 items-start gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-7">
+            <p class="eyebrow about-rise" style="--d:0ms">
+              Profil · Przedsiębiorczość technologiczna
+            </p>
+
+            <h1 class="display-1 about-rise mt-6" style="--d:70ms">
+              Od programisty do przedsiębiorcy technologicznego.
+            </h1>
+
+            <p class="lede about-rise mt-7 max-w-[46ch]" style="--d:140ms">
+              Cześć, jestem Karol Modelski. Rozwijam własne przedsięwzięcia
+              technologiczne i zapisuję tę drogę — decyzje, eksperymenty i
+              wnioski.
+            </p>
+
+            <div
+              class="about-rise mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center"
+              style="--d:210ms"
+            >
+              <a
+                href="/przedsiewziecia/"
+                class={cn(
+                  buttonVariants({ size: "lg" }),
+                  "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
+                )}
+              >
+                Poznaj moje przedsięwzięcia
+                <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
+              </a>
+              <a
+                href="/newsletter/"
+                class={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                  "h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
+                )}
+              >
+                Dołącz do Dziennika Foundera
+              </a>
+            </div>
+          </div>
+
+          <div class="about-rise lg:col-span-5" style="--d:140ms">
+            <PhotoFigure
+              src={portrait}
+              alt="Karol Modelski w grafitowym swetrze"
+              caption="Portret"
+              index="Fot. 01"
+              aspect="aspect-[3/4]"
+              widths={[480, 720, 960, 1200]}
+              sizes="(min-width: 1024px) 38vw, calc(100vw - 2rem)"
+              priority
+            />
+          </div>
+        </div>
+      </div>
+    </section>
 
     <nav
       aria-label="Spis treści"
@@ -163,7 +200,7 @@ const breadcrumbSchema = {
                 href={href}
                 class="inline-flex min-h-8 items-center whitespace-nowrap transition-colors hover:text-ink"
               >
-                {label}
+                <span class="u-sweep">{label}</span>
               </a>
             </li>
           ))}
@@ -171,11 +208,15 @@ const breadcrumbSchema = {
       </div>
     </nav>
 
+    {/* Rozdział 01 — Kod */}
     <section id="kod" class="section-y border-t border-line bg-surface-muted">
       <div class="shell">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div class="lg:col-span-6">
-            <p class="eyebrow">01 · Kod</p>
+            <p class="chapter-n" aria-hidden="true">
+              01
+            </p>
+            <p class="eyebrow mt-4">Rozdział 01 · Kod</p>
             <h2 class="display-2 mt-6">Zaczęło się od kodu</h2>
 
             <p class="copy mt-6">
@@ -202,45 +243,75 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    <SectionCopy
-      id="produkt"
-      eyebrow="02 · Produkt"
-      title="Od technologii do produktu"
-      layout="statement"
-      surface="paper"
-    >
-      <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
-        Z czasem coraz ważniejsze stawało się dla mnie pytanie, co właściwie
-        warto zbudować. Dobry kod nie zastąpi zrozumienia użytkownika. Przy
-        tworzeniu aplikacji trzeba także ustalić priorytety, porozmawiać z
-        klientem i zdecydować, czego jeszcze nie robić.
-      </p>
-    </SectionCopy>
+    {/* Rozdział 02 — Produkt (cytat + narracja) */}
+    <section id="produkt" class="section-y border-t border-line bg-paper">
+      <div class="shell">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-5">
+            <p class="chapter-n" aria-hidden="true">
+              02
+            </p>
+            <p class="eyebrow mt-4">Rozdział 02 · Produkt</p>
+            <h2 class="display-2 mt-6">Od technologii do produktu</h2>
+          </div>
 
-    <SectionCopy
+          <div class="lg:col-span-6 lg:col-start-7">
+            <blockquote class="pull-quote">
+              Dobry kod nie zastąpi zrozumienia użytkownika.
+            </blockquote>
+            <p class="copy mt-7">
+              Z czasem coraz ważniejsze stawało się dla mnie pytanie, co
+              właściwie warto zbudować. Przy tworzeniu aplikacji trzeba także
+              ustalić priorytety, porozmawiać z klientem i zdecydować, czego
+              jeszcze nie robić.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Rozdział 03 — Biznes */}
+    <section
       id="biznes"
-      eyebrow="03 · Biznes"
-      title="Od produktu do biznesu"
-      layout="wide"
-      surface="sand"
+      class="section-y border-t border-line bg-surface-muted"
     >
-      <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
-        Dzisiaj wspólnie z zespołem rozwijam Tau Technologies. Uczę się
-        pozyskiwać klientów, projektować ofertę, prowadzić sprzedaż i
-        organizować pracę tak, żeby biznes był powtarzalny i rentowny. Nie mam
-        jeszcze gotowego przepisu na skalowanie firmy. Dokumentuję proces jego
-        poszukiwania.
-      </p>
+      <div class="shell">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-5">
+            <p class="chapter-n" aria-hidden="true">
+              03
+            </p>
+            <p class="eyebrow mt-4">Rozdział 03 · Biznes</p>
+            <h2 class="display-2 mt-6">Od produktu do biznesu</h2>
 
-      <a
-        href="/przedsiewziecia/"
-        class="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
-      >
-        Poznaj moje przedsięwzięcia
-        <ArrowRight className="size-4" aria-hidden="true" />
-      </a>
-    </SectionCopy>
+            <a
+              href="/przedsiewziecia/"
+              class="group mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
+            >
+              <span class="u-sweep">Poznaj moje przedsięwzięcia</span>
+              <ArrowRight
+                className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
 
+          <div class="lg:col-span-6 lg:col-start-7">
+            <p class="copy">
+              Dzisiaj wspólnie z zespołem rozwijam Tau Technologies. Uczę się
+              pozyskiwać klientów, projektować ofertę, prowadzić sprzedaż i
+              organizować pracę tak, żeby biznes był powtarzalny i rentowny.
+            </p>
+            <blockquote class="pull-quote mt-7">
+              Nie mam jeszcze gotowego przepisu na skalowanie firmy. Dokumentuję
+              proces jego poszukiwania.
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Rozdział 04 — Skill Stacking */}
     <section
       id="skill-stacking"
       class="section-y border-t border-line bg-paper"
@@ -260,7 +331,10 @@ const breadcrumbSchema = {
           </div>
 
           <div class="lg:col-span-6 lg:col-start-7">
-            <p class="eyebrow">04 · Skill Stacking</p>
+            <p class="chapter-n" aria-hidden="true">
+              04
+            </p>
+            <p class="eyebrow mt-4">Rozdział 04 · Skill Stacking</p>
             <h2 class="display-2 mt-6">
               Skill Stacking — kompetencje, które się uzupełniają
             </h2>
@@ -286,38 +360,42 @@ const breadcrumbSchema = {
       </div>
     </section>
 
+    {/* Rozdział 05 — Wartości (manifest) */}
     <section
       id="wartosci"
       class="section-y border-t border-line bg-surface-muted"
     >
       <div class="shell">
         <div class="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p class="eyebrow">05 · Wartości</p>
+          <div class="max-w-3xl">
+            <p class="chapter-n" aria-hidden="true">
+              05
+            </p>
+            <p class="eyebrow mt-4">Rozdział 05 · Wartości</p>
             <h2 class="display-2 mt-6">W co wierzę</h2>
           </div>
-
           <p class="tag-mono text-ink-soft">
             {String(beliefs.length).padStart(2, "0")} zasady
           </p>
         </div>
 
-        <div class="mt-10 grid grid-cols-1 gap-x-12 md:grid-cols-2">
+        <ol class="mt-12 grid grid-cols-1 gap-x-14 border-t border-line md:grid-cols-2">
           {beliefs.map(({ title, description }, index) => (
-            <div class="border-t border-line py-7">
+            <li class="border-b border-line py-8">
               <span class="tag-mono text-signal" aria-hidden="true">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <p class="mt-3 font-heading text-xl leading-snug font-semibold text-balance text-ink sm:text-2xl">
+              <p class="mt-3 font-heading text-2xl leading-snug font-semibold text-balance text-ink">
                 {title}
               </p>
               <p class="copy mt-2 text-base">{description}</p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
 
+    {/* Rozdział 06 — Teraz */}
     <section
       id="teraz"
       class="force-dark on-ink section-y border-t border-line bg-ink text-paper"
@@ -325,7 +403,7 @@ const breadcrumbSchema = {
       <div class="shell">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-7">
-            <p class="eyebrow">06 · Teraz</p>
+            <p class="eyebrow">Rozdział 06 · Teraz</p>
             <h2 class="display-2 mt-6">Co buduję teraz?</h2>
 
             <ul class="mt-8 border-t border-paper/15">
@@ -336,7 +414,7 @@ const breadcrumbSchema = {
                     class="group flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
                   >
                     <span class="font-heading text-xl leading-snug font-semibold text-paper transition-colors group-hover:text-signal-bright sm:text-2xl">
-                      {name}
+                      <span class="u-sweep">{name}</span>
                     </span>
                     <span class="text-sm text-paper/70">{description}</span>
                   </a>
@@ -350,11 +428,11 @@ const breadcrumbSchema = {
               href="/newsletter/"
               class={cn(
                 buttonVariants({ size: "lg" }),
-                "h-auto min-h-12 w-full gap-2 rounded-[6px] bg-paper px-6 py-3 text-center text-base text-balance whitespace-normal text-ink hover:bg-paper/85"
+                "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] bg-paper px-6 py-3 text-center text-base text-balance whitespace-normal text-ink hover:bg-paper/85"
               )}
             >
               Śledź kolejne etapy
-              <ArrowRight />
+              <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
             </a>
             <p class="mt-3 text-sm text-paper/70">
               Dołącz do Dziennika Foundera.
@@ -367,3 +445,57 @@ const breadcrumbSchema = {
 
   <CompactFooter />
 </Layout>
+
+<style>
+  /* Wejście hero — krótkie, transform+opacity, szanuje reduced-motion. */
+  .about-rise {
+    animation: about-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+  @keyframes about-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Wielki numer rozdziału — folio prowadzące przez narrację. */
+  .chapter-n {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+    line-height: 0.9;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    color: color-mix(in oklch, var(--ink) 16%, transparent);
+  }
+
+  /* Ciągły cytat z tekstu rozdziału — magazynowy moment pauzy. */
+  .pull-quote {
+    margin: 0;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--signal);
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-rise {
+      animation: none;
+    }
+  }
+  @media print {
+    .about-rise {
+      animation: none;
+      opacity: 1;
+    }
+  }
+</style>
