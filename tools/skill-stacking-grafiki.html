@@ -1,0 +1,490 @@
+<!doctype html>
+<!--
+  Grafiki do artykułu „Skill Stacking – od programisty do przedsiębiorcy
+  technologicznego” (/wiedza/skill-stacking/), 1600×900.
+
+  Renderowanie (wymaga Chrome i zbudowanego dist/ dla czcionki Inter):
+
+    for w in cover mapa praktyka; do
+      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+        --headless=new --disable-gpu --hide-scrollbars \
+        --force-device-scale-factor=1 --window-size=1600,900 \
+        --screenshot="/tmp/skill-stacking-$w.png" \
+        "file://$(pwd)/tools/skill-stacking-grafiki.html?w=$w"
+    done
+    node tools/skill-stacking-webp.mjs
+
+  Pliki wynikowe:
+    src/assets/images/wiedza/skill-stacking-cover.webp
+    public/images/wiedza/skill-stacking-mapa-kompetencji.webp
+    public/images/wiedza/skill-stacking-tau-praktyka.webp
+
+  Nie dodawać dawnego podpisu „Konsulting technologiczny” ani deklaracji
+  zmierzonych efektów — grafiki są koncepcją, nie wynikiem wdrożenia.
+-->
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: "Inter";
+        src: url("../dist/_astro/fonts/35475886762aa2d5.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Inter";
+        src: url("../dist/_astro/fonts/2640269fc0017342.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+        unicode-range:
+          U+0100-024F, U+2000-206F, U+20AC, U+2BC9, U+2500-2BFF, U+00A0-00FF;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1600px;
+        height: 900px;
+        overflow: hidden;
+      }
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          "Helvetica Neue",
+          sans-serif;
+        background: #f7f5f2;
+        color: #141414;
+        padding: 58px 128px 46px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        -webkit-font-smoothing: antialiased;
+      }
+      /* Delikatne, ukośne pasy tła — jak w pozostałych materiałach. */
+      .bands {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        z-index: 0;
+        pointer-events: none;
+      }
+      .bands::before,
+      .bands::after {
+        content: "";
+        position: absolute;
+        background: #efe9e2;
+        opacity: 0.55;
+      }
+      .bands::before {
+        width: 420px;
+        height: 1400px;
+        left: 1000px;
+        top: -260px;
+        transform: rotate(24deg);
+      }
+      .bands::after {
+        width: 260px;
+        height: 1400px;
+        left: 1300px;
+        top: -300px;
+        transform: rotate(24deg);
+        opacity: 0.35;
+      }
+      header,
+      main,
+      footer {
+        position: relative;
+        z-index: 1;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brandline {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+      }
+      .brandline .dash {
+        width: 46px;
+        height: 3px;
+        background: #c75b3b;
+      }
+      .brandline .section {
+        color: #b4492e;
+      }
+      .brandline .sep {
+        color: #c3bbb2;
+        letter-spacing: 0;
+      }
+      .brandline .topic {
+        color: #5f5a55;
+      }
+      .signature {
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: #5f5a55;
+      }
+      footer {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+      footer .logo {
+        height: 40px;
+        display: block;
+      }
+      footer .url {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #7a746e;
+      }
+      main {
+        flex: 1;
+        min-height: 0;
+      }
+
+      /* ——— Okładka ——— */
+      .cover {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 460px;
+        align-items: center;
+        gap: 40px;
+        height: 100%;
+        /* Karta na /wiedza/ kadruje okładkę do 3:2 — treść zostaje w osi. */
+        padding-inline: 34px;
+      }
+      .cover h1 {
+        font-size: 96px;
+        line-height: 0.98;
+        font-weight: 600;
+        letter-spacing: -0.035em;
+      }
+      .cover h1 .sub {
+        display: block;
+        margin-top: 18px;
+        font-size: 52px;
+        line-height: 1.08;
+        font-weight: 500;
+        letter-spacing: -0.025em;
+        color: #232323;
+      }
+      .cover h1 .accent {
+        color: #b4492e;
+      }
+      .cover .lead {
+        margin-top: 34px;
+        max-width: 27em;
+        font-size: 23px;
+        line-height: 1.5;
+        font-weight: 400;
+        color: #6b625c;
+      }
+      .cover .stackart {
+        position: relative;
+        height: 520px;
+        width: 100%;
+      }
+      .cover .plate {
+        position: absolute;
+        left: 50%;
+        width: 420px;
+        height: 210px;
+        transform: translateX(-50%) rotate(-3deg);
+        border-radius: 10px;
+        background: #efe8e0;
+        border: 1px solid #e2d9cf;
+        box-shadow: 0 22px 40px -30px rgb(20 20 20 / 45%);
+      }
+      .cover .plate:nth-child(1) {
+        top: 300px;
+        background: #e6ded5;
+      }
+      .cover .plate:nth-child(2) {
+        top: 216px;
+      }
+      .cover .plate:nth-child(3) {
+        top: 132px;
+        background: #f2ece5;
+      }
+      .cover .plate.top {
+        top: 40px;
+        background: #c75b3b;
+        border-color: #b4492e;
+        box-shadow: 0 34px 60px -34px rgb(180 73 46 / 55%);
+      }
+
+      /* ——— Mapa kompetencji ——— */
+      .split {
+        display: grid;
+        grid-template-columns: 40rem minmax(0, 1fr);
+        gap: 56px;
+        height: 100%;
+        align-items: center;
+      }
+      .split h2 {
+        font-size: 64px;
+        line-height: 1.04;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+      }
+      .split .intro {
+        margin-top: 26px;
+        max-width: 22em;
+        font-size: 21px;
+        line-height: 1.55;
+        color: #6b625c;
+      }
+      .split .marker {
+        margin-top: 34px;
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #5f5a55;
+      }
+      .split .marker span {
+        width: 10px;
+        height: 10px;
+        background: #c75b3b;
+        border-radius: 2px;
+      }
+      .layers {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .layer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+        padding: 20px 28px;
+        background: #fbf9f6;
+        border: 1px solid #e7e2dc;
+        border-radius: 6px;
+      }
+      .layer .name {
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .layer .q {
+        font-size: 16px;
+        line-height: 1.4;
+        color: #6b625c;
+        text-align: right;
+        max-width: 30ch;
+      }
+      .layer.base {
+        background: #c75b3b;
+        border-color: #b4492e;
+      }
+      .layer.base .name,
+      .layer.base .q {
+        color: #fdf7f2;
+      }
+      .layer.base .q {
+        opacity: 0.85;
+      }
+
+      /* ——— Diagram praktyczny ——— */
+      .flow {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .step {
+        display: grid;
+        grid-template-columns: 92px minmax(0, 1fr);
+        align-items: center;
+        gap: 22px;
+        padding: 22px 28px;
+        background: #fbf9f6;
+        border: 1px solid #e7e2dc;
+        border-left: 4px solid #c75b3b;
+        border-radius: 6px;
+      }
+      .step .num {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        color: #b4492e;
+      }
+      .step .label {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #5f5a55;
+      }
+      .step .desc {
+        margin-top: 6px;
+        font-size: 19px;
+        line-height: 1.4;
+        color: #141414;
+      }
+      .flow .note {
+        margin-top: 6px;
+        font-size: 14px;
+        line-height: 1.5;
+        color: #7a746e;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bands"></div>
+
+    <header>
+      <div class="brandline">
+        <span class="dash"></span>
+        <span class="section">Wiedza</span>
+        <span class="sep">/</span>
+        <span class="topic">Skill Stacking</span>
+      </div>
+      <div class="signature">Karol Modelski</div>
+    </header>
+
+    <main>
+      <section class="cover" data-variant="cover">
+        <div>
+          <h1>
+            Skill Stacking
+            <span class="sub">
+              od programisty do<br />
+              <span class="accent">przedsiębiorcy technologicznego</span>
+            </span>
+          </h1>
+          <p class="lead">
+            Jak łączę technologię, produkt, marketing i sprzedaż w rozwijaniu
+            własnego biznesu.
+          </p>
+        </div>
+        <div class="stackart" aria-hidden="true">
+          <div class="plate"></div>
+          <div class="plate"></div>
+          <div class="plate"></div>
+          <div class="plate top"></div>
+        </div>
+      </section>
+
+      <section class="split" data-variant="mapa" hidden>
+        <div>
+          <h2>Moja mapa kompetencji</h2>
+          <p class="intro">
+            Sześć obszarów i jeden fundament. Każdy z nich odpowiada na inne
+            pytanie o produkt i biznes.
+          </p>
+          <p class="marker"><span></span>Fundament: inżynieria</p>
+        </div>
+        <div class="layers">
+          <div class="layer">
+            <span class="name">Przedsiębiorczość</span>
+            <span class="q">Jak połączyć działania w biznes, który ma sens ekonomiczny?</span>
+          </div>
+          <div class="layer">
+            <span class="name">Sprzedaż</span>
+            <span class="q">Jak zrozumieć potrzebę klienta?</span>
+          </div>
+          <div class="layer">
+            <span class="name">Marketing i analityka</span>
+            <span class="q">Jak dotrzeć do odbiorców i ocenić efekty?</span>
+          </div>
+          <div class="layer">
+            <span class="name">UX i projektowanie</span>
+            <span class="q">Jak użytkownik będzie korzystać z rozwiązania?</span>
+          </div>
+          <div class="layer">
+            <span class="name">Myślenie produktowe</span>
+            <span class="q">Jaki problem warto rozwiązać?</span>
+          </div>
+          <div class="layer base">
+            <span class="name">Inżynieria oprogramowania</span>
+            <span class="q">Jakie są możliwości i ograniczenia techniczne?</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="split" data-variant="praktyka" hidden>
+        <div>
+          <h2>Skill Stacking w praktyce</h2>
+          <p class="intro">
+            Analiza procesu pozyskiwania klientów w Tau Technologies — od
+            zgłoszenia do decyzji o narzędziu.
+          </p>
+        </div>
+        <div class="flow">
+          <div class="step">
+            <span class="num">01</span>
+            <div>
+              <p class="label">Marketing</p>
+              <p class="desc">Źródło zgłoszeń, np. kampanie Meta Ads.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="num">02</span>
+            <div>
+              <p class="label">Sprzedaż</p>
+              <p class="desc">Obsługa zgłoszeń i rozmowy z potencjalnymi klientami.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="num">03</span>
+            <div>
+              <p class="label">Produkt</p>
+              <p class="desc">Analiza procesu i koncepcja narzędzia, np. AI Lead Manager.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="num">04</span>
+            <div>
+              <p class="label">Technologia</p>
+              <p class="desc">Ocena możliwości automatyzacji i testy.</p>
+            </div>
+          </div>
+          <p class="note">
+            Koncepcja do sprawdzenia — nie wdrożony system i nie zmierzony
+            wynik.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <img
+        class="logo"
+        src="../public/logo-compact.svg"
+        alt="Karol Modelski"
+      />
+      <span class="url">karolmodelski.pl</span>
+    </footer>
+
+    <script>
+      const variant = new URLSearchParams(location.search).get("w") ?? "cover"
+      document.querySelectorAll("[data-variant]").forEach((section) => {
+        section.hidden = section.dataset.variant !== variant
+      })
+    </script>
+  </body>
+</html>
