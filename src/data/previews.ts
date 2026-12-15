@@ -41,14 +41,6 @@ export function upcomingPreviews<T extends PreviewItem>(
 
 export const homeUpcoming: PreviewItem[] = [
   {
-    statusLabel: "Planowana publikacja",
-    date: "2026-12-21",
-    format: "Growth Lab",
-    title: "Od Meta Ads do podpisanej umowy",
-    summary:
-      "Jak próbuję połączyć kampanie reklamowe, obsługę zgłoszeń i rozmowy z klientami w jeden proces sprzedaży. Pierwsze obserwacje, bez ogłaszania wyniku eksperymentu.",
-  },
-  {
     statusLabel: "Planowane wydanie",
     date: "2026-12-28",
     format: "Dziennik Foundera",

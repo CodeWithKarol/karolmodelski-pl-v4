@@ -4,14 +4,18 @@ import { ChevronDown } from "lucide-react"
 interface TocItem {
   slug: string
   label: string
+  /** 3 = podsekcja H3 wewnątrz karty eksperymentu. */
+  level?: 2 | 3
 }
 
 interface Props {
   items: TocItem[]
   variant: "desktop" | "mobile"
+  /** Etykieta spisu treści; karty eksperymentów używają „W tej karcie”. */
+  label?: string
 }
 
-const { items, variant } = Astro.props
+const { items, variant, label = "Spis treści" } = Astro.props
 ---
 
 {variant === "desktop" ? (
@@ -21,14 +25,17 @@ const { items, variant } = Astro.props
         id="spis-tresci"
         class="font-mono text-[12px] tracking-[0.16em] text-ink-soft uppercase"
       >
-        Spis treści
+        {label}
       </p>
       <ol class="mt-4 border-l border-line">
         {items.map((item, index) => (
           <li>
             <a
               href={`#${item.slug}`}
-              class="-ml-px flex min-h-11 items-center gap-3 border-l-2 border-transparent py-1.5 pr-2 pl-4 text-[13px] leading-snug text-ink-soft transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-[current=location]:border-signal aria-[current=location]:text-ink"
+              class:list={[
+                "-ml-px flex min-h-11 items-center gap-3 border-l-2 border-transparent py-1.5 pr-2 text-[13px] leading-snug text-ink-soft transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-[current=location]:border-signal aria-[current=location]:text-ink",
+                item.level === 3 ? "pl-8" : "pl-4",
+              ]}
             >
               <span class="w-5 shrink-0 pt-0.5 font-mono text-[12px] text-signal-ink">
                 {String(index + 1).padStart(2, "0")}
@@ -41,10 +48,10 @@ const { items, variant } = Astro.props
     </div>
   </nav>
 ) : (
-  <details class="group mb-8 border-y border-line xl:hidden">
+  <details class="group sticky top-16 z-30 mb-8 border-y border-line bg-paper xl:hidden">
     <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-1 [&::-webkit-details-marker]:hidden">
       <span class="font-mono text-[12px] tracking-[0.16em] text-ink-soft uppercase">
-        Spis treści
+        {label}
         <span class="ml-2 text-ink-soft">({items.length})</span>
       </span>
       <ChevronDown
@@ -52,13 +59,20 @@ const { items, variant } = Astro.props
         aria-hidden="true"
       />
     </summary>
-    <nav aria-label="Spis treści" data-article-toc>
-      <ol class="grid grid-cols-1 gap-x-8 gap-y-1 pb-4 sm:grid-cols-2">
+    <nav
+      aria-label={label}
+      data-article-toc
+      class="absolute inset-x-0 top-full max-h-[calc(100vh-8rem)] overflow-y-auto border-b border-line bg-paper shadow-[0_24px_36px_-28px_rgba(0,0,0,0.45)]"
+    >
+      <ol class="grid grid-cols-1 gap-x-8 gap-y-1 pt-2 pb-4 sm:grid-cols-2">
         {items.map((item, index) => (
           <li>
             <a
               href={`#${item.slug}`}
-              class="flex min-h-11 items-center gap-3 py-1 text-[13px] leading-snug text-ink-soft transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-[current=location]:text-ink"
+              class:list={[
+                "flex min-h-11 items-center gap-3 py-1 text-[13px] leading-snug text-ink-soft transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-[current=location]:text-ink",
+                item.level === 3 && "pl-5",
+              ]}
             >
               <span class="w-5 shrink-0 pt-0.5 font-mono text-[12px] text-signal-ink">
                 {String(index + 1).padStart(2, "0")}
@@ -155,3 +169,26 @@ const { items, variant } = Astro.props
     }
   })()
 </script>}
+
+<script is:inline>
+  ;(() => {
+    const closeMobileToc = () => {
+      document
+        .querySelectorAll("details [data-article-toc] a")
+        .forEach((link) => {
+          link.addEventListener("click", () => {
+            const details = link.closest("details")
+            if (details) details.open = false
+          })
+        })
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", closeMobileToc, {
+        once: true,
+      })
+    } else {
+      closeMobileToc()
+    }
+  })()
+</script>

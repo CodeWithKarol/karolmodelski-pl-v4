@@ -1,0 +1,298 @@
+---
+import type { CollectionEntry } from "astro:content"
+import { getCollection, render } from "astro:content"
+import { Image } from "astro:assets"
+import Layout from "@/layouts/main.astro"
+import SiteHeader from "@/components/site-header.astro"
+import CompactFooter from "@/components/compact-footer.astro"
+import ReadingProgress from "@/components/article/ReadingProgress.astro"
+import ArticleTOC from "@/components/article/ArticleTOC.astro"
+import KeyTakeaways from "@/components/article/KeyTakeaways.astro"
+import { experiments } from "@/data/experiments"
+import { experimentImageFor } from "@/data/experiment-images"
+import { formatDate } from "@/lib/format"
+import { countWords, getReadingTime } from "@/lib/reading-time"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+import { ArrowRight } from "lucide-react"
+
+export async function getStaticPaths() {
+  const entries = await getCollection("eksperymenty")
+
+  return entries.map((entry) => ({
+    params: { eksperyment: entry.id },
+    props: { entry },
+  }))
+}
+
+interface Props {
+  entry: CollectionEntry<"eksperymenty">
+}
+
+const { entry } = Astro.props
+const { Content, headings } = await render(entry)
+const experiment = experiments.find((item) => item.id === entry.data.number)
+
+if (!experiment) {
+  throw new Error(
+    `Brak wpisu w src/data/experiments.ts dla eksperymentu ${entry.data.number}`
+  )
+}
+
+const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
+const pageURL = new URL(`/growth-lab/${entry.id}/`, siteURL).toString()
+const siteRoot = new URL("/", siteURL).toString()
+const growthLabURL = new URL("/growth-lab/", siteURL).toString()
+
+const cover = experimentImageFor(entry.id)
+const wordCount = countWords(entry.body)
+const readingTime = getReadingTime(entry.body)
+const tocLabel = (text: string) => text.replace(/^\d+\.\s*/, "")
+const tocItems = headings
+  .filter((heading) => heading.depth === 2 || heading.depth === 3)
+  .map((heading) => ({
+    slug: heading.slug,
+    label:
+      entry.data.tocLabels[heading.slug] ??
+      entry.data.tocLabels[heading.text] ??
+      tocLabel(heading.text),
+    level: heading.depth === 3 ? (3 as const) : (2 as const),
+  }))
+
+const articleSchema = {
+  "@type": "Article",
+  "@id": `${pageURL}#article`,
+  headline: `${experiment.id} — ${experiment.title}`,
+  description: entry.data.description,
+  inLanguage: "pl-PL",
+  datePublished: entry.data.publishedAt.toISOString(),
+  dateModified: entry.data.updatedAt?.toISOString(),
+  articleSection: "Growth Lab",
+  wordCount: wordCount || undefined,
+  timeRequired: readingTime ? `PT${readingTime}M` : undefined,
+  author: {
+    "@type": "Person",
+    "@id": `${siteRoot}#person`,
+    name: "Karol Modelski",
+    url: siteRoot,
+  },
+  publisher: { "@id": `${siteRoot}#organization` },
+  mainEntityOfPage: { "@type": "WebPage", "@id": `${pageURL}#webpage` },
+  image: {
+    "@type": "ImageObject",
+    url: cover
+      ? new URL(cover.src.src, siteURL).toString()
+      : new URL("/og-image.png", siteURL).toString(),
+    width: cover?.src.width ?? 1200,
+    height: cover?.src.height ?? 630,
+  },
+}
+
+const breadcrumbSchema = {
+  "@type": "BreadcrumbList",
+  "@id": `${pageURL}#breadcrumb`,
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Strona główna",
+      item: siteRoot,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Growth Lab",
+      item: growthLabURL,
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: `${experiment.id} — ${experiment.title}`,
+      item: pageURL,
+    },
+  ],
+}
+---
+
+<Layout
+  title={
+    entry.data.metaTitle ??
+    `${experiment.id} ${experiment.title} – Growth Lab | Karol Modelski`
+  }
+  description={entry.data.description}
+  ogType="article"
+  articlePublishedTime={entry.data.publishedAt.toISOString()}
+  articleModifiedTime={entry.data.updatedAt?.toISOString()}
+  articleSection="Growth Lab"
+  ogImage={cover?.src.src}
+  ogImageAlt={cover?.alt}
+  jsonLd={[articleSchema, breadcrumbSchema]}
+>
+  <a
+    href="#main"
+    class="fixed top-4 left-4 z-50 -translate-y-24 rounded-lg bg-ink px-4 py-2 text-sm font-medium text-paper transition-transform focus:translate-y-0 focus:ring-2 focus:ring-signal focus:ring-offset-2 focus:outline-none motion-reduce:transition-none"
+  >
+    Przejdź do treści
+  </a>
+
+  <SiteHeader variant="page" current="growth-lab" showProgress={false} />
+
+  <ReadingProgress />
+
+  <main id="main">
+    <article data-reading-progress-target class="pt-8 pb-16 sm:pt-10 sm:pb-20">
+      <header class="shell">
+        <nav aria-label="Ścieżka nawigacji">
+          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[12px] tracking-[0.14em] text-ink-soft uppercase">
+            <li>
+              <a class="transition-colors hover:text-ink" href="/">
+                Strona główna
+              </a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <a class="transition-colors hover:text-ink" href="/growth-lab/">
+                Growth Lab
+              </a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li class="text-ink">{experiment.id}</li>
+          </ol>
+        </nav>
+
+        <div class="mt-8 max-w-4xl sm:mt-10">
+          <p class="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[12px] tracking-[0.16em] text-signal-ink uppercase">
+            <span>Growth Lab · {experiment.id}</span>
+            {readingTime && (
+              <>
+                <span class="h-px w-4 bg-line" aria-hidden="true"></span>
+                <span class="text-ink-soft">{readingTime} min czytania</span>
+              </>
+            )}
+          </p>
+
+          <h1 class="mt-5 font-heading text-[clamp(2.5rem,1.6rem+2.8vw,4.5rem)] leading-[1.04] font-semibold tracking-tight text-balance">
+            {experiment.id} — {experiment.title}
+          </h1>
+
+          <p class="mt-5 max-w-3xl text-[1.1875rem] leading-[1.6] text-pretty text-ink-soft sm:text-[1.3125rem]">
+            {entry.data.lead ?? entry.data.description}
+          </p>
+
+          <dl class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-line py-4 font-mono text-[12px] tracking-[0.12em] text-ink-soft uppercase">
+            {experiment.area && (
+              <div class="flex items-center gap-2">
+                <dt>Obszar</dt>
+                <dd class="text-ink">{experiment.area}</dd>
+              </div>
+            )}
+            <div class="flex items-center gap-2">
+              <dt>Status</dt>
+              <dd class="border border-line px-2 py-0.5 text-ink">
+                {experiment.status}
+              </dd>
+            </div>
+            {entry.data.dataAsOf && (
+              <div class="flex items-center gap-2">
+                <dt>Stan danych</dt>
+                <dd class="text-ink">
+                  <time datetime={entry.data.dataAsOf.toISOString()}>
+                    {formatDate(entry.data.dataAsOf)}
+                  </time>
+                </dd>
+              </div>
+            )}
+            <div class="flex items-center gap-2">
+              <dt>Opublikowano</dt>
+              <dd class="text-ink">
+                <time datetime={entry.data.publishedAt.toISOString()}>
+                  {formatDate(entry.data.publishedAt)}
+                </time>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </header>
+
+      {cover && (
+        <div class="shell mt-8 sm:mt-10">
+          <Image
+            src={cover.src}
+            alt={cover.alt}
+            widths={[640, 960, 1280, 1600]}
+            sizes="(min-width: 1200px) 1200px, 100vw"
+            quality={82}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="aspect-[16/9] w-full object-cover"
+          />
+        </div>
+      )}
+
+      <div class="shell">
+        <div class="mt-10 grid grid-cols-1 gap-12 xl:grid-cols-[15rem_minmax(0,43rem)] xl:justify-center xl:gap-16">
+          <ArticleTOC variant="desktop" items={tocItems} label="W tej karcie" />
+
+          <div class="mx-auto w-full min-w-0 max-w-[43rem] xl:max-w-none">
+            <ArticleTOC
+              variant="mobile"
+              items={tocItems}
+              label="W tej karcie"
+            />
+
+            <KeyTakeaways points={entry.data.keyTakeaways} />
+
+            <div class="article-body mt-10">
+              <Content />
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section
+      id="newsletter"
+      class="force-dark on-ink section-y border-t border-line bg-ink text-paper"
+    >
+      <div class="shell">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div class="lg:col-span-7">
+            <p class="eyebrow">Newsletter · Dziennik Foundera</p>
+            <h2 class="display-2 mt-6">
+              Śledź kolejne eksperymenty w Dzienniku Foundera
+            </h2>
+            <p class="copy mt-6 max-w-2xl text-paper/70">
+              Każdy eksperyment to jedno pytanie, hipoteza, pomiar i wniosek —
+              razem z ograniczeniami. Kolejne obserwacje dopisuję do karty
+              eksperymentu.
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 lg:col-start-9">
+            <a
+              href="/newsletter/"
+              class={cn(
+                buttonVariants({ size: "lg" }),
+                "h-auto min-h-12 w-full gap-2 rounded-[6px] bg-paper px-6 py-3 text-center text-base text-balance whitespace-normal text-ink hover:bg-paper/85"
+              )}
+            >
+              Dołącz do Dziennika Foundera
+              <ArrowRight aria-hidden="true" />
+            </a>
+
+            <a
+              href="/growth-lab/#eksperymenty"
+              class="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper underline decoration-paper/25 underline-offset-4 transition-colors hover:decoration-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+            >
+              Zobacz eksperymenty w Growth Lab
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <CompactFooter />
+</Layout>

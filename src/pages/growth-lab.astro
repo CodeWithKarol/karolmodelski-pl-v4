@@ -92,9 +92,16 @@ const methodSteps = [
   },
 ]
 
+const publishedExperiments = experiments
+  .filter((experiment) => experiment.publicationStatus === "Opublikowany")
+  .sort((a, b) => b.plannedAt.localeCompare(a.plannedAt))
+
 const upcomingExperiments = experiments
   .filter(
-    (experiment) => !experiment.href && isUpcomingDate(experiment.plannedAt)
+    (experiment) =>
+      experiment.publicationStatus === "Planowana publikacja" &&
+      !experiment.href &&
+      isUpcomingDate(experiment.plannedAt)
   )
   .sort((a, b) => a.plannedAt.localeCompare(b.plannedAt))
 
@@ -105,7 +112,7 @@ const labStatus = [
     label: "Zapowiedzi",
     value: `${String(upcomingExperiments.length).padStart(2, "0")} zaplanowane`,
   },
-  { label: "Wyniki", value: "w przygotowaniu" },
+  { label: "Wyniki", value: "pierwsze obserwacje" },
   {
     label: "Obszary",
     value: `${String(areas.length).padStart(2, "0")} obszary`,
@@ -451,10 +458,81 @@ const breadcrumbSchema = {
           eksperymentów, gdy pojawią się dane.
         </p>
 
-        {upcomingExperiments.length > 0 ? (
+        {publishedExperiments.length + upcomingExperiments.length > 0 ? (
           <div class="mt-10 border-t border-line">
+            {publishedExperiments.map(
+              ({
+                id,
+                title,
+                status,
+                plannedAt,
+                area,
+                summary,
+                question,
+                measures,
+                href,
+              }) => (
+                <article class="grid grid-cols-1 gap-4 border-b border-line py-8 lg:grid-cols-12 lg:gap-8">
+                  <div class="lg:col-span-4">
+                    <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <span class="tag-mono text-signal-ink">
+                        Opublikowano: {formatDate(new Date(plannedAt))} · {id}
+                      </span>
+                    </div>
+                    <div class="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <span class="tag-mono border border-line px-2 py-0.5 text-ink-soft">
+                        Status: {status}
+                      </span>
+                      {area && (
+                        <span class="tag-mono text-ink-soft">{area}</span>
+                      )}
+                    </div>
+                    <h3 class="mt-3 font-heading text-xl leading-snug font-semibold text-balance text-ink sm:text-2xl">
+                      {href ? (
+                        <a
+                          href={href}
+                          class="underline decoration-line underline-offset-4 transition-colors hover:decoration-signal focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
+                        >
+                          {title}
+                        </a>
+                      ) : (
+                        title
+                      )}
+                    </h3>
+                  </div>
+
+                  <div class="lg:col-span-8">
+                    <p class="copy text-base">{summary}</p>
+                    {question && (
+                      <>
+                        <p class="tag-mono mt-4 text-ink-soft">
+                          Pytanie badawcze
+                        </p>
+                        <p class="mt-1 text-sm text-ink-soft">{question}</p>
+                      </>
+                    )}
+                    {measures && (
+                      <>
+                        <p class="tag-mono mt-4 text-ink-soft">Mierniki</p>
+                        <p class="mt-1 text-sm text-ink-soft">{measures}</p>
+                      </>
+                    )}
+                    {href && (
+                      <a
+                        href={href}
+                        class="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                      >
+                        Zobacz kartę eksperymentu
+                        <ArrowRight className="size-4" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </article>
+              )
+            )}
+
             {upcomingExperiments.map(
-              ({ id, title, status, plannedAt, description }) => (
+              ({ id, title, status, plannedAt, summary }) => (
                 <article class="grid grid-cols-1 gap-4 border-b border-line py-8 lg:grid-cols-12 lg:gap-8">
                   <div class="lg:col-span-4">
                     <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -474,7 +552,7 @@ const breadcrumbSchema = {
                   </div>
 
                   <div class="lg:col-span-8">
-                    <p class="copy text-base">{description}</p>
+                    <p class="copy text-base">{summary}</p>
                   </div>
                 </article>
               )
@@ -502,8 +580,9 @@ const breadcrumbSchema = {
         <div class="mt-10 border-t border-line pt-8">
           <p class="tag-mono text-ink-soft">Wyniki</p>
           <p class="mt-3 max-w-3xl border-l-2 border-signal pl-6 font-heading text-xl leading-relaxed font-medium text-pretty text-ink sm:text-2xl">
-            Pierwsze materiały z eksperymentów są w przygotowaniu. Pojawią się
-            tutaj, gdy będę mógł pokazać ich przebieg oraz wyciągnąć wnioski.
+            Pierwsze obserwacje z eksperymentu #001 są już opublikowane w jego
+            karcie. Kolejne wyniki pojawią się tutaj, gdy będę mógł pokazać ich
+            przebieg oraz wyciągnąć wnioski.
           </p>
         </div>
       </div>

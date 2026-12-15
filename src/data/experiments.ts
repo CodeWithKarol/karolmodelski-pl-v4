@@ -9,7 +9,11 @@ export interface Experiment {
   /** Planowana data publikacji karty (Europe/Warsaw, ISO). */
   plannedAt: string
   /** Jednozdaniowy opis wartości dla odbiorcy lub streszczenie zapowiedzi. */
-  description: string
+  summary: string
+  /** Pola publicznej karty — wypełnione dla opublikowanych eksperymentów. */
+  area?: string
+  question?: string
+  measures?: string
   /** Link do opublikowanej karty — dopiero po premierze. */
   href?: string
 }
@@ -23,10 +27,16 @@ export const experiments: Experiment[] = [
     id: "#001",
     title: "Od Meta Ads do podpisanej umowy",
     status: "W toku",
-    publicationStatus: "Planowana publikacja",
+    publicationStatus: "Opublikowany",
     plannedAt: "2026-12-21",
-    description:
-      "Czy kampanie, oferta, kwalifikacja i rozmowy mogą tworzyć powtarzalny proces pozyskiwania klientów? Na początek opiszę punkt wyjścia i pierwsze obserwacje.",
+    area: "Marketing i sprzedaż",
+    summary:
+      "Pozyskałem płacącego klienta z Meta Ads. Teraz sprawdzam, czy potrafię powtórzyć ten rezultat i zmierzyć koszt całego procesu.",
+    question:
+      "Czy Meta Ads w połączeniu z ofertą TAU Technologies i procesem sprzedażowym mogą stać się powtarzalnym źródłem płacących klientów?",
+    measures:
+      "wydatki, wyniki Meta, rekordy formularzy, kwalifikacja, rozmowy, oferty, umowy, czas obsługi, CAC.",
+    href: "/growth-lab/001-meta-ads-do-podpisanej-umowy/",
   },
   {
     id: "#002",
@@ -34,8 +44,12 @@ export const experiments: Experiment[] = [
     status: "Planowany",
     publicationStatus: "Planowana publikacja",
     plannedAt: "2027-01-18",
-    description:
-      "Chcę sprawdzić, który sposób przedstawienia TAU trafniej komunikuje wartość dla potencjalnego klienta.",
+    area: "Marketing",
+    summary:
+      "Dwa sposoby przedstawienia TAU: konkretny rezultat i partnerska współpraca. Chcę sprawdzić, który trafniej komunikuje wartość dla potencjalnego klienta. Test jeszcze nieuruchomiony.",
+    question:
+      "Który sposób przedstawienia TAU przyciąga więcej kwalifikowanych zgłoszeń?",
+    measures: "kwalifikowane leady / sesje. Test nieuruchomiony.",
   },
   {
     id: "#003",
@@ -43,7 +57,7 @@ export const experiments: Experiment[] = [
     status: "Planowany",
     publicationStatus: "Planowana publikacja",
     plannedAt: "2027-02-15",
-    description:
+    summary:
       "Pytanie, które chcę sprawdzić: czy wsparcie AI może skrócić czas obsługi zgłoszeń bez obniżenia jej jakości?",
   },
 ]

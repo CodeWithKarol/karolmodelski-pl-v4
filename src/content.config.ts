@@ -48,4 +48,24 @@ const wiedza = defineCollection({
   }),
 })
 
-export const collections = { wiedza }
+/**
+ * Publiczne karty eksperymentów Growth Lab. Tożsamość i status eksperymentu
+ * trzyma `src/data/experiments.ts`; tutaj leży tylko dłuższy tekst karty.
+ */
+const eksperymenty = defineCollection({
+  loader: glob({ base: "./src/content/eksperymenty", pattern: "**/*.md" }),
+  schema: z.object({
+    number: z.string(),
+    metaTitle: z.string().max(70).optional(),
+    description: z.string().max(160),
+    lead: z.string().optional(),
+    keyTakeaways: z.array(z.string()).max(5).default([]),
+    publishedAt: z.coerce.date(),
+    updatedAt: z.coerce.date().optional(),
+    dataAsOf: z.coerce.date().optional(),
+    order: z.number().int().default(99),
+    tocLabels: z.record(z.string(), z.string()).default({}),
+  }),
+})
+
+export const collections = { wiedza, eksperymenty }
