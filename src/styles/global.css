@@ -65,6 +65,7 @@
   /* Paleta marki (identity board) */
   --paper: #f5f3f0; /* Tło */
   --ink: #151515; /* Tekst główny */
+  --ink-body: #3f3b37; /* Tekst treści artykułów – ciemniejszy niż pomocniczy */
   --ink-soft: #6a655f; /* Tekst pomocniczy */
   --line: #d9d3ca; /* Obramowanie / linie techniczne */
   --signal: #cb5935; /* Akcent główny */
@@ -115,6 +116,7 @@
   --paper: #161310;
   --ink: #f5f3f0;
   --footer-bg: #f0ede8;
+  --ink-body: #d8d2c9;
   --ink-soft: #a39c92;
   --line: #3a322b;
   --signal: #d9714e;
@@ -665,12 +667,22 @@ footer a:focus-visible {
 .article-body {
   font-size: 1.0625rem;
   line-height: 1.75;
-  color: var(--ink-soft);
+  color: var(--ink-body);
   text-wrap: pretty;
 }
 
 .article-body > * + * {
-  margin-top: 1.2em;
+  margin-top: 1.4em;
+}
+
+/* Zdanie otwierające artykuł – wyróżniona teza zamiast zwykłego akapitu. */
+.article-body > p:first-child {
+  font-size: clamp(1.1875rem, 1.1rem + 0.45vw, 1.375rem);
+  line-height: 1.55;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
 }
 
 .article-body h2 {
@@ -770,6 +782,14 @@ footer a:focus-visible {
 
 .article-body tbody tr:last-child td {
   border-bottom: 0;
+}
+
+/* Pierwsza kolumna z nazwami kompetencji nie zawija się niepotrzebnie. */
+@media (min-width: 640px) {
+  .article-body th:first-child,
+  .article-body td:first-child {
+    width: 38%;
+  }
 }
 
 /* Na małych ekranach tabela zamienia się w karty — bez przewijania w poziomie */

@@ -8,7 +8,7 @@ category: "skill-stacking"
 order: 1
 publishedAt: 2026-12-18
 keyTakeaways:
-  - "Umiejętność stworzenia aplikacji nie odpowiada jeszcze na pytanie, czy warto ją stworzyć."
+  - "Samo zbudowanie aplikacji nie rozstrzyga jeszcze, czy warto ją stworzyć."
   - "Skill Stacking polega na łączeniu kompetencji, które się uzupełniają, a nie na byciu przeciętnym we wszystkim."
   - "Programowanie zostaje fundamentem; produkt, marketing i sprzedaż są kolejnymi warstwami, które go wykorzystują."
   - "Kierunek rozwoju warto wybierać na podstawie problemu, który blokuje realizację celu."
@@ -82,7 +82,9 @@ Wspólnie z zespołem rozwijam studio pomagające przedsiębiorcom przekładać 
 
 W mojej roli coraz ważniejsze są rozmowy z klientami, rozwijanie oferty, komunikacja marketingowa i organizowanie procesu współpracy. Za techniczną realizację projektów odpowiada zespół.
 
-Doświadczenie programistyczne pomaga mi rozumieć złożoność projektów i rozmawiać o ograniczeniach technologicznych. Myślenie produktowe pozwala zadawać pytania o potrzeby użytkowników i priorytety. Marketing i sprzedaż pomagają mi zrozumieć, do kogo kierujemy ofertę i dlaczego ktoś miałby zdecydować się na współpracę.
+- **Doświadczenie programistyczne** pomaga mi rozumieć złożoność projektów i rozmawiać o ograniczeniach technologicznych.
+- **Myślenie produktowe** pozwala zadawać pytania o potrzeby użytkowników i priorytety.
+- **Marketing i sprzedaż** pomagają mi zrozumieć, do kogo kierujemy ofertę i dlaczego ktoś miałby zdecydować się na współpracę.
 
 Te perspektywy spotykają się w konkretnych decyzjach biznesowych. To właśnie w Tau Technologies mogę sprawdzać, czy wiedza, którą zdobywam poza technologią, rzeczywiście pomaga mi rozwijać przedsięwzięcie.
 
@@ -94,11 +96,14 @@ Kampania Meta Ads może wygenerować zgłoszenie. Następnie trzeba nawiązać k
 
 Przyglądając się raportom reklamowym i korespondencji sprzedażowej, zauważyłem, że nie wszystkie zdarzenia były udokumentowane w jednym miejscu. Sam panel reklamowy nie pozwala mi jeszcze odpowiedzieć na pytanie o koszt pozyskania płacącego klienta.
 
-Marketing pomaga mi analizować źródło zgłoszeń. Sprzedaż – zrozumieć, co dzieje się po ich otrzymaniu. Myślenie produktowe – określić, czego potrzebowałoby narzędzie wspierające ten proces. Doświadczenie techniczne – rozważyć, które czynności można automatyzować.
+- **Marketing** pomaga mi analizować źródło zgłoszeń.
+- **Sprzedaż** – zrozumieć, co dzieje się po ich otrzymaniu.
+- **Myślenie produktowe** – określić, czego potrzebowałoby narzędzie wspierające ten proces.
+- **Doświadczenie techniczne** – rozważyć, które czynności można automatyzować.
 
 Na tej podstawie rozwijam koncepcję AI Lead Managera. Najpierw chcę uporządkować i zmierzyć ręczny proces, a dopiero później sprawdzić, czy AI może go usprawnić bez pogorszenia jakości kontaktu z klientem.
 
-Nie znam jeszcze skali potencjalnych oszczędności. To hipoteza do sprawdzenia, nie osiągnięty rezultat. Takie eksperymenty dokumentuję w [Growth Lab](/growth-lab/).
+Nie znam jeszcze skali potencjalnych oszczędności. **To hipoteza do sprawdzenia, nie osiągnięty rezultat.** Takie eksperymenty dokumentuję w [Growth Lab](/growth-lab/).
 
 <figure>
   <img src="/images/wiedza/skill-stacking-tau-praktyka.webp" alt="Połączenie kompetencji w analizie procesu sprzedaży Tau Technologies" width="1600" height="900" loading="lazy" decoding="async" />
