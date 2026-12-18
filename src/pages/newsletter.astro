@@ -2,7 +2,7 @@
 import Layout from "@/layouts/main.astro"
 import SiteHeader from "@/components/site-header.astro"
 import CompactFooter from "@/components/compact-footer.astro"
-import NewsletterSignup from "@/components/newsletter-signup.astro"
+import NewsletterFormCard from "@/components/newsletter-form-card.astro"
 import SimpleFaq from "@/components/simple-faq.astro"
 import SectionCopy from "@/components/section-copy.astro"
 import Illustration from "@/components/illustration.astro"
@@ -332,44 +332,10 @@ const breadcrumbSchema = {
       class="section-y scroll-mt-24 border-t border-line bg-paper"
     >
       <div class="shell">
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-          <div class="lg:col-span-6">
-            <p class="eyebrow">05 · Zapis</p>
-            <h2 class="display-2 mt-6">Dołącz do Dziennika Foundera.</h2>
-
-            <p class="copy mt-6">
-              Pięć wiadomości na początek, a następnie regularne historie z
-              budowania firmy.
-            </p>
-
-            <a
-              href="/polityka-prywatnosci/"
-              class="group mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
-            >
-              <span class="u-sweep">Polityka prywatności</span>
-              <ArrowRight
-                className="size-4 transition-transform duration-300 group-hover:translate-x-1"
-                aria-hidden="true"
-              />
-            </a>
-          </div>
-
-          <div class="lg:col-span-5 lg:col-start-8">
-            <div class="relative border border-line bg-card p-6 text-ink sm:p-7">
-              <span
-                class="absolute inset-x-0 top-0 h-[3px] bg-signal"
-                aria-hidden="true"
-              ></span>
-              <p class="tag-mono text-ink-soft">Zapis · double opt-in</p>
-              <div class="mt-5">
-                <NewsletterSignup />
-              </div>
-              <p class="mt-4 border-t border-line pt-3 text-[13px] leading-relaxed text-ink-soft">
-                Na początek 5 wiadomości co dwa dni. Następnie jedno wydanie
-                tygodniowo, zwykle w piątek. Możesz zrezygnować w dowolnym
-                momencie.
-              </p>
-            </div>
+        <div class="mx-auto max-w-[30rem]">
+          <p class="eyebrow">05 · Zapis</p>
+          <div class="mt-6">
+            <NewsletterFormCard headingLevel="h2" />
           </div>
         </div>
       </div>

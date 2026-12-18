@@ -3,12 +3,51 @@ import { mailerLiteFormId } from "@/data/mailing"
 ---
 
 <!--
-  Osadzony formularz MailerLite. Markup i treść (nagłówek, zgoda, przycisk)
-  pochodzą z panelu MailerLite — tutaj tylko klasa `newsletter-embed`,
-  która dopasowuje jego układ do siatki strony (global.css).
+  Osadzony formularz MailerLite. Markup i treść (zgoda, przycisk, komunikaty)
+  pochodzą z panelu MailerLite — tutaj etykieta pola i klasa `newsletter-embed`,
+  która dopasowuje układ formularza do siatki strony (global.css).
 -->
+<label
+  for="newsletter-email"
+  class="mb-2 block font-sans text-sm font-medium text-ink"
+>
+  Adres e-mail
+</label>
 <div
   id="newsletter-signup"
   class="ml-embedded newsletter-embed w-full"
   data-form={mailerLiteFormId}
 ></div>
+
+<script>
+  const wireEmailInput = () => {
+    document
+      .querySelectorAll<HTMLInputElement>(
+        ".newsletter-embed input[type='email']"
+      )
+      .forEach((input) => {
+        if (!input.id) input.id = "newsletter-email"
+        if (input.getAttribute("aria-label") === "email") {
+          input.removeAttribute("aria-label")
+        }
+      })
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", wireEmailInput, {
+      once: true,
+    })
+  } else {
+    wireEmailInput()
+  }
+
+  const embed = document.querySelector("#newsletter-signup")
+  if (embed) {
+    const observer = new MutationObserver(() => {
+      wireEmailInput()
+      if (document.getElementById("newsletter-email")) observer.disconnect()
+    })
+    observer.observe(embed, { childList: true, subtree: true })
+    wireEmailInput()
+  }
+</script>

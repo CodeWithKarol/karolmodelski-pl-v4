@@ -1110,8 +1110,50 @@ footer a:focus-visible {
   line-height: 1.55 !important;
 }
 
+/* reCAPTCHA MailerLite: panel ustawia float:left oraz skalowanie 0.78 na
+   kontenerze 220 px, przez co w niektórych przeglądarkach widget jest
+   przycinany. Skalujemy cały box 304×78 px i nadajemy kontenerowi jego
+   rzeczywisty, przeskalowany rozmiar. */
 .newsletter-embed .ml-form-recaptcha {
+  float: none !important;
+  width: 304px !important;
+  max-width: 100% !important;
+  height: 78px !important;
   margin: 0 0 1.25rem !important;
+  overflow: hidden !important;
+}
+
+.newsletter-embed .ml-form-recaptcha .g-recaptcha {
+  width: 304px !important;
+  height: 78px !important;
+  transform: none !important;
+  transform-origin: top left !important;
+}
+
+@media (max-width: 480px) {
+  .newsletter-embed .ml-form-recaptcha {
+    width: 237px !important;
+    height: 61px !important;
+  }
+
+  .newsletter-embed .ml-form-recaptcha .g-recaptcha {
+    transform: scale(0.78) !important;
+    -webkit-transform: scale(0.78) !important;
+    transform-origin: top left !important;
+    -webkit-transform-origin: top left !important;
+  }
+}
+
+@media (max-width: 319px) {
+  .newsletter-embed .ml-form-recaptcha {
+    width: 183px !important;
+    height: 47px !important;
+  }
+
+  .newsletter-embed .ml-form-recaptcha .g-recaptcha {
+    transform: scale(0.6) !important;
+    -webkit-transform: scale(0.6) !important;
+  }
 }
 
 .newsletter-embed .ml-form-embedSubmit {
