@@ -1,21 +1,9 @@
 ---
 import { ArrowUpRight } from "lucide-react"
 
-const featured = {
-  index: "01",
-  name: "TAU Technologies",
-  role: "Moje główne przedsięwzięcie",
-  description:
-    'Wspólnie z zespołem rozwijam firmę technologiczną, która pomaga przedsiębiorcom <strong class="font-semibold text-ink">tworzyć aplikacje dla klientów oraz usprawniać pracę zespołów za pomocą systemów i automatyzacji</strong>.',
-  roleNote:
-    'W TAU odpowiadam za <strong class="font-semibold text-ink">rozwój biznesu, ofertę, relacje z klientami i organizację współpracy</strong>. Chcę zbudować firmę, która nie opiera się wyłącznie na sprzedaży mojego czasu.',
-  href: "/przedsiewziecia/#tau-technologies",
-  linkLabel: "Poznaj TAU Technologies",
-}
-
 const ventures = [
   {
-    index: "02",
+    index: "01",
     name: "Growth Lab",
     role: "Eksperymenty we własnym biznesie",
     description:
@@ -24,7 +12,7 @@ const ventures = [
     linkLabel: "Zobacz eksperymenty",
   },
   {
-    index: "03",
+    index: "02",
     name: "Własne produkty",
     role: "Obszar poszukiwań",
     description:
@@ -36,60 +24,20 @@ const ventures = [
 ---
 
 <section
-  id="co-buduje"
+  id="co-jeszcze-rozwijam"
   class="section-y border-t border-line bg-paper text-ink"
 >
   <div class="shell">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div>
-        <p class="eyebrow">02 · Co buduję</p>
-        <h2 class="display-2 mt-6">Co buduję</h2>
+        <p class="eyebrow">04 · Co jeszcze rozwijam</p>
+        <h2 class="display-2 mt-6">Co jeszcze rozwijam</h2>
       </div>
       <p class="tag-mono text-ink-soft" aria-hidden="true">
-        {String(ventures.length + 1).padStart(2, "0")} przedsięwzięcia
+        {String(ventures.length).padStart(2, "0")} inicjatywy
       </p>
     </div>
 
-    {/* Przedsięwzięcie główne — pełna szerokość. */}
-    <a
-      href={featured.href}
-      class="group mt-12 grid grid-cols-1 gap-8 border-t border-ink/20 pt-10 lg:grid-cols-12 lg:gap-12"
-    >
-      <div class="lg:col-span-5">
-        <div class="flex items-baseline gap-4">
-          <span
-            class="venture-n text-[clamp(2.5rem,1.5rem+3vw,4rem)]"
-            aria-hidden="true"
-          >
-            {featured.index}
-          </span>
-          <span class="tag-mono text-ink-soft">{featured.role}</span>
-        </div>
-        <h3 class="mt-4 font-heading text-[clamp(2rem,1.4rem+2.4vw,3.25rem)] leading-[1.04] font-semibold tracking-tight text-balance">
-          <span class="u-sweep">{featured.name}</span>
-        </h3>
-        <span class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ink">
-          {featured.linkLabel}
-          <ArrowUpRight
-            className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            aria-hidden="true"
-          />
-        </span>
-      </div>
-
-      <div class="lg:col-span-7">
-        <p class="copy text-base sm:text-lg" set:html={featured.description} />
-        <div class="mt-6 border-l-2 border-signal pl-5">
-          <p class="tag-mono text-ink-soft">Moja rola</p>
-          <p
-            class="copy mt-2 text-sm sm:text-base"
-            set:html={featured.roleNote}
-          />
-        </div>
-      </div>
-    </a>
-
-    {/* Pozostałe przedsięwzięcia — mniejsze, w dwóch kolumnach. */}
     <ul class="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 border-t border-ink/15 pt-10 md:grid-cols-2">
       {ventures.map((venture) => (
         <li>

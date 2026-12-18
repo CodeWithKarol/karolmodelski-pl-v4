@@ -18,17 +18,47 @@
     },
     {
       "source": "/eksperymenty",
-      "destination": "/growth-lab/eksperymenty/",
+      "destination": "/growth-lab/#eksperymenty",
       "permanent": true
     },
     {
       "source": "/eksperymenty/",
-      "destination": "/growth-lab/eksperymenty/",
+      "destination": "/growth-lab/#eksperymenty",
       "permanent": true
     },
     {
       "source": "/eksperymenty/:path*",
-      "destination": "/growth-lab/eksperymenty/",
+      "destination": "/growth-lab/#eksperymenty",
+      "permanent": true
+    },
+    {
+      "source": "/growth-lab/eksperymenty",
+      "destination": "/growth-lab/#eksperymenty",
+      "permanent": true
+    },
+    {
+      "source": "/growth-lab/eksperymenty/",
+      "destination": "/growth-lab/#eksperymenty",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/faq/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/jak-pracuje",
+      "destination": "/growth-lab/#metoda",
+      "permanent": true
+    },
+    {
+      "source": "/jak-pracuje/",
+      "destination": "/growth-lab/#metoda",
       "permanent": true
     },
     {
@@ -43,7 +73,7 @@
     },
     {
       "source": "/realizacje/",
-      "destination": "/growth-lab/eksperymenty/",
+      "destination": "/przedsiewziecia/",
       "permanent": true
     },
     {
@@ -63,7 +93,7 @@
     },
     {
       "source": "/doradztwo-techniczne-dla-firm",
-      "destination": "/jak-pracuje/",
+      "destination": "/",
       "permanent": true
     },
     {
@@ -138,7 +168,7 @@
     },
     {
       "source": "/realizacje/numerabble",
-      "destination": "/growth-lab/eksperymenty/",
+      "destination": "/przedsiewziecia/tau-technologies/#numerabble",
       "permanent": true
     },
     {

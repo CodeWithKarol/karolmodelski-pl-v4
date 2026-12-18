@@ -7,12 +7,10 @@ import SimpleFaq from "@/components/simple-faq.astro"
 import SectionCopy from "@/components/section-copy.astro"
 import Illustration from "@/components/illustration.astro"
 import IllustrationPlate from "@/components/illustration-plate.astro"
-import { Image } from "astro:assets"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { formatDate } from "@/lib/format"
 import { ArrowRight } from "lucide-react"
-import portrait from "@/assets/images/karol-modelski-portrait.webp"
 import { newsletterUpcoming, upcomingPreviews } from "@/data/previews"
 
 const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
@@ -21,12 +19,13 @@ const siteRoot = new URL("/", siteURL).toString()
 
 const metaTitle = "Dziennik Foundera — Karol Modelski"
 const metaDescription =
-  "Historie, decyzje i lekcje z budowania TAU Technologies. Pięć wiadomości powitalnych i regularne wydania."
+  "Zobacz, jak powstaje TAU Technologies: decyzje biznesowe, produkty, klienci i eksperymenty. Pięć wiadomości powitalnych, następnie regularne wydania."
 
 const included = [
   {
     title: "Kulisy TAU Technologies.",
-    description: "Jak rozwijamy wspólną markę, ofertę i sposób współpracy.",
+    description:
+      "Jak rozwijamy wspólną markę, ofertę i sposób współpracy, aby klientowi łatwiej było przejść od problemu do rozwiązania.",
   },
   {
     title: "Decyzje biznesowe.",
@@ -146,15 +145,18 @@ const breadcrumbSchema = {
               Historie z budowania firmy, których zakończenia jeszcze nie znam.
             </p>
             <p class="copy n-rise mt-4 max-w-[52ch]" style="--d:180ms">
-              Rozwijam TAU Technologies i uczę się przedsiębiorczości w
-              praktyce. W Dzienniku Foundera opowiadam o decyzjach, które
-              podejmuję, problemach, z którymi się mierzę, i tym, czego
-              dowiaduję się po drodze.
+              Zobacz, jak od środka powstaje TAU Technologies.
+            </p>
+            <p class="copy n-rise mt-3 max-w-[52ch]" style="--d:195ms">
+              W każdym regularnym wydaniu chcę opowiedzieć o jednej decyzji,
+              problemie lub eksperymencie — co się wydarzyło, dlaczego
+              zastanawiam się nad kolejnym krokiem i czego się po drodze
+              dowiaduję.
             </p>
             <p class="copy n-rise mt-4 max-w-[52ch]" style="--d:200ms">
-              Jeśli sam budujesz firmę albo myślisz o stworzeniu własnego
-              produktu, znajdziesz tu doświadczenia i pytania, które możesz
-              odnieść do swojej sytuacji.
+              Jeśli budujesz własną firmę, rozwijasz produkt albo zastanawiasz
+              się, jak wykorzystać technologię w biznesie, możesz odnieść te
+              doświadczenia do własnych decyzji.
             </p>
             <div class="n-rise mt-9" style="--d:220ms">
               <a
@@ -174,47 +176,6 @@ const breadcrumbSchema = {
             <IllustrationPlate caption="Dziennik" index="Il. 10">
               <Illustration name="10-journal" loading="eager" class="w-full" />
             </IllustrationPlate>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    {/* Autor — autentyczna prezentacja przy punkcie konwersji. */}
-    <section class="border-t border-line bg-surface-muted">
-      <div class="shell py-10 sm:py-12">
-        <div class="grid grid-cols-1 items-center gap-6 sm:grid-cols-12 sm:gap-8">
-          <div class="sm:col-span-2 lg:col-span-1">
-            <Image
-              src={portrait}
-              alt="Karol Modelski"
-              widths={[160, 320]}
-              sizes="(min-width: 640px) 8rem, 6rem"
-              loading="lazy"
-              decoding="async"
-              class="editorial-photo aspect-square w-24 rounded-[6px] object-cover object-top sm:w-full"
-            />
-          </div>
-          <div class="sm:col-span-7 lg:col-span-8">
-            <p class="tag-mono text-ink-soft">Autor</p>
-            <p class="mt-2 font-heading text-xl leading-snug font-semibold text-ink sm:text-2xl">
-              Karol Modelski
-            </p>
-            <p class="copy mt-1 text-base">
-              Przedsiębiorca technologiczny. Rozwijam TAU Technologies i dzielę
-              się tym, czego uczę się po drodze.
-            </p>
-          </div>
-          <div class="sm:col-span-3 lg:col-span-3 sm:text-right">
-            <a
-              href="/o-mnie/"
-              class="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
-            >
-              <span class="u-sweep">Poznaj autora</span>
-              <ArrowRight
-                className="size-4 transition-transform duration-300 group-hover:translate-x-1"
-                aria-hidden="true"
-              />
-            </a>
           </div>
         </div>
       </div>
@@ -240,8 +201,10 @@ const breadcrumbSchema = {
         ))}
       </ul>
       <p class="copy mt-6">
-        Każde regularne wydanie ma jedną historię lub decyzję, moje przemyślenia
-        i pytanie, które warto sobie zadać.
+        Zamiast opowiadać tylko o tym, co się udało, chcę pokazać również
+        decyzje, których wynik nie jest jeszcze znany. Być może któraś z tych
+        historii skłoni Cię do spojrzenia na własną sytuację z innej
+        perspektywy.
       </p>
     </SectionCopy>
 
@@ -314,10 +277,10 @@ const breadcrumbSchema = {
       surface="sand"
     >
       <p class="copy">
-        Zamiast gotowych instrukcji i list uniwersalnych porad, wybieram jedno
-        zdarzenie lub decyzję, która naprawdę ma dla mnie znaczenie. Odpowiadam
-        na pytania: co się wydarzyło, dlaczego zastanawiam się nad zmianą
-        podejścia i czego jeszcze potrzebuję się dowiedzieć.
+        Wybieram jedno zdarzenie lub decyzję, która ma dla mnie znaczenie.
+        Opowiadam, co się wydarzyło, dlaczego zastanawiam się nad zmianą
+        podejścia i czego jeszcze potrzebuję się dowiedzieć. Nie muszę mieć
+        odpowiedzi, żeby podzielić się ciekawym pytaniem.
       </p>
       <p class="copy mt-4">
         Przykład tematu: „Nie chcę budować sobie drugiego etatu”. Opowiem o tym,
@@ -349,33 +312,18 @@ const breadcrumbSchema = {
 
           <div class="lg:col-span-7 lg:col-start-6 lg:row-start-2">
             <SimpleFaq items={faq} />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section
-      id="dolacz"
-      class="force-dark on-ink section-y border-t border-line bg-ink text-paper"
-    >
-      <div class="shell">
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
-          <div class="lg:col-span-7">
-            <p class="eyebrow">07 · Newsletter</p>
-            <h2 class="display-2 mt-6">Dołącz do Dziennika Foundera.</h2>
-          </div>
-
-          <div class="lg:col-span-4 lg:col-start-9">
-            <a
-              href="#zapis"
-              class={cn(
-                buttonVariants({ size: "lg" }),
-                "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] bg-paper px-6 py-3 text-center text-base text-balance whitespace-normal text-ink hover:bg-paper/85"
-              )}
-            >
-              Dołącz do Dziennika Foundera
-              <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
-            </a>
+            <div class="mt-8">
+              <a
+                href="#zapis"
+                class={cn(
+                  buttonVariants({ size: "lg" }),
+                  "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
+                )}
+              >
+                Dołącz do Dziennika Foundera
+                <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
+              </a>
+            </div>
           </div>
         </div>
       </div>

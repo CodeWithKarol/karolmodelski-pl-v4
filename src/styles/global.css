@@ -65,7 +65,7 @@
   /* Paleta marki (identity board) */
   --paper: #f5f3f0; /* Tło */
   --ink: #151515; /* Tekst główny */
-  --ink-body: #3f3b37; /* Tekst treści artykułów – ciemniejszy niż pomocniczy */
+  --ink-body: #3f3b37; /* Tekst treści stron i artykułów – ciemniejszy niż pomocniczy */
   --ink-soft: #6a655f; /* Tekst pomocniczy */
   --line: #d9d3ca; /* Obramowanie / linie techniczne */
   --signal: #cb5935; /* Akcent główny */
@@ -337,7 +337,7 @@ a:focus-visible .u-sweep::after,
     max-width: 65ch;
     font-size: 1.0625rem;
     line-height: 1.65;
-    color: var(--ink-soft);
+    color: var(--ink-body);
     text-wrap: pretty;
   }
   .on-ink .lede {
@@ -861,6 +861,12 @@ footer a:focus-visible {
     color: var(--ink-soft);
     content: attr(data-label);
   }
+
+  .article-body
+    tbody
+    td[data-label="Pytanie, na które pomaga mi odpowiedzieć"]::before {
+    content: "Pytanie";
+  }
 }
 
 .article-body hr {
@@ -1004,58 +1010,137 @@ footer a:focus-visible {
    zamiast `.ml-form-embedPermissions`. MailerLite wpisuje kolor zgody #000
    w regułę z własnym ID, więc nadpisujemy go z wyższą specyficznością —
    inaczej w trybie ciemnym tekst zgody jest czarny na ciemnym tle. */
-#newsletter-signup.ml-embedded .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow {
+#newsletter-signup.ml-embedded
+  .ml-form-embedContainer
+  .ml-form-embedWrapper
+  .ml-form-embedBody
+  .ml-form-checkboxRow {
   margin: 0 0 1.25rem !important;
 }
 
-#newsletter-signup.ml-embedded .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description,
-#newsletter-signup.ml-embedded .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow label p {
+#newsletter-signup.ml-embedded
+  .ml-form-embedContainer
+  .ml-form-embedWrapper
+  .ml-form-embedBody
+  .ml-form-checkboxRow
+  .label-description,
+#newsletter-signup.ml-embedded
+  .ml-form-embedContainer
+  .ml-form-embedWrapper
+  .ml-form-embedBody
+  .ml-form-checkboxRow
+  label
+  p {
   color: var(--ink) !important;
   font-family: var(--font-sans) !important;
   font-size: 0.8125rem !important;
   line-height: 1.5 !important;
 }
 
-#newsletter-signup.ml-embedded .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow label p {
+#newsletter-signup.ml-embedded
+  .ml-form-embedContainer
+  .ml-form-embedWrapper
+  .ml-form-embedBody
+  .ml-form-checkboxRow
+  label
+  p {
   margin: 0 !important;
 }
 
-#newsletter-signup.ml-embedded .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow label p span {
+#newsletter-signup.ml-embedded
+  .ml-form-embedContainer
+  .ml-form-embedWrapper
+  .ml-form-embedBody
+  .ml-form-checkboxRow
+  label
+  p
+  span {
   font-size: inherit !important;
   line-height: inherit !important;
 }
 
-#newsletter-signup.ml-embedded .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description a {
+#newsletter-signup.ml-embedded
+  .ml-form-embedContainer
+  .ml-form-embedWrapper
+  .ml-form-embedBody
+  .ml-form-checkboxRow
+  .label-description
+  a {
   color: var(--ink) !important;
 }
 
 /* Pole checkboxa: jasny kwadracik i czarny stan zaznaczenia z panelu
    MailerLite nie pasują do ciemnego tła — bierzemy kolory motywu. */
-#newsletter-signup.ml-embedded .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description::before {
+#newsletter-signup.ml-embedded
+  .ml-form-embedContainer
+  .ml-form-embedWrapper
+  .ml-form-embedBody
+  .ml-form-checkboxRow
+  .label-description::before {
   border-color: var(--ink-soft) !important;
   background-color: var(--card) !important;
 }
 
-#newsletter-signup.ml-embedded .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow input[type="checkbox"]:checked ~ .label-description::before {
+#newsletter-signup.ml-embedded
+  .ml-form-embedContainer
+  .ml-form-embedWrapper
+  .ml-form-embedBody
+  .ml-form-checkboxRow
+  input[type="checkbox"]:checked
+  ~ .label-description::before {
   border-color: var(--signal) !important;
   background-color: var(--signal) !important;
 }
 
-#newsletter-signup.ml-embedded .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow input[type="checkbox"]:focus-visible ~ .label-description::before {
+#newsletter-signup.ml-embedded
+  .ml-form-embedContainer
+  .ml-form-embedWrapper
+  .ml-form-embedBody
+  .ml-form-checkboxRow
+  input[type="checkbox"]:focus-visible
+  ~ .label-description::before {
   outline: 2px solid var(--signal) !important;
   outline-offset: 2px !important;
 }
 
-#newsletter-signup.ml-embedded .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow.ml-error .label-description,
-#newsletter-signup.ml-embedded .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow.ml-error .label-description p,
-#newsletter-signup.ml-embedded .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow.ml-error .label-description p::first-letter,
-#newsletter-signup.ml-embedded .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow.ml-error .label-description a {
+#newsletter-signup.ml-embedded
+  .ml-form-embedContainer
+  .ml-form-embedWrapper
+  .ml-form-embedBody
+  .ml-form-checkboxRow.ml-error
+  .label-description,
+#newsletter-signup.ml-embedded
+  .ml-form-embedContainer
+  .ml-form-embedWrapper
+  .ml-form-embedBody
+  .ml-form-checkboxRow.ml-error
+  .label-description
+  p,
+#newsletter-signup.ml-embedded
+  .ml-form-embedContainer
+  .ml-form-embedWrapper
+  .ml-form-embedBody
+  .ml-form-checkboxRow.ml-error
+  .label-description
+  p::first-letter,
+#newsletter-signup.ml-embedded
+  .ml-form-embedContainer
+  .ml-form-embedWrapper
+  .ml-form-embedBody
+  .ml-form-checkboxRow.ml-error
+  .label-description
+  a {
   color: var(--danger) !important;
 }
 
 /* MailerLite nadaje stylom formularza własne ID i wysoką specyficzność,
    dlatego nadpisujemy je przez ID kontenera z newsletter-signup.astro. */
-#newsletter-signup .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input.form-control {
+#newsletter-signup
+  .ml-form-embedContainer
+  .ml-form-embedWrapper
+  .ml-form-embedBody
+  .ml-form-fieldRow
+  input.form-control {
   min-height: 3rem !important;
   padding: 0 0.875rem !important;
   border: 1px solid var(--line) !important;
@@ -1067,18 +1152,38 @@ footer a:focus-visible {
   line-height: 1.5 !important;
 }
 
-#newsletter-signup .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input.form-control::placeholder {
+#newsletter-signup
+  .ml-form-embedContainer
+  .ml-form-embedWrapper
+  .ml-form-embedBody
+  .ml-form-fieldRow
+  input.form-control::placeholder {
   color: var(--ink-soft) !important;
 }
 
-#newsletter-signup .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input.form-control:focus-visible {
+#newsletter-signup
+  .ml-form-embedContainer
+  .ml-form-embedWrapper
+  .ml-form-embedBody
+  .ml-form-fieldRow
+  input.form-control:focus-visible {
   border-color: var(--signal) !important;
   outline: 2px solid var(--signal) !important;
   outline-offset: 2px;
 }
 
-#newsletter-signup .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button.primary,
-#newsletter-signup .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button.loading {
+#newsletter-signup
+  .ml-form-embedContainer
+  .ml-form-embedWrapper
+  .ml-form-embedBody
+  .ml-form-embedSubmit
+  button.primary,
+#newsletter-signup
+  .ml-form-embedContainer
+  .ml-form-embedWrapper
+  .ml-form-embedBody
+  .ml-form-embedSubmit
+  button.loading {
   min-height: 3rem !important;
   border: 0 !important;
   border-radius: 6px !important;
@@ -1090,11 +1195,21 @@ footer a:focus-visible {
   transition: background-color 0.2s ease !important;
 }
 
-#newsletter-signup .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button.primary:hover {
+#newsletter-signup
+  .ml-form-embedContainer
+  .ml-form-embedWrapper
+  .ml-form-embedBody
+  .ml-form-embedSubmit
+  button.primary:hover {
   background-color: color-mix(in oklch, var(--ink) 86%, transparent) !important;
 }
 
-#newsletter-signup .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button.primary:focus-visible {
+#newsletter-signup
+  .ml-form-embedContainer
+  .ml-form-embedWrapper
+  .ml-form-embedBody
+  .ml-form-embedSubmit
+  button.primary:focus-visible {
   outline: 2px solid var(--signal) !important;
   outline-offset: 2px;
 }
@@ -1168,8 +1283,23 @@ footer a:focus-visible {
     position: absolute;
     inset-block: 0;
     right: 0;
-    width: 1rem;
-    background: linear-gradient(to left, var(--paper), transparent);
+    width: 2.5rem;
+    background: linear-gradient(
+      to left,
+      var(--paper) 0%,
+      color-mix(in oklch, var(--paper) 75%, transparent) 45%,
+      transparent 100%
+    );
+  }
+
+  [data-section-nav] ul {
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 1rem;
+    padding-right: 1.25rem;
+  }
+
+  [data-section-nav] li {
+    scroll-snap-align: start;
   }
 }
 

@@ -17,7 +17,8 @@ interface Props {
 const { entry, image, variant = "grid", priority = false } = Astro.props
 const category = wiedzaCategoryLabel(entry.data.category)
 const readingTime = getReadingTime(entry.body)
-const teaser = entry.data.teaser ?? entry.data.description
+const teaser =
+  entry.data.cardDescription ?? entry.data.teaser ?? entry.data.description
 const publishedAt = entry.data.publishedAt
   ? formatDate(entry.data.publishedAt)
   : null

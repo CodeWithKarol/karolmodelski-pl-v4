@@ -7,13 +7,14 @@ import portrait from "@/assets/images/karol-modelski-portrait.webp"
 
 /** Spis treści strony głównej — edytorskie folio i kotwice nawigacji. */
 const index = [
-  { n: "01", label: "O mnie", href: "#o-mnie" },
-  { n: "02", label: "Co buduję", href: "#co-buduje" },
-  { n: "03", label: "Tematy", href: "#tematy" },
-  { n: "04", label: "Zapowiedzi", href: "#zapowiedzi" },
-  { n: "05", label: "Dziennik", href: "#newsletter" },
-  { n: "06", label: "Wiedza", href: "#wiedza" },
-  { n: "07", label: "Kontakt", href: "#kontakt" },
+  { n: "01", label: "Co buduję", href: "#co-buduje" },
+  { n: "02", label: "O mnie", href: "#o-mnie" },
+  { n: "03", label: "Dziennik", href: "#newsletter" },
+  { n: "04", label: "Co jeszcze", href: "#co-jeszcze-rozwijam" },
+  { n: "05", label: "Tematy", href: "#tematy" },
+  { n: "06", label: "Zapowiedzi", href: "#zapowiedzi" },
+  { n: "07", label: "Wiedza", href: "#wiedza" },
+  { n: "08", label: "Kontakt", href: "#kontakt" },
 ]
 ---
 
@@ -50,11 +51,18 @@ const index = [
       </span>
     </h1>
 
-    <p class="copy hero__copy hero__rise mt-6" style="--d:140ms">
-      Wspólnie z zespołem rozwijam TAU Technologies. Pokazuję kulisy budowania
-      firmy — od pozyskiwania klientów i tworzenia produktów po decyzje
-      biznesowe, eksperymenty i lekcje z popełnianych błędów.
-    </p>
+    <div class="hero__copy hero__rise mt-6" style="--d:140ms">
+      <p class="copy">
+        Wspólnie z zespołem rozwijam TAU Technologies, pomagając przedsiębiorcom
+        tworzyć aplikacje i usprawniać pracę ich firm.
+      </p>
+      <p class="copy mt-3">
+        Pokazuję, jak budujemy tę firmę, jakie decyzje podejmuję i czego uczę
+        się o biznesie, produktach i współpracy z klientami. Jeśli sam rozwijasz
+        firmę lub myślisz o własnym produkcie cyfrowym, możesz porównać te
+        doświadczenia ze swoimi.
+      </p>
+    </div>
 
     <div class="hero__actions hero__rise" style="--d:190ms">
       <a
@@ -68,7 +76,7 @@ const index = [
         <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
       </a>
       <a
-        href="/przedsiewziecia/#tau-technologies"
+        href="/przedsiewziecia/tau-technologies/"
         class={cn(
           buttonVariants({ variant: "outline", size: "lg" }),
           "h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
@@ -100,7 +108,7 @@ const index = [
       </ol>
     </nav>
 
-    <a href="#o-mnie" class="hero__scroll" aria-label="Przewiń do treści">
+    <a href="#co-buduje" class="hero__scroll" aria-label="Przewiń do treści">
       <span>Przewiń</span>
       <ArrowDown className="size-4" aria-hidden="true" />
     </a>

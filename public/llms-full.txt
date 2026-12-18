@@ -4,7 +4,7 @@
 
 ## Kim jestem
 
-Karol Modelski — przedsiębiorca technologiczny. Buduję firmę technologiczną i dzielę się tym, czego uczę się po drodze. Wspólnie z zespołem rozwijam TAU Technologies. Pokazuję kulisy budowania firmy — od pozyskiwania klientów i tworzenia produktów po decyzje biznesowe, eksperymenty i lekcje z popełnianych błędów.
+Karol Modelski — przedsiębiorca technologiczny. Buduję firmę technologiczną i dzielę się tym, czego uczę się po drodze. Wspólnie z zespołem rozwijam TAU Technologies, pomagając przedsiębiorcom tworzyć aplikacje i usprawniać pracę ich firm. Pokazuję, jak budujemy tę firmę, jakie decyzje podejmuję i czego uczę się o biznesie, produktach i współpracy z klientami.
 
 - Strona: https://www.karolmodelski.pl
 - E-mail: kontakt@karolmodelski.pl
@@ -21,33 +21,66 @@ Karol Modelski — przedsiębiorca technologiczny. Buduję firmę technologiczn�
 
 Karol Modelski · Przedsiębiorca technologiczny
 
-Wspólnie z zespołem rozwijam TAU Technologies. Pokazuję kulisy budowania firmy — od pozyskiwania klientów i tworzenia produktów po decyzje biznesowe, eksperymenty i lekcje z popełnianych błędów.
+Wspólnie z zespołem rozwijam TAU Technologies, pomagając przedsiębiorcom tworzyć aplikacje i usprawniać pracę ich firm.
 
-**Wezwania do działania:** Dołącz do Dziennika Foundera → https://www.karolmodelski.pl/newsletter/ · Poznaj TAU Technologies → https://www.karolmodelski.pl/przedsiewziecia/#tau-technologies
+Pokazuję, jak budujemy tę firmę, jakie decyzje podejmuję i czego uczę się o biznesie, produktach i współpracy z klientami. Jeśli sam rozwijasz firmę lub myślisz o własnym produkcie cyfrowym, możesz porównać te doświadczenia ze swoimi.
+
+**Wezwania do działania:** Dołącz do Dziennika Foundera → https://www.karolmodelski.pl/newsletter/ · Poznaj TAU Technologies → https://www.karolmodelski.pl/przedsiewziecia/tau-technologies/
 
 ---
 
-## 01 · O mnie (#o-mnie)
+## 01 · Co buduję — TAU Technologies (#co-buduje)
+
+### TAU Technologies
+
+**Chcę budować firmę, z którą przedsiębiorcy nie będą musieli samodzielnie organizować realizacji technicznej.**
+
+W TAU pomagamy firmom w dwóch sytuacjach:
+
+- **Chcesz stworzyć aplikację dla klientów?** Pomagamy ustalić, co powinna umożliwiać pierwsza wersja, zaprojektować ją i zbudować w uzgodnionym zakresie.
+- **Chcesz usprawnić pracę zespołu?** Gdy dane są w kilku narzędziach, a pracownicy przepisują je ręcznie, pomagamy zrozumieć problem i wybrać rozwiązanie: zmianę procesu, system lub automatyzację.
+
+Ja zajmuję się ofertą, relacjami z klientami i organizacją współpracy. W zespole łączymy te zadania z projektowaniem i tworzeniem oprogramowania. Klient wnosi wiedzę o swoim biznesie, a my uzgadniamy z nim zakres i zajmujemy się realizacją techniczną.
+
+**Wezwanie do działania:** Poznaj TAU Technologies → https://www.karolmodelski.pl/przedsiewziecia/tau-technologies/
+
+#### Dwa przykłady doświadczeń zespołu
+
+**Numerabble.** Członkowie obecnego zespołu TAU jeszcze przed powstaniem studia stworzyli grywalną wersję przeglądarkową gry planszowej, z automatycznym sprawdzaniem reguł i przeciwnikiem komputerowym.
+
+**SpaStock.** Platforma B2B stworzona przez członków zespołu łączy dostępność towarów z rezerwacjami, ofertami i zamówieniami.
+
+**Wezwania do działania:** Zobacz historię Numerabble → https://www.karolmodelski.pl/przedsiewziecia/tau-technologies/#numerabble · Zobacz historię SpaStock → https://www.karolmodelski.pl/przedsiewziecia/tau-technologies/#spastock
+
+---
+
+## 02 · O mnie (#o-mnie)
 
 ### Od pisania kodu do budowania biznesu.
 
-Przez lata rozwijałem się jako programista. Z czasem coraz więcej zadań wykonywałem z przyzwyczajenia, a kolejne projekty zaczęły przypominać poprzednie. Zrozumiałem też, że sprzedając swój czas, prędzej czy później natrafię na ograniczenie: doba ma tylko 24 godziny.
+Przez lata rozwijałem się jako programista. W pewnym momencie zauważyłem, że kolejne projekty zaczynają wyglądać podobnie, a niektóre zadania wykonuję niemal z zamkniętymi oczami. Zamiast kolejnej technologii zacząłem szukać odpowiedzi na inne pytanie: jak zbudować coś, co nie będzie opierało się wyłącznie na moim czasie pracy?
 
-Zacząłem szukać sposobu na wykorzystanie doświadczenia technicznego w budowaniu własnego biznesu. Dzisiaj rozwijam TAU Technologies i uczę się, jak łączyć technologię, produkt, marketing i sprzedaż.
+To pytanie zaprowadziło mnie do książek o biznesie, marketingu i sprzedaży, a później do budowania TAU Technologies. Korzystam z tego, czego nauczyło mnie programowanie, a jednocześnie poznaję zupełnie inne wyzwania: pozyskiwanie klientów, projektowanie oferty i organizację pracy zespołu.
 
 **Wezwanie do działania:** Poznaj moją historię → https://www.karolmodelski.pl/o-mnie/
 
 ---
 
-## 02 · Co buduję (#co-buduje)
+## 03 · Dziennik Foundera (#newsletter)
 
-### TAU Technologies — moje główne przedsięwzięcie
+### Historie biznesowe, których zakończenia jeszcze nie znam.
 
-Wspólnie z zespołem rozwijam firmę technologiczną, która pomaga przedsiębiorcom tworzyć aplikacje dla klientów oraz usprawniać pracę zespołów za pomocą systemów i automatyzacji.
+Większość historii o budowaniu firm poznajemy po fakcie. Ja chcę opowiadać o decyzjach w chwili, gdy ich wynik jest jeszcze nieznany.
 
-W TAU odpowiadam za rozwój biznesu, ofertę, relacje z klientami i organizację współpracy. Chcę zbudować firmę, która nie opiera się wyłącznie na sprzedaży mojego czasu.
+W Dzienniku Foundera dzielę się tym, co dzieje się w TAU, jakie pytania stawiam sobie jako przedsiębiorca i co odkrywam podczas własnych eksperymentów. Jeśli rozwijasz własną firmę lub myślisz o stworzeniu produktu, możesz porównać moje decyzje ze swoimi, poznać pytania, które warto rozważyć, i zobaczyć, jak sprawdzam pomysły w praktyce.
 
-**Wezwanie do działania:** Poznaj TAU Technologies → https://www.karolmodelski.pl/przedsiewziecia/#tau-technologies
+Na początek otrzymasz pięć wiadomości z moją historią. Potem planuję jedno regularne wydanie tygodniowo, zwykle w piątek. Każde wydanie to jedna historia, decyzja lub eksperyment oraz pytanie, które możesz odnieść do swojego biznesu.
+
+**Wezwanie do działania:** Dołącz do Dziennika Foundera → https://www.karolmodelski.pl/newsletter/
+
+---
+
+## 04 · Co jeszcze rozwijam (#co-jeszcze-rozwijam)
 
 ### Growth Lab — eksperymenty we własnym biznesie
 
@@ -63,18 +96,18 @@ Szukam problemów, które warto rozwiązać za pomocą technologii. Analizuję p
 
 ---
 
-## 03 · Czego możesz się tutaj spodziewać? (#tematy)
+## 05 · Czego możesz się tutaj spodziewać? (#tematy)
 
-- **Budowanie firmy:** decyzje dotyczące modelu biznesowego, oferty, współpracy zespołu i organizacji pracy.
-- **Produkty cyfrowe:** jak zdecydować, co warto stworzyć, dla kogo i od czego zacząć.
-- **Marketing i sprzedaż:** jak docierać do klientów, rozumieć ich potrzeby i sprawdzać, czy wydatki przekładają się na biznes.
-- **Technologia i automatyzacja:** kiedy narzędzia pomagają rozwiązać problem, a kiedy jedynie komplikują proces.
+- **Budowanie firmy:** jak ustalamy ofertę TAU, dzielimy odpowiedzialność i próbujemy zorganizować pracę zespołu.
+- **Produkty cyfrowe:** jakie pytania zadaję, zanim zdecyduję, co warto stworzyć i dla kogo.
+- **Marketing i sprzedaż:** jak próbuję docierać do klientów, czego dowiaduję się w rozmowach i jak mierzę efekty własnych działań.
+- **Technologia i automatyzacja:** co usprawniam we własnej firmie, z czego rezygnuję i dlaczego.
 
-Nie opieram się wyłącznie na teorii. Pokazuję, jak próbuję stosować wiedzę w praktyce, co już wiem, a czego jeszcze nie potrafię rozstrzygnąć.
+Wracam do książek i konkretnych koncepcji, gdy pojawia się pytanie w praktyce. Nie wszystko, o czym czytam, zdążyłem sprawdzić. Chcę pokazywać również te różnice.
 
 ---
 
-## 04 · Co pojawi się w najbliższym czasie? (#zapowiedzi)
+## 06 · Co pojawi się w najbliższym czasie? (#zapowiedzi)
 
 Zobacz, nad czym pracuję i o czym będę pisał w kolejnych tygodniach.
 
@@ -94,37 +127,23 @@ O tym, dlaczego liczba zgłoszeń nie wystarcza do oceny skuteczności marketing
 
 **Jak określić minimalny zakres MVP?**
 
-Jak podejść do wyboru funkcji pierwszej wersji aplikacji, zanim zainwestujemy w jej realizację.
+Pytania, które rozważam przy ustalaniu zakresu pierwszej wersji produktu — zanim zapadnie decyzja o realizacji.
 
 **Wezwanie do działania:** Nie przegap kolejnych publikacji — Dołącz do Dziennika Foundera → https://www.karolmodelski.pl/newsletter/
 
 ---
 
-## 05 · Dziennik Foundera (#newsletter)
-
-### Historie biznesowe, których zakończenia jeszcze nie znam.
-
-Większość historii o budowaniu firm poznajemy po fakcie. Ja chcę opowiadać o decyzjach w chwili, gdy ich wynik jest jeszcze nieznany.
-
-W Dzienniku Foundera dzielę się tym, co dzieje się w TAU, jakie pytania stawiam sobie jako przedsiębiorca i co odkrywam podczas własnych eksperymentów. Jeśli rozwijasz własną firmę lub myślisz o stworzeniu produktu, być może część tych historii pomoże Ci spojrzeć na własne decyzje z innej perspektywy.
-
-Na początek otrzymasz pięć wiadomości z moją historią. Potem planuję regularne wydania w piątki.
-
-**Wezwanie do działania:** Dołącz do Dziennika Foundera → https://www.karolmodelski.pl/newsletter/
-
----
-
-## 06 · Biblioteka wiedzy (#wiedza)
+## 07 · Biblioteka wiedzy (#wiedza)
 
 ### Od wiedzy do działania.
 
-Artykuły o tworzeniu produktów, marketingu, sprzedaży, technologii i przedsiębiorczości. Wyjaśniam koncepcje, do których wracam, oraz pokazuję, jak odnoszę je do własnych doświadczeń.
+Czytam o produktach cyfrowych, marketingu, sprzedaży i budowaniu biznesu. W artykułach porządkuję koncepcje, do których wracam przy konkretnych decyzjach, oraz dzielę się własnymi pytaniami i obserwacjami.
 
 **Wezwanie do działania:** Przeglądaj bibliotekę → https://www.karolmodelski.pl/wiedza/
 
 ---
 
-## 07 · Kontakt (#kontakt)
+## 08 · Kontakt (#kontakt)
 
 ### Porozmawiajmy o tym, co budujesz.
 
@@ -132,6 +151,8 @@ Jeśli rozwijasz własne przedsięwzięcie i chcesz wymienić się doświadczeni
 
 **Wezwanie do działania:** Napisz do mnie → https://www.karolmodelski.pl/kontakt/
 
-Szukasz zespołu do stworzenia aplikacji, systemu lub automatyzacji? Poznaj TAU Technologies → https://www.karolmodelski.pl/przedsiewziecia/#tau-technologies
+Chcesz stworzyć aplikację dla klientów albo usprawnić konkretny proces w firmie? Opowiedz zespołowi TAU, nad czym pracujesz — nie musisz mieć gotowej specyfikacji technicznej.
+
+**Wezwanie do działania:** Opowiedz nam o swoim projekcie → https://www.karolmodelski.pl/kontakt/#napisz
 
 Napisz bezpośrednio: e-mail kontakt@karolmodelski.pl · WhatsApp +48 664 598 563.

@@ -62,7 +62,7 @@ export const homeUpcoming: PreviewItem[] = [
     format: "Wiedza",
     title: "Jak określić minimalny zakres MVP?",
     summary:
-      "Jak podejść do wyboru funkcji pierwszej wersji aplikacji, zanim zainwestujemy w jej realizację.",
+      "Pytania, które rozważam przy ustalaniu zakresu pierwszej wersji produktu — zanim zapadnie decyzja o realizacji.",
   },
 ]
 
@@ -107,7 +107,8 @@ export const wiedzaUpcoming: PreviewItem[] = [
     date: "2027-01-04",
     format: "Wiedza",
     title: "Jak określić minimalny zakres MVP?",
-    summary: "Jak wybrać funkcje niezbędne do sprawdzenia pomysłu.",
+    summary:
+      "O pytaniach, które zadaję sobie i klientom, gdy rozważamy zakres pierwszej wersji.",
   },
   {
     statusLabel: "Planowana publikacja",

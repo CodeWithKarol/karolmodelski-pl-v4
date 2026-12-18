@@ -1,8 +1,9 @@
 ---
-title: "Skill Stacking – od programisty do przedsiębiorcy technologicznego"
-metaTitle: "Skill Stacking – jak łączyć kompetencje w biznesie | Karol Modelski"
+title: "Skill Stacking — od programisty do przedsiębiorcy technologicznego"
+metaTitle: "Skill Stacking — jak łączyć kompetencje w biznesie | Karol Modelski"
 description: "Czym jest Skill Stacking? Moja droga od Angulara do przedsiębiorczości i łączenia technologii, myślenia produktowego, marketingu i sprzedaży w TAU Technologies."
 teaser: "Przez lata rozwijałem przede wszystkim kompetencje techniczne. Budowanie biznesu pokazało mi, że potrzebuję innych umiejętności – i że liczy się sposób, w jaki je łączę."
+cardDescription: "Dlaczego doświadczenie techniczne to dobry fundament, ale nie wystarcza do budowania biznesu? Opisuję własną mapę kompetencji, powody, dla których zacząłem rozwijać umiejętności marketingowe i sprzedażowe, oraz przykład ich wykorzystania w TAU."
 lead: "Przez lata rozwijałem przede wszystkim kompetencje techniczne. Budowanie biznesu pokazało mi, że potrzebuję innych umiejętności – i że liczy się sposób, w jaki je łączę."
 category: "skill-stacking"
 order: 1
@@ -28,7 +29,9 @@ sources:
 
 Umiejętność stworzenia aplikacji nie odpowiada jeszcze na pytanie, czy warto ją stworzyć.
 
-Przez lata rozwijałem się jako frontend developer specjalizujący się w Angularze. Z czasem coraz więcej zadań potrafiłem wykonywać niemal z zamkniętymi oczami. To, co kiedyś było wyzwaniem, stawało się codziennością. Ta powtarzalność zaczęła mnie nudzić.
+Przez lata rozwijałem się jako frontend developer specjalizujący się w Angularze.
+
+Z czasem coraz więcej zadań potrafiłem wykonywać niemal z zamkniętymi oczami. To, co kiedyś było wyzwaniem, stawało się codziennością. Ta powtarzalność zaczęła mnie nudzić.
 
 Jednocześnie dostrzegłem ograniczenie mojego modelu zarabiania. Sprzedając własny czas, mogłem podnosić stawkę, ale doba nadal miała tylko 24 godziny. Zacząłem szukać sposobu na wykorzystanie mojego doświadczenia do budowania czegoś własnego.
 
@@ -40,11 +43,15 @@ Właśnie w tym kontekście interesuje mnie Skill Stacking.
 
 Skill Stacking, czyli świadome łączenie kompetencji, polega na rozwijaniu umiejętności, które wzajemnie się uzupełniają i pozwalają wykorzystać dotychczasowe doświadczenie w nowych sytuacjach.
 
-Wyobraź sobie programistę, który potrafi zbudować aplikację. Wiedza o produkcie pomaga mu zrozumieć, jakie funkcje mają znaczenie dla użytkowników. Znajomość marketingu pozwala zastanowić się, jak dotrzeć do odbiorców, a umiejętności sprzedażowe – jak rozmawiać z nimi o wartości rozwiązania.
+Wyobraź sobie programistę, który potrafi zbudować aplikację. Wiedza o produkcie pomaga mu zrozumieć, jakie funkcje mają znaczenie dla użytkowników.
+
+Znajomość marketingu pozwala zastanowić się, jak dotrzeć do odbiorców, a umiejętności sprzedażowe – jak rozmawiać z nimi o wartości rozwiązania.
 
 Nie chodzi o zastąpienie specjalizacji powierzchowną wiedzą z wielu dziedzin. Chodzi o to, aby kolejne kompetencje wzmacniały solidny fundament.
 
-Pokrewną ideę przedstawił ekonomista Edward P. Lazear w pracy [Entrepreneurship](https://www.nber.org/papers/w9109) z 2002 roku. Analizował związek zróżnicowanych umiejętności i doświadczenia w różnych rolach z wyborem przedsiębiorczości. Nie jest to dowód, że szeroki zestaw kompetencji gwarantuje sukces biznesowy. Dla mnie jest to interesujący punkt odniesienia do własnej drogi.
+Pokrewną ideę przedstawił ekonomista Edward P. Lazear w pracy [Entrepreneurship](https://www.nber.org/papers/w9109) z 2002 roku. Analizował związek zróżnicowanych umiejętności i doświadczenia w różnych rolach z wyborem przedsiębiorczości.
+
+Nie jest to dowód, że szeroki zestaw kompetencji gwarantuje sukces biznesowy. Dla mnie jest to interesujący punkt odniesienia do własnej drogi.
 
 ## Dlaczego zacząłem wychodzić poza technologię?
 
@@ -64,14 +71,14 @@ To był dla mnie praktyczny powód, żeby zacząć rozwijać kompetencje marketi
 
 Dzisiaj patrzę na swój rozwój jako na kilka uzupełniających się obszarów. Nie wszystkie opanowałem w takim samym stopniu.
 
-| Kompetencja | Pytanie, na które pomaga mi odpowiedzieć |
-| --- | --- |
-| Inżynieria oprogramowania | Jakie są możliwości i ograniczenia techniczne? |
-| Myślenie produktowe | Jaki problem warto rozwiązać? |
-| UX i projektowanie | Jak użytkownik będzie korzystać z rozwiązania? |
-| Marketing i analityka | Jak dotrzeć do właściwych odbiorców i ocenić efekty? |
-| Sprzedaż | Jak zrozumieć potrzebę klienta i zaproponować odpowiednią współpracę? |
-| Przedsiębiorczość | Jak połączyć te działania w biznes, który ma sens ekonomiczny? |
+| Kompetencja               | Pytanie, na które pomaga mi odpowiedzieć                              |
+| ------------------------- | --------------------------------------------------------------------- |
+| Inżynieria oprogramowania | Jakie są możliwości i ograniczenia techniczne?                        |
+| Myślenie produktowe       | Jaki problem warto rozwiązać?                                         |
+| UX i projektowanie        | Jak użytkownik będzie korzystać z rozwiązania?                        |
+| Marketing i analityka     | Jak dotrzeć do właściwych odbiorców i ocenić efekty?                  |
+| Sprzedaż                  | Jak zrozumieć potrzebę klienta i zaproponować odpowiednią współpracę? |
+| Przedsiębiorczość         | Jak połączyć te działania w biznes, który ma sens ekonomiczny?        |
 
 Inżynieria jest moim fundamentem. W pozostałych obszarach nadal rozwijam wiedzę i sprawdzam ją w praktyce. Ta mapa nie jest rankingiem moich umiejętności ani listą certyfikatów. Pokazuje, dlaczego te kompetencje są mi potrzebne.
 
@@ -82,7 +89,7 @@ Inżynieria jest moim fundamentem. W pozostałych obszarach nadal rozwijam wiedz
 
 ## TAU Technologies – miejsce, w którym łączę kompetencje
 
-Wspólnie z zespołem rozwijam TAU Technologies — firmę technologiczną, która pomaga przedsiębiorcom tworzyć aplikacje dla klientów oraz usprawniać pracę zespołów za pomocą systemów i automatyzacji.
+Wspólnie z zespołem rozwijam TAU Technologies — firmę technologiczną, która pomaga przedsiębiorcom tworzyć aplikacje dla klientów oraz usprawniać pracę firm za pomocą systemów i automatyzacji.
 
 W mojej roli coraz ważniejsze są rozmowy z klientami, rozwijanie oferty, komunikacja marketingowa i organizowanie procesu współpracy. Za techniczną realizację projektów odpowiada zespół.
 
@@ -129,7 +136,9 @@ Pomagają mi w tym cztery pytania:
 3. Czego mi brakuje, żeby zrobić kolejny krok?
 4. W jakim rzeczywistym zadaniu mogę sprawdzić nową umiejętność?
 
-W moim przypadku problem pozyskiwania klientów skierował uwagę na marketing i sprzedaż. Nie traktuję tych pytań jako uniwersalnej recepty na karierę. Mogą jednak być przydatnym punktem wyjścia również dla kogoś, kto zastanawia się, w którą stronę rozwijać swoje kompetencje.
+W moim przypadku problem pozyskiwania klientów skierował uwagę na marketing i sprzedaż.
+
+Nie traktuję tych pytań jako uniwersalnej recepty na karierę. Mogą jednak być przydatnym punktem wyjścia również dla kogoś, kto zastanawia się, w którą stronę rozwijać swoje kompetencje.
 
 ## Łączenie kompetencji nie oznacza robienia wszystkiego samemu
 

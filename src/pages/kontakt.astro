@@ -124,8 +124,9 @@ const breadcrumbSchema = {
               Porozmawiajmy.
             </h1>
             <p class="lede k-rise mt-7 max-w-[46ch]" style="--d:140ms">
-              Rozwijasz firmę, pracujesz nad własnym produktem lub chcesz
-              porozmawiać o współpracy? Chętnie Cię poznam.
+              Rozwijasz własną firmę, pracujesz nad produktem albo masz podobne
+              doświadczenia? Chętnie o nich usłyszę. Jeśli potrzebujesz partnera
+              technologicznego, poniżej znajdziesz też kontakt do TAU.
             </p>
 
             <div
@@ -206,10 +207,23 @@ const breadcrumbSchema = {
             <h2 class="display-2 mt-6">
               Szukasz partnera do stworzenia aplikacji lub systemu?
             </h2>
-            <p class="copy mt-6 max-w-xl">
-              W TAU Technologies tworzymy aplikacje dla klientów oraz systemy i
-              automatyzacje usprawniające pracę firm.
-            </p>
+            <div class="mt-6 max-w-xl space-y-4">
+              <p class="copy">
+                W TAU Technologies pomagamy przedsiębiorcom stworzyć aplikację
+                dla klientów lub usprawnić pracę firmy za pomocą systemu czy
+                automatyzacji.
+              </p>
+              <p class="copy">
+                Nie musisz mieć gotowej specyfikacji ani wiedzieć, jakiej
+                technologii potrzebujesz. Opisz, co chcesz osiągnąć lub co dziś
+                nie działa tak, jak powinno. Chętnie dowiem się, co już masz,
+                dla kogo jest rozwiązanie i na jakim etapie jesteś.
+              </p>
+              <p class="copy">
+                W rozmowie ustalimy, czy TAU może pomóc oraz co warto zrobić
+                dalej. Nie musisz z góry wybierać Blueprint, Build ani Evolve.
+              </p>
+            </div>
           </div>
 
           <div class="lg:col-span-4 lg:col-start-9 lg:self-end">
@@ -223,6 +237,10 @@ const breadcrumbSchema = {
               Opowiedz nam o swoim projekcie
               <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
             </a>
+            <p class="copy mt-4 max-w-xs text-sm">
+              Wystarczy krótki opis Twojego pomysłu lub problemu. Nie musisz
+              mieć gotowej specyfikacji.
+            </p>
           </div>
         </div>
       </div>
@@ -255,6 +273,19 @@ const breadcrumbSchema = {
               </a>
               .
             </p>
+
+            <a
+              href="https://www.linkedin.com/in/karol-modelski/"
+              rel="me noopener"
+              target="_blank"
+              class="group mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
+            >
+              <span class="u-sweep">LinkedIn</span>
+              <ArrowUpRight
+                className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </a>
           </div>
 
           <div class="lg:col-span-6 lg:col-start-7 lg:row-start-2">
@@ -327,42 +358,6 @@ const breadcrumbSchema = {
             >
               Wyślij wiadomość
               <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="force-dark on-ink border-t border-line bg-ink py-14 text-paper sm:py-16">
-      <div class="shell">
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
-          <div class="lg:col-span-7">
-            <p class="eyebrow">04 · Kontakt</p>
-            <h2 class="display-2 mt-6">Pozostańmy w kontakcie</h2>
-          </div>
-
-          <div class="flex flex-col gap-3 sm:flex-row sm:items-center lg:col-span-5 lg:col-start-8 lg:justify-end">
-            <a
-              href="mailto:kontakt@karolmodelski.pl"
-              class={cn(
-                buttonVariants({ size: "lg" }),
-                "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] bg-paper px-6 py-3 text-center text-base text-balance whitespace-normal text-ink hover:bg-paper/85 sm:w-auto"
-              )}
-            >
-              <Mail className="size-4" aria-hidden="true" />
-              Napisz e-mail
-            </a>
-            <a
-              href="https://www.linkedin.com/in/karol-modelski/"
-              rel="me noopener"
-              target="_blank"
-              class="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[6px] border border-paper/25 px-6 text-base font-medium text-paper transition-colors hover:border-paper/50 sm:w-auto"
-            >
-              <span class="u-sweep">LinkedIn</span>
-              <ArrowUpRight
-                className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
             </a>
           </div>
         </div>

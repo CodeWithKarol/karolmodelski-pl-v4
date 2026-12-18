@@ -1,0 +1,690 @@
+---
+import Layout from "@/layouts/main.astro"
+import SiteHeader from "@/components/site-header.astro"
+import CompactFooter from "@/components/compact-footer.astro"
+import Illustration from "@/components/illustration.astro"
+import IllustrationPlate from "@/components/illustration-plate.astro"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+import { ArrowRight } from "lucide-react"
+
+const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
+const pageURL = new URL(
+  "/przedsiewziecia/tau-technologies/",
+  siteURL
+).toString()
+const venturesURL = new URL("/przedsiewziecia/", siteURL).toString()
+const siteRoot = new URL("/", siteURL).toString()
+
+const metaTitle = "TAU Technologies — firma, którą rozwijam | Karol Modelski"
+const metaDescription =
+  "Dlaczego budujemy TAU Technologies? Poznaj filozofię, zespół, moją rolę i podejście do tworzenia aplikacji, systemów oraz automatyzacji."
+
+const navItems = [
+  { href: "#tau-dlaczego", label: "Dlaczego" },
+  { href: "#tau-filozofia", label: "Filozofia" },
+  { href: "#tau-kierunki", label: "Kierunki" },
+  { href: "#zespol-tau", label: "Zespół" },
+  { href: "#jak-pracujemy", label: "Jak pracujemy" },
+  { href: "#tau-przyklady", label: "Przykłady" },
+  { href: "#tau-rola", label: "Moja rola" },
+]
+
+const team = [
+  {
+    name: "Karol — strategia biznesowa i produktowa, kontakt z klientem, koordynacja.",
+    description:
+      "Pomagam zrozumieć cel i przełożyć go na uzgodnioną współpracę.",
+  },
+  {
+    name: "Gosia — projektowanie produktu, UX/UI i inżynieria.",
+    description: "Łączy perspektywę użytkownika z realizacją techniczną.",
+  },
+  {
+    name: "Mariusz — architektura i inżynieria oprogramowania.",
+    description:
+      "Odpowiada za techniczną stronę tworzenia rozwiązań zgodnie z uzgodnionym zakresem.",
+  },
+]
+
+const stages = [
+  {
+    number: "01",
+    name: "TAU Blueprint — gdy jeszcze ustalasz, co zbudować.",
+    description: [
+      "Otrzymujesz uzgodniony zakres pierwszej wersji, plan realizacji i klikalną makietę pokazującą jeden uzgodniony sposób korzystania z rozwiązania.",
+      "Możesz zobaczyć, jak użytkownik przejdzie przez najważniejszą część aplikacji, i podjąć bardziej świadomą decyzję o realizacji.",
+    ],
+    linkLabel: "Zobacz, co obejmuje Blueprint",
+    href: "#jak-pracujemy",
+  },
+  {
+    number: "02",
+    name: "TAU Build — gdy chcesz uruchomić działające rozwiązanie.",
+    description: [
+      "Ustalamy zakres i tworzymy pierwszą przetestowaną wersję aplikacji lub systemu, gotową do udostępnienia w uzgodniony sposób.",
+      "Dzięki temu możesz zacząć obserwować rzeczywiste korzystanie z produktu lub pracę procesu.",
+    ],
+    linkLabel: "Zobacz, co obejmuje Build",
+    href: "#jak-pracujemy",
+  },
+  {
+    number: "03",
+    name: "TAU Evolve — gdy aplikacja lub system już działa.",
+    description: [
+      "Jeśli potrzebujesz nowej funkcji, zmiany istniejącego procesu albo dalszego rozwoju, uzgadniamy konkretne prace. Możesz zamówić jednorazowe usprawnienie lub dalszą współpracę.",
+    ],
+    linkLabel: "Zobacz, co obejmuje Evolve",
+    href: "#jak-pracujemy",
+  },
+]
+
+const breadcrumbSchema = {
+  "@type": "BreadcrumbList",
+  "@id": `${pageURL}#breadcrumb`,
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Strona główna",
+      item: siteRoot,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Przedsięwzięcia",
+      item: venturesURL,
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "TAU Technologies",
+      item: pageURL,
+    },
+  ],
+}
+---
+
+<Layout
+  title={metaTitle}
+  description={metaDescription}
+  jsonLd={[breadcrumbSchema]}
+>
+  <a
+    href="#main"
+    class="fixed top-4 left-4 z-50 -translate-y-24 rounded-lg bg-ink px-4 py-2 text-sm font-medium text-paper transition-transform focus:translate-y-0 focus:ring-2 focus:ring-signal focus:ring-offset-2 focus:outline-none motion-reduce:transition-none"
+  >
+    Przejdź do treści
+  </a>
+
+  <SiteHeader variant="page" current="tau-technologies" />
+
+  <main id="main">
+    {/* Hero — osobisty opis przedsięwzięcia i przejście do oferty TAU. */}
+    <section class="tau-hero relative overflow-hidden bg-paper">
+      <div
+        aria-hidden="true"
+        class="grain pointer-events-none absolute inset-0 -z-10 opacity-50"
+      ></div>
+
+      <div class="shell pt-6 pb-14 sm:pt-8 sm:pb-20">
+        <nav aria-label="Ścieżka nawigacji" class="border-b border-line pb-4">
+          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[12px] tracking-[0.14em] text-ink-soft uppercase">
+            <li>
+              <a
+                class="inline-flex min-h-11 items-center transition-colors hover:text-ink"
+                href="/"
+              >
+                Strona główna
+              </a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <a
+                class="inline-flex min-h-11 items-center transition-colors hover:text-ink"
+                href="/przedsiewziecia/"
+              >
+                Przedsięwzięcia
+              </a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-ink">
+              TAU Technologies
+            </li>
+          </ol>
+        </nav>
+
+        <div class="mt-10 grid grid-cols-1 items-start gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-7">
+            <p class="eyebrow t-rise" style="--d:0ms">
+              TAU Technologies
+            </p>
+            <h1 class="display-1 t-rise mt-6" style="--d:70ms">
+              TAU Technologies — firma technologiczna, którą buduję wspólnie z
+              zespołem.
+            </h1>
+            <p class="lede t-rise mt-7 max-w-[50ch]" style="--d:140ms">
+              Chcemy pomagać przedsiębiorcom zamieniać pomysły na aplikacje oraz
+              problemy w codziennej pracy na rozwiązania technologiczne. Klient
+              zna swój biznes, a my pomagamy mu przełożyć potrzeby na konkretny
+              projekt i zajmujemy się uzgodnioną realizacją.
+            </p>
+            <p class="copy t-rise mt-4 max-w-[54ch]" style="--d:180ms">
+              Na tej stronie opowiadam, dlaczego rozwijamy TAU, jak podchodzimy
+              do współpracy i jaką rolę pełnię w zespole.
+            </p>
+            <div
+              class="t-rise mt-9 flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center"
+              style="--d:220ms"
+            >
+              <a
+                href="/kontakt/#napisz"
+                class={cn(
+                  buttonVariants({ size: "lg" }),
+                  "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
+                )}
+              >
+                Opowiedz nam o swoim projekcie
+                <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
+              </a>
+              <a
+                href="#jak-pracujemy"
+                class="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
+              >
+                <span class="u-sweep">Zobacz, jak pracujemy</span>
+                <ArrowRight
+                  className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
+          </div>
+
+          <div class="t-rise lg:col-span-5" style="--d:140ms">
+            <IllustrationPlate caption="Partner technologiczny" index="Il. 02">
+              <Illustration name="02-product" class="w-full" />
+            </IllustrationPlate>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav
+      aria-label="Spis treści TAU Technologies"
+      data-section-nav
+      class="sticky top-16 z-30 border-y border-line bg-paper/95 backdrop-blur"
+    >
+      <div class="shell">
+        <ul class="flex items-center gap-x-6 overflow-x-auto text-sm text-ink-soft [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:overflow-visible">
+          {navItems.map(({ href, label }) => (
+            <li class="shrink-0">
+              <a
+                href={href}
+                class="inline-flex min-h-11 items-center whitespace-nowrap transition-colors hover:text-ink"
+              >
+                <span class="u-sweep">{label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+
+    {/* 01 · Dlaczego budujemy wspólną firmę? */}
+    <section
+      id="tau-dlaczego"
+      class="section-y scroll-mt-32 border-t border-line bg-paper"
+    >
+      <div class="shell">
+        <div class="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-10">
+          <div class="lg:col-span-4">
+            <p class="eyebrow">01 · Geneza</p>
+            <h2 class="display-2 mt-6">Dlaczego budujemy wspólną firmę?</h2>
+          </div>
+          <div class="space-y-4 lg:col-span-7 lg:col-start-6">
+            <p class="copy">
+              Zainteresowanie produktowaniem usług skłoniło mnie do szukania
+              innego sposobu pracy niż indywidualna sprzedaż czasu programisty.
+              Samo stworzenie oferty nie rozwiązywało jednak problemu: potrzebny
+              jest zespół, który potrafi zamienić ją w rzeczywiste działania.
+            </p>
+            <p class="copy">
+              Budując TAU, zastanawialiśmy się, czy skoncentrować się na nowych
+              produktach cyfrowych, czy na usprawnianiu tego, co już funkcjonuje
+              w firmach. Oba kierunki mają wspólny punkt wyjścia — zrozumienie,
+              komu i w czym ma pomóc rozwiązanie. Dlatego rozwijamy je w ramach
+              jednej marki.
+            </p>
+            <p class="copy">
+              W TAU chcę łączyć kompetencje różnych osób, a nie próbować samemu
+              robić wszystkiego. Zależy mi, aby współpraca z klientem nie
+              zaczynała się i nie kończyła na liście funkcji, ale pozwalała
+              podjąć kolejną świadomą decyzję biznesową.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 02 · Filozofia TAU */}
+    <section
+      id="tau-filozofia"
+      class="section-y scroll-mt-32 border-t border-line bg-surface-muted"
+    >
+      <div class="shell">
+        <div class="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-10">
+          <div class="lg:col-span-4">
+            <p class="eyebrow">02 · Filozofia</p>
+            <h2 class="display-2 mt-6">Co oznacza dla mnie filozofia TAU?</h2>
+          </div>
+          <div class="space-y-4 lg:col-span-7 lg:col-start-6">
+            <p class="copy">
+              Stworzenie własnego produktu cyfrowego nie powinno wymagać od
+              przedsiębiorcy zdobycia specjalistycznej wiedzy technologicznej.
+              Powinien móc rozmawiać z nami o potrzebach swoich klientów, o
+              swoim biznesie i o tym, co chce osiągnąć.
+            </p>
+            <p class="copy">
+              W TAU chcemy ograniczać ciężar organizacji i realizacji
+              technicznej po stronie klienta. Najpierw rozumiemy problem, potem
+              ustalamy, jaki etap współpracy ma sens. Nie każda potrzeba wymaga
+              nowej aplikacji. Czasem wystarczy połączyć narzędzia, które firma
+              już wykorzystuje.
+            </p>
+            <p class="copy">
+              Nazwa TAU nawiązuje do pełnego obrotu (2π). Dobrze oddaje to, jak
+              patrzymy na rozwój rozwiązań: zrozumienie problemu,
+              zaprojektowanie i stworzenie rozwiązania, a następnie jego
+              doskonalenie w miarę potrzeb. Nie oznacza to obowiązku
+              przechodzenia przez wszystkie etapy.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 03 · Dwa kierunki */}
+    <section
+      id="tau-kierunki"
+      class="section-y scroll-mt-32 border-t border-line bg-paper"
+    >
+      <div class="shell">
+        <p class="eyebrow">03 · Kierunki</p>
+        <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-10">
+          <article class="flex flex-col border border-line bg-card p-5 sm:p-7">
+            <h2 class="display-3">Aplikacje i produkty cyfrowe</h2>
+            <p class="copy mt-4 text-base leading-relaxed">
+              Chcesz dać klientom możliwość samodzielnego korzystania z Twojej
+              usługi lub produktu? Możesz zacząć od aplikacji edukacyjnej,
+              narzędzia do ćwiczeń lub kalkulatora pomagającego dobrać produkt.
+            </p>
+            <p class="copy mt-3 text-base leading-relaxed">
+              Ważne, żeby pierwsza wersja umożliwiała użytkownikowi wykonanie
+              najważniejszego zadania, a Tobie — sprawdzenie, czy taki produkt
+              jest dla niego użyteczny.
+            </p>
+            <p class="copy mt-3 text-base leading-relaxed">
+              Jeśli dopiero ustalasz zakres, zacznij od projektu pierwszej
+              wersji. Jeśli wiesz, co ma działać, porozmawiajmy o budowie.
+            </p>
+            <div class="mt-auto flex flex-wrap gap-x-5 gap-y-1 pt-4">
+              <a
+                href="#jak-pracujemy"
+                class="inline-flex min-h-11 items-center text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
+              >
+                Zobacz TAU Blueprint
+              </a>
+              <a
+                href="#jak-pracujemy"
+                class="inline-flex min-h-11 items-center text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
+              >
+                Zobacz TAU Build
+              </a>
+            </div>
+          </article>
+          <article class="flex flex-col border border-line bg-card p-5 sm:p-7">
+            <h2 class="display-3">Systemy i automatyzacje dla firm</h2>
+            <p class="copy mt-4 text-base leading-relaxed">
+              Gdy informacje o klientach, zamówieniach lub dostępności produktów
+              znajdują się w kilku miejscach, pracownicy muszą je porównywać i
+              przepisywać.
+            </p>
+            <p class="copy mt-3 text-base leading-relaxed">
+              Możemy zacząć od ustalenia, gdzie powstaje problem i co powinien
+              umożliwiać system. Czasami warto zbudować nowe narzędzie, czasami
+              połączyć istniejące, a czasami zmienić tylko jeden element
+              działającego systemu.
+            </p>
+            <div class="mt-auto flex flex-wrap gap-x-5 gap-y-1 pt-4">
+              <a
+                href="#jak-pracujemy"
+                class="inline-flex min-h-11 items-center text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
+              >
+                Zobacz TAU Build
+              </a>
+              <a
+                href="#jak-pracujemy"
+                class="inline-flex min-h-11 items-center text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
+              >
+                Zobacz TAU Evolve
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    {/* 04 · Zespół */}
+    <section
+      id="zespol-tau"
+      class="section-y scroll-mt-32 border-t border-line bg-surface-muted"
+    >
+      <div class="shell">
+        <div class="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-10">
+          <div class="lg:col-span-4">
+            <p class="eyebrow">04 · Zespół</p>
+            <h2 class="display-2 mt-6">
+              Jeden zespół, uzupełniające się kompetencje
+            </h2>
+          </div>
+          <div class="lg:col-span-7 lg:col-start-6">
+            <p class="copy">
+              Budujemy TAU wspólnie. Moją rolą jest rozumienie potrzeb klientów,
+              rozwój oferty i organizacja współpracy.
+            </p>
+            <p class="copy mt-4">
+              W zespole łączymy kompetencje projektowania doświadczenia
+              użytkownika, architektury oprogramowania i realizacji technicznej.
+              Dzięki temu możemy rozmawiać o problemie biznesowym i jednocześnie
+              przełożyć go na rozwiązanie, które da się zbudować.
+            </p>
+
+            <ul class="mt-6 space-y-4">
+              {team.map(({ name, description }) => (
+                <li class="border-l-2 border-signal pl-4">
+                  <p class="font-heading text-base leading-snug font-semibold text-ink">
+                    {name}
+                  </p>
+                  <p class="copy mt-1 text-sm sm:text-base">{description}</p>
+                </li>
+              ))}
+            </ul>
+
+            <p class="copy mt-6">
+              Nie musisz sam organizować pracy poszczególnych specjalistów. Ty
+              przedstawiasz sytuację biznesową i podejmujesz kluczowe decyzje, a
+              my uzgadniamy zakres, odpowiedzialność i sposób odbioru.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 05 · Jak pracujemy */}
+    <section
+      id="jak-pracujemy"
+      class="section-y scroll-mt-32 border-t border-line bg-paper"
+    >
+      <div class="shell">
+        <div class="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-10">
+          <div class="lg:col-span-4">
+            <p class="eyebrow">05 · Jak pracujemy</p>
+            <h2 class="display-2 mt-6">
+              Jak myślę o etapach tworzenia rozwiązania
+            </h2>
+          </div>
+          <div class="space-y-4 lg:col-span-7 lg:col-start-6">
+            <p class="copy">
+              Nie zawsze potrzeba od razu tworzyć pełną aplikację. Jeżeli nie
+              wiemy jeszcze, jak użytkownik ma z niej korzystać, przydatne może
+              być najpierw doprecyzowanie problemu i zaprojektowanie
+              najważniejszego scenariusza.
+            </p>
+            <p class="copy">
+              Jeśli zakres jest jasny, można skupić się na pierwszej działającej
+              wersji. Po jej uruchomieniu pojawiają się nowe informacje: co
+              użytkownicy robią, z czym mają trudności i jakie zmiany są warte
+              kolejnej inwestycji.
+            </p>
+            <p class="copy">
+              Do podobnych decyzji dochodzimy, gdy firma chce poprawić
+              istniejący proces. Czasami trzeba najpierw uporządkować sposób
+              pracy, innym razem usprawnić konkretny fragment działającego
+              systemu. Chcemy zaczynać od tego, czego klient rzeczywiście
+              potrzebuje.
+            </p>
+            <p class="copy">
+              W TAU przekładamy to podejście na trzy możliwe etapy współpracy.
+              Wybieramy ten, który odpowiada Twojej sytuacji.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 gap-6 sm:mt-10 md:grid-cols-3">
+          {stages.map(({ number, name, description, linkLabel, href }) => (
+            <div class="flex flex-col border-t-2 border-ink pt-5 sm:pt-6">
+              <span class="tag-mono text-signal-ink" aria-hidden="true">
+                {number}
+              </span>
+              <h3 class="mt-3 font-heading text-xl leading-snug font-semibold tracking-tight text-ink sm:text-2xl">
+                {name}
+              </h3>
+              <div class="mt-3 space-y-3">
+                {description.map((paragraph) => (
+                  <p class="copy text-base leading-relaxed">{paragraph}</p>
+                ))}
+              </div>
+              <a
+                href={href}
+                class="group mt-auto inline-flex min-h-11 items-center gap-2 pt-3 text-sm font-medium text-ink"
+              >
+                <span class="u-sweep">{linkLabel}</span>
+                <ArrowRight
+                  className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
+          ))}
+        </div>
+
+        <p class="copy mt-6 max-w-[70ch] sm:mt-8">
+          Nie musisz kupować wszystkich etapów. Zakres, warunki, terminy i
+          wycenę ustalamy przed rozpoczęciem współpracy. Rezultat techniczny nie
+          oznacza gwarancji sukcesu rynkowego.
+        </p>
+      </div>
+    </section>
+
+    {/* 06 · Przykłady doświadczeń zespołu */}
+    <section
+      id="tau-przyklady"
+      class="section-y scroll-mt-32 border-t border-line bg-surface-muted"
+    >
+      <div class="shell">
+        <p class="eyebrow">06 · Przykłady</p>
+        <h2 class="display-2 mt-6">Dwa przykłady doświadczeń zespołu</h2>
+
+        <div class="mt-8 grid grid-cols-1 gap-5 sm:mt-10 md:grid-cols-2">
+          <article
+            id="numerabble"
+            class="flex scroll-mt-32 flex-col border border-line bg-card p-5 sm:p-7"
+          >
+            <p class="tag-mono text-signal-ink">Przykład 01</p>
+            <h3 class="mt-3 font-heading text-xl leading-snug font-semibold text-balance text-ink sm:text-2xl">
+              Numerabble: od gry planszowej do produktu cyfrowego
+            </h3>
+            <p class="copy mt-4 text-base leading-relaxed">
+              Twórcy własnej matematycznej gry strategicznej chcieli sprawdzić,
+              jak gracze będą korzystać z jej wersji cyfrowej.
+            </p>
+            <p class="copy mt-3 text-base leading-relaxed">
+              Członkowie obecnego zespołu TAU przed powstaniem studia
+              zrealizowali grywalną wersję przeglądarkową, w której komputer
+              może być przeciwnikiem, a silnik gry sprawdza poprawność ruchów i
+              nalicza punkty.
+            </p>
+            <p class="copy mt-4 border-l-2 border-signal pl-4 text-base leading-relaxed">
+              Dla mnie to przykład, jak ważne jest zrozumienie reguł i
+              kluczowego doświadczenia użytkownika przed rozbudową produktu.
+              Działająca pierwsza wersja pozwala zacząć zbierać informacje o
+              tym, jak korzystają z niej gracze.
+            </p>
+          </article>
+          <article
+            id="spastock"
+            class="flex scroll-mt-32 flex-col border border-line bg-card p-5 sm:p-7"
+          >
+            <p class="tag-mono text-signal-ink">Przykład 02</p>
+            <h3 class="mt-3 font-heading text-xl leading-snug font-semibold text-balance text-ink sm:text-2xl">
+              SpaStock: od informacji o dostępności do procesu sprzedaży
+            </h3>
+            <p class="copy mt-4 text-base leading-relaxed">
+              Sieć partnerów handlowych dystrybutora potrzebowała dostępu do
+              informacji o towarach, terminach dostaw i możliwości rezerwacji.
+            </p>
+            <p class="copy mt-3 text-base leading-relaxed">
+              Członkowie zespołu TAU stworzyli platformę B2B łączącą informacje
+              o dostępności z rezerwacjami, przygotowywaniem ofert i
+              zamówieniami.
+            </p>
+            <p class="copy mt-4 border-l-2 border-signal pl-4 text-base leading-relaxed">
+              Ten przykład pokazuje różnicę między utworzeniem katalogu
+              produktów a zaprojektowaniem systemu wokół rzeczywistego procesu
+              sprzedaży. Gdy wiadomo, jak pracują użytkownicy, łatwiej
+              zdecydować, jakie informacje i narzędzia są im potrzebne.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    {/* 07 · Moja rola w TAU */}
+    <section
+      id="tau-rola"
+      class="section-y scroll-mt-32 border-t border-line bg-paper"
+    >
+      <div class="shell">
+        <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-4">
+            <p class="eyebrow">07 · Moja rola</p>
+            <h2 class="display-2 mt-6">Moja rola w TAU</h2>
+          </div>
+          <div class="lg:col-span-7 lg:col-start-6">
+            <p class="copy">
+              Odpowiadam za rozwój biznesu, ofertę i relacje z klientami oraz
+              organizację współpracy. To tutaj sprawdzam, jak przełożyć
+              doświadczenie techniczne na budowanie firmy, która nie zależy od
+              jednej osoby.
+            </p>
+            <p class="copy mt-4">
+              <strong class="font-semibold text-ink">
+                Masz pomysł lub konkretny problem do rozwiązania?
+              </strong>{" "}
+              Nie musisz znać technologii ani przygotowywać szczegółowej
+              specyfikacji.
+            </p>
+            <p class="copy mt-4">
+              Opowiedz, kto będzie korzystać z rozwiązania, co ma się zmienić i
+              na jakim etapie jesteś. W rozmowie ustalimy, czy możemy pomóc i
+              jaki kolejny krok ma sens.
+            </p>
+            <div class="mt-8">
+              <a
+                href="/kontakt/#napisz"
+                class={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                  "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
+                )}
+              >
+                Opowiedz nam o swoim projekcie
+                <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 08 · Śledź, jak budujemy TAU */}
+    <section class="force-dark on-ink section-y border-t border-line bg-ink text-paper">
+      <div class="shell">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
+          <div class="lg:col-span-7">
+            <p class="eyebrow">08 · Dziennik Foundera</p>
+            <h2 class="display-2 mt-6">Śledź, jak budujemy TAU</h2>
+            <p class="copy mt-6">
+              W Dzienniku Foundera opisuję decyzje, pytania i doświadczenia z
+              rozwoju firmy. Jeśli chcesz poznać nie tylko to, czym zajmuje się
+              TAU, ale też jak powstaje ta organizacja, zapraszam do czytania.
+            </p>
+            <a
+              href="/przedsiewziecia/"
+              class="group mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper"
+            >
+              <span class="u-sweep">Wróć do moich przedsięwzięć</span>
+              <ArrowRight
+                className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
+
+          <div class="lg:col-span-4 lg:col-start-9">
+            <a
+              href="/newsletter/"
+              class={cn(
+                buttonVariants({ size: "lg" }),
+                "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] bg-paper px-6 py-3 text-center text-base text-balance whitespace-normal text-ink hover:bg-paper/85"
+              )}
+            >
+              Dołącz do Dziennika Foundera
+              <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <CompactFooter />
+</Layout>
+
+<style>
+  @media (max-width: 39.999rem) {
+    .tau-hero h1 {
+      font-size: clamp(2rem, 9.7vw, 2.5rem);
+    }
+  }
+  @media (min-width: 64rem) {
+    .tau-hero h1 {
+      max-width: 22ch;
+      font-size: clamp(2.6rem, 1rem + 3.2vw, 3.9rem);
+    }
+  }
+  .t-rise {
+    animation: t-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+  @keyframes t-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .t-rise {
+      animation: none;
+    }
+  }
+  @media print {
+    .t-rise {
+      animation: none;
+      opacity: 1;
+    }
+  }
+</style>

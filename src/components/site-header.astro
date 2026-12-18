@@ -11,6 +11,7 @@ interface Props {
     | "wiedza"
     | "o-mnie"
     | "przedsiewziecia"
+    | "tau-technologies"
     | "jak-pracuje"
     | "newsletter"
   /** Globalny pasek postępu — na artykułach zastępuje go dedykowany ReadingProgress. */
@@ -35,7 +36,11 @@ const navItems: NavItem[] = [
     href: "/przedsiewziecia/",
     current: "przedsiewziecia",
   },
-  { label: "TAU Technologies", href: "/przedsiewziecia/#tau-technologies" },
+  {
+    label: "TAU Technologies",
+    href: "/przedsiewziecia/tau-technologies/",
+    current: "tau-technologies",
+  },
   { label: "Growth Lab", href: "/growth-lab/", current: "growth-lab" },
   { label: "Wiedza", href: "/wiedza/", current: "wiedza" },
 ]
