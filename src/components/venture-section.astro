@@ -64,8 +64,10 @@ const figureAtEnd = figurePosition === "end"
   <div class="shell">
     <div
       class:list={[
-        "grid grid-cols-1 gap-10 lg:items-center lg:gap-16",
-        featured ? "lg:grid-cols-2" : "lg:grid-cols-12",
+        "grid grid-cols-1 gap-10 lg:gap-16",
+        featured
+          ? "lg:grid-cols-2 lg:items-start"
+          : "lg:grid-cols-12 lg:items-center",
       ]}
     >
       <div

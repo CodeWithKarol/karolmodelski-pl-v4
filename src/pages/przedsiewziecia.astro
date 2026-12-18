@@ -13,9 +13,9 @@ const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
 const pageURL = new URL("/przedsiewziecia/", siteURL).toString()
 const siteRoot = new URL("/", siteURL).toString()
 
-const metaTitle = "Przedsięwzięcia — Karol Modelski"
+const metaTitle = "TAU Technologies i moje przedsięwzięcia — Karol Modelski"
 const metaDescription =
-  "Poznaj TAU Technologies, Growth Lab i kierunki poszukiwań własnych produktów cyfrowych."
+  "Poznaj historię TAU Technologies, podejście do budowy aplikacji i systemów oraz Growth Lab – moje eksperymenty biznesowe."
 
 /** Typograficzny spis przedsięwzięć w hero — jedyny spis treści na stronie. */
 const ventureIndex = [
@@ -102,7 +102,7 @@ const breadcrumbSchema = {
               Przedsięwzięcia
             </p>
             <h1 class="display-1 v-rise mt-6" style="--d:70ms">
-              Co buduję i czego szukam.
+              Moje przedsięwzięcia technologiczne i biznesowe.
             </h1>
             <p class="lede v-rise mt-7 max-w-[46ch]" style="--d:140ms">
               Rozwijam TAU Technologies, testuję pomysły w swoim biznesie i
@@ -174,6 +174,33 @@ const breadcrumbSchema = {
         potrzeby użytkowników.
       </p>
 
+      <div class="border-t border-line pt-5">
+        <h3 class="font-heading text-lg leading-snug font-semibold text-ink">
+          Dlaczego budujemy wspólną firmę?
+        </h3>
+        <div class="mt-3 space-y-3">
+          <p class="copy text-base">
+            Zainteresowanie produktowaniem usług skłoniło mnie do szukania
+            innego sposobu pracy niż indywidualna sprzedaż czasu programisty.
+            Samo stworzenie oferty nie rozwiązywało jednak problemu: potrzebny
+            jest zespół, który potrafi zamienić ją w rzeczywiste działania.
+          </p>
+          <p class="copy text-base">
+            Budując TAU, zastanawialiśmy się, czy skoncentrować się na nowych
+            produktach cyfrowych, czy na usprawnianiu tego, co już funkcjonuje w
+            firmach. Oba kierunki mają wspólny punkt wyjścia — zrozumienie, komu
+            i w czym ma pomóc rozwiązanie. Dlatego rozwijamy je w ramach jednej
+            marki.
+          </p>
+          <p class="copy text-base">
+            W TAU chcę łączyć kompetencje różnych osób, a nie próbować samemu
+            robić wszystkiego. Zależy mi, aby współpraca z klientem nie
+            zaczynała się i nie kończyła na liście funkcji, ale pozwalała podjąć
+            kolejną świadomą decyzję biznesową.
+          </p>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 gap-5 border-t border-line pt-5">
         <div>
           <h3 class="font-heading text-lg leading-snug font-semibold text-ink">
@@ -194,6 +221,82 @@ const breadcrumbSchema = {
             uporządkować obsługę klientów lub połączyć rozproszone narzędzia w
             jeden proces.
           </p>
+        </div>
+      </div>
+
+      <div class="border-t border-line pt-5">
+        <h3 class="font-heading text-lg leading-snug font-semibold text-ink">
+          Jak myślę o etapach tworzenia rozwiązania
+        </h3>
+        <div class="mt-3 space-y-3">
+          <p class="copy text-base">
+            Nie zawsze potrzeba od razu tworzyć pełną aplikację. Jeżeli nie
+            wiemy jeszcze, jak użytkownik ma z niej korzystać, przydatne może
+            być najpierw doprecyzowanie problemu i zaprojektowanie
+            najważniejszego scenariusza.
+          </p>
+          <p class="copy text-base">
+            Jeśli zakres jest jasny, można skupić się na pierwszej działającej
+            wersji. Po jej uruchomieniu pojawiają się nowe informacje: co
+            użytkownicy robią, z czym mają trudności i jakie zmiany są warte
+            kolejnej inwestycji.
+          </p>
+          <p class="copy text-base">
+            Do podobnych decyzji dochodzimy, gdy firma chce poprawić istniejący
+            proces. Czasami trzeba najpierw uporządkować sposób pracy, innym
+            razem usprawnić konkretny fragment działającego systemu. Chcemy
+            zaczynać od tego, czego klient rzeczywiście potrzebuje.
+          </p>
+          <p class="copy text-base">
+            W TAU przekładamy to podejście na trzy możliwe etapy współpracy:
+            projekt pierwszej wersji (Blueprint), budowę działającego
+            rozwiązania (Build) oraz rozwój istniejącego produktu lub systemu
+            (Evolve). Nie każda współpraca musi obejmować wszystkie etapy.
+          </p>
+        </div>
+      </div>
+
+      <div class="border-t border-line pt-5">
+        <h3 class="font-heading text-lg leading-snug font-semibold text-ink">
+          Dwa przykłady doświadczeń zespołu
+        </h3>
+        <div class="mt-5 space-y-6">
+          <div>
+            <h4 class="font-heading text-base leading-snug font-semibold text-balance text-ink">
+              Numerabble: od gry planszowej do produktu cyfrowego
+            </h4>
+            <p class="copy mt-2 text-base">
+              Twórcy własnej matematycznej gry strategicznej chcieli sprawdzić,
+              jak gracze będą korzystać z jej wersji cyfrowej. Członkowie
+              obecnego zespołu TAU przed powstaniem studia zrealizowali grywalną
+              wersję przeglądarkową, w której komputer może być przeciwnikiem, a
+              silnik gry sprawdza poprawność ruchów i nalicza punkty.
+            </p>
+            <p class="copy mt-2 text-base">
+              Dla mnie to przykład, jak ważne jest zrozumienie reguł i
+              kluczowego doświadczenia użytkownika przed rozbudową produktu.
+              Działająca pierwsza wersja pozwala zacząć zbierać informacje o
+              tym, jak korzystają z niej gracze.
+            </p>
+          </div>
+          <div class="border-t border-line pt-5">
+            <h4 class="font-heading text-base leading-snug font-semibold text-balance text-ink">
+              SpaStock: od informacji o dostępności do procesu sprzedaży
+            </h4>
+            <p class="copy mt-2 text-base">
+              Sieć partnerów handlowych dystrybutora potrzebowała dostępu do
+              informacji o towarach, terminach dostaw i możliwości rezerwacji.
+              Członkowie zespołu TAU stworzyli platformę B2B łączącą informacje
+              o dostępności z rezerwacjami, przygotowywaniem ofert i
+              zamówieniami.
+            </p>
+            <p class="copy mt-2 text-base">
+              Ten przykład pokazuje różnicę między utworzeniem katalogu
+              produktów a zaprojektowaniem systemu wokół rzeczywistego procesu
+              sprzedaży. Gdy wiadomo, jak pracują użytkownicy, łatwiej
+              zdecydować, jakie informacje i narzędzia są im potrzebne.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -275,6 +378,45 @@ const breadcrumbSchema = {
             >
               Śledź kolejne przedsięwzięcia
               <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 04 · Co łączy te przedsięwzięcia? */}
+    <section id="co-laczy" class="section-y border-t border-line bg-paper">
+      <div class="shell">
+        <div class="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-10">
+          <p class="eyebrow lg:col-span-5">04 · Co je łączy</p>
+          <h2 class="display-2 lg:col-span-5 lg:row-start-2">
+            Co łączy te przedsięwzięcia?
+          </h2>
+
+          <div class="space-y-4 lg:col-span-6 lg:col-start-7 lg:row-start-2">
+            <p class="copy">
+              W TAU pracuję nad tym, jak dostarczać wartość innym
+              przedsiębiorcom. Growth Lab pomaga mi zrozumieć własne działania
+              biznesowe. Poszukiwania produktów cyfrowych są próbą wykorzystania
+              doświadczeń z obu tych obszarów.
+            </p>
+            <p class="copy">
+              Nie wiem jeszcze, jakie kolejne pomysły zamienią się w samodzielny
+              produkt. Zamiast zapowiadać coś jako gotowe rozwiązanie, wolę
+              opisać problem, pytania i to, czego dowiem się podczas sprawdzania
+              pomysłu.
+            </p>
+            <a
+              href="/growth-lab/"
+              class="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
+            >
+              <span class="u-sweep">
+                Zobacz, jak prowadzę eksperymenty w Growth Lab
+              </span>
+              <ArrowRight
+                className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </a>
           </div>
         </div>

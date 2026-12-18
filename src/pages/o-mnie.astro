@@ -15,18 +15,37 @@ const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
 const pageURL = new URL("/o-mnie/", siteURL).toString()
 const siteRoot = new URL("/", siteURL).toString()
 
-const metaTitle = "O mnie — Karol Modelski"
+const metaTitle = "Karol Modelski — od programisty do przedsiębiorcy"
 const metaDescription =
   "Poznaj moją drogę od programowania do budowania firmy technologicznej i rozwoju TAU Technologies."
 
 const navItems = [
   { href: "#kod", label: "Kod" },
+  { href: "#doswiadczenie", label: "Doświadczenie" },
   { href: "#doba", label: "Doba" },
   { href: "#produkt", label: "Produkt" },
   { href: "#biznes", label: "Biznes" },
   { href: "#skill-stacking", label: "Skill Stacking" },
   { href: "#wartosci", label: "Wartości" },
   { href: "#dalej", label: "Dalej" },
+]
+
+const programmerExperience = [
+  {
+    title: "Rozkładanie złożonych problemów.",
+    description:
+      "Łatwiej rozmawiać o produkcie, gdy potrafimy oddzielić to, czego użytkownik potrzebuje, od technicznego sposobu realizacji.",
+  },
+  {
+    title: "Szukanie zależności.",
+    description:
+      "Zmiana jednej funkcji może wpływać na inne części systemu, koszty, doświadczenie użytkownika i późniejsze utrzymanie.",
+  },
+  {
+    title: "Sprawdzanie założeń.",
+    description:
+      "Nie każda dobrze brzmiąca koncepcja okaże się dobrym rozwiązaniem. Wolę najpierw ustalić, co chcemy zweryfikować.",
+  },
 ]
 
 const skills = [
@@ -74,12 +93,24 @@ const breadcrumbSchema = {
     },
   ],
 }
+
+const profilePageSchema = {
+  "@type": "ProfilePage",
+  "@id": `${pageURL}#profilepage`,
+  url: pageURL,
+  name: metaTitle,
+  description: metaDescription,
+  inLanguage: "pl-PL",
+  isPartOf: { "@id": `${siteRoot}#website` },
+  mainEntity: { "@id": `${siteRoot}#person` },
+  about: { "@id": `${siteRoot}#person` },
+}
 ---
 
 <Layout
   title={metaTitle}
   description={metaDescription}
-  jsonLd={[breadcrumbSchema]}
+  jsonLd={[profilePageSchema, breadcrumbSchema]}
 >
   <a
     href="#main"
@@ -236,15 +267,58 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    {/* Rozdział 02 — Doba */}
-    <section id="doba" class="section-y border-t border-line bg-paper">
+    {/* Rozdział 02 — Doświadczenie */}
+    <section id="doswiadczenie" class="section-y border-t border-line bg-paper">
       <div class="shell">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-5">
             <p class="chapter-n" aria-hidden="true">
               02
             </p>
-            <p class="eyebrow mt-4">Rozdział 02 · Doba</p>
+            <p class="eyebrow mt-4">Rozdział 02 · Doświadczenie</p>
+            <h2 class="display-2 mt-6">
+              Co dało mi doświadczenie programisty?
+            </h2>
+            <p class="copy mt-6">
+              Z perspektywy przedsiębiorcy szczególnie cenię trzy rzeczy,
+              których nauczyła mnie praca nad oprogramowaniem:
+            </p>
+          </div>
+
+          <div class="lg:col-span-6 lg:col-start-7">
+            <ol class="border-t border-line">
+              {programmerExperience.map(({ title, description }, index) => (
+                <li class="border-b border-line py-6">
+                  <span class="tag-mono text-signal-ink" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 class="mt-2 font-heading text-xl leading-snug font-semibold text-balance text-ink sm:text-2xl">
+                    {title}
+                  </h3>
+                  <p class="copy mt-2 text-base">{description}</p>
+                </li>
+              ))}
+            </ol>
+            <p class="copy mt-6">
+              Tych doświadczeń nie zostawiłem za sobą. Dzisiaj wykorzystuję je
+              podczas rozmów z klientami i podejmowania decyzji dotyczących
+              produktów. Nie oznacza to, że sam wykonuję każdy etap techniczny —
+              w TAU pracuję z zespołem, który ma własne specjalizacje.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Rozdział 03 — Doba */}
+    <section id="doba" class="section-y border-t border-line bg-surface-muted">
+      <div class="shell">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-5">
+            <p class="chapter-n" aria-hidden="true">
+              03
+            </p>
+            <p class="eyebrow mt-4">Rozdział 03 · Doba</p>
             <h2 class="display-2 mt-6">Doba nadal ma tylko 24 godziny</h2>
           </div>
 
@@ -273,18 +347,15 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    {/* Rozdział 03 — Produkt */}
-    <section
-      id="produkt"
-      class="section-y border-t border-line bg-surface-muted"
-    >
+    {/* Rozdział 04 — Produkt */}
+    <section id="produkt" class="section-y border-t border-line bg-paper">
       <div class="shell">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-5">
             <p class="chapter-n" aria-hidden="true">
-              03
+              04
             </p>
-            <p class="eyebrow mt-4">Rozdział 03 · Produkt</p>
+            <p class="eyebrow mt-4">Rozdział 04 · Produkt</p>
             <h2 class="display-2 mt-6">
               Umiejętność tworzenia produktu to nie wszystko
             </h2>
@@ -309,15 +380,18 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    {/* Rozdział 04 — Biznes */}
-    <section id="biznes" class="section-y border-t border-line bg-paper">
+    {/* Rozdział 05 — Biznes */}
+    <section
+      id="biznes"
+      class="section-y border-t border-line bg-surface-muted"
+    >
       <div class="shell">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-5">
             <p class="chapter-n" aria-hidden="true">
-              04
+              05
             </p>
-            <p class="eyebrow mt-4">Rozdział 04 · Biznes</p>
+            <p class="eyebrow mt-4">Rozdział 05 · Biznes</p>
             <h2 class="display-2 mt-6">Od produktu do biznesu</h2>
 
             <a
@@ -348,15 +422,25 @@ const breadcrumbSchema = {
               klientom w powtarzalny sposób. Nie mam gotowej recepty.
               Dokumentuję proces jej poszukiwania.
             </blockquote>
+            <a
+              href="/growth-lab/"
+              class="group mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
+            >
+              <span class="u-sweep">Poznaj eksperymenty w Growth Lab</span>
+              <ArrowRight
+                className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-    {/* Rozdział 05 — Skill Stacking */}
+    {/* Rozdział 06 — Skill Stacking */}
     <section
       id="skill-stacking"
-      class="section-y border-t border-line bg-surface-muted"
+      class="section-y border-t border-line bg-paper"
     >
       <div class="shell">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
@@ -374,9 +458,9 @@ const breadcrumbSchema = {
 
           <div class="lg:col-span-6 lg:col-start-7">
             <p class="chapter-n" aria-hidden="true">
-              05
+              06
             </p>
-            <p class="eyebrow mt-4">Rozdział 05 · Skill Stacking</p>
+            <p class="eyebrow mt-4">Rozdział 06 · Skill Stacking</p>
             <h2 class="display-2 mt-6">
               Skill Stacking — kompetencje, które się uzupełniają
             </h2>
@@ -396,7 +480,7 @@ const breadcrumbSchema = {
               href="/wiedza/skill-stacking/"
               class="group mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
             >
-              <span class="u-sweep">Przeczytaj o Skill Stackingu</span>
+              <span class="u-sweep">Przeczytaj, jak łączę kompetencje</span>
               <ArrowRight
                 className="size-4 transition-transform duration-300 group-hover:translate-x-1"
                 aria-hidden="true"
@@ -414,15 +498,18 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    {/* Rozdział 06 — Wartości */}
-    <section id="wartosci" class="section-y border-t border-line bg-paper">
+    {/* Rozdział 07 — Wartości */}
+    <section
+      id="wartosci"
+      class="section-y border-t border-line bg-surface-muted"
+    >
       <div class="shell">
         <div class="flex flex-wrap items-end justify-between gap-6">
           <div class="max-w-3xl">
             <p class="chapter-n" aria-hidden="true">
-              06
+              07
             </p>
-            <p class="eyebrow mt-4">Rozdział 06 · Wartości</p>
+            <p class="eyebrow mt-4">Rozdział 07 · Wartości</p>
             <h2 class="display-2 mt-6">W co wierzę</h2>
           </div>
           <p class="tag-mono text-ink-soft">
@@ -446,7 +533,7 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    {/* Rozdział 07 — Dalszy ciąg */}
+    {/* Rozdział 08 — Dalszy ciąg */}
     <section
       id="dalej"
       class="force-dark on-ink section-y border-t border-line bg-ink text-paper"
@@ -454,7 +541,7 @@ const breadcrumbSchema = {
       <div class="shell">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
           <div class="lg:col-span-7">
-            <p class="eyebrow">Rozdział 07 · Dalszy ciąg</p>
+            <p class="eyebrow">Rozdział 08 · Dalszy ciąg</p>
             <h2 class="display-2 mt-6">Śledź dalszą część tej historii</h2>
             <p class="copy mt-6">
               TAU Technologies, Growth Lab i Dziennik Foundera to różne sposoby,
