@@ -3,14 +3,14 @@ import { ArrowUpRight } from "lucide-react"
 
 const featured = {
   index: "01",
-  name: "Tau Technologies",
-  role: "Studio produktów cyfrowych",
+  name: "TAU Technologies",
+  role: "Moje główne przedsięwzięcie",
   description:
-    'Wspólnie z zespołem rozwijam studio pomagające przedsiębiorcom <strong class="font-semibold text-ink">zamieniać autorską wiedzę, metody i pomysły biznesowe w produkty cyfrowe</strong>. Łączymy strategię produktową, projektowanie i technologię, aby ustalić, co warto zbudować, i przygotować rozwiązanie do sprawdzenia w praktyce.',
+    'Wspólnie z zespołem rozwijam firmę technologiczną, która pomaga przedsiębiorcom <strong class="font-semibold text-ink">tworzyć aplikacje dla klientów oraz usprawniać pracę zespołów za pomocą systemów i automatyzacji</strong>.',
   roleNote:
-    'W Tau odpowiadam za <strong class="font-semibold text-ink">rozwój biznesu, ofertę, relacje z klientami i organizację współpracy</strong>. To właśnie tutaj uczę się budować firmę technologiczną, która nie opiera się wyłącznie na sprzedaży mojego czasu.',
+    'W TAU odpowiadam za <strong class="font-semibold text-ink">rozwój biznesu, ofertę, relacje z klientami i organizację współpracy</strong>. Chcę zbudować firmę, która nie opiera się wyłącznie na sprzedaży mojego czasu.',
   href: "/przedsiewziecia/#tau-technologies",
-  linkLabel: "Poznaj Tau Technologies",
+  linkLabel: "Poznaj TAU Technologies",
 }
 
 const ventures = [
@@ -19,36 +19,31 @@ const ventures = [
     name: "Growth Lab",
     role: "Eksperymenty we własnym biznesie",
     description:
-      "Badam, jak pozyskiwać klientów, projektować oferty, usprawniać sprzedaż i budować powtarzalne procesy biznesowe. Testuję hipotezy we własnym biznesie i dokumentuję wnioski.",
+      "Sprawdzam, jak pozyskiwać klientów, tworzyć oferty i usprawniać sprzedaż. Zapisuję, co testuję, czego się dowiaduję i jak wpływa to na moje kolejne decyzje.",
     href: "/growth-lab/",
-    linkLabel: "Poznaj Growth Lab",
+    linkLabel: "Zobacz eksperymenty",
   },
   {
     index: "03",
     name: "Własne produkty",
     role: "Obszar poszukiwań",
     description:
-      "Szukam problemów, które warto rozwiązać za pomocą technologii. Analizuję pomysły, modele biznesowe i możliwości tworzenia własnych produktów.",
-    href: "/przedsiewziecia/#kolejne",
-    linkLabel: "Poznaj moje przedsięwzięcia",
+      "Szukam problemów, które warto rozwiązać za pomocą technologii. Analizuję pomysły i sprawdzam ich założenia, zanim zdecyduję się na budowę produktu.",
+    href: "/przedsiewziecia/",
+    linkLabel: "Zobacz moje przedsięwzięcia",
   },
 ]
 ---
 
 <section
-  id="przedsiewziecia"
+  id="co-buduje"
   class="section-y border-t border-line bg-paper text-ink"
 >
   <div class="shell">
     <div class="flex flex-wrap items-end justify-between gap-6">
-      <div class="max-w-2xl">
-        <p class="eyebrow">02 · Przedsięwzięcia</p>
-        <h2 class="display-2 mt-6">Od pomysłu do rzeczywistego biznesu.</h2>
-        <p class="copy mt-6">
-          Moim głównym przedsięwzięciem jest Tau Technologies. Growth Lab i
-          poszukiwania własnych produktów pozwalają mi sprawdzać kolejne pomysły
-          i rozwijać kompetencje przedsiębiorcy.
-        </p>
+      <div>
+        <p class="eyebrow">02 · Co buduję</p>
+        <h2 class="display-2 mt-6">Co buduję</h2>
       </div>
       <p class="tag-mono text-ink-soft" aria-hidden="true">
         {String(ventures.length + 1).padStart(2, "0")} przedsięwzięcia

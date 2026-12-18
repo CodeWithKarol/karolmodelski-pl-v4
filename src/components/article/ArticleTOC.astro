@@ -21,14 +21,14 @@ const { items, variant } = Astro.props
         id="spis-tresci"
         class="font-mono text-[11px] tracking-[0.16em] text-ink-soft uppercase"
       >
-        W tym artykule
+        Spis treści
       </p>
       <ol class="mt-4 border-l border-line">
         {items.map((item, index) => (
           <li>
             <a
               href={`#${item.slug}`}
-              class="-ml-px flex gap-3 border-l-2 border-transparent py-1.5 pr-2 pl-4 text-[13px] leading-snug text-ink-soft transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-[current=location]:border-signal aria-[current=location]:text-ink"
+              class="-ml-px flex min-h-11 items-center gap-3 border-l-2 border-transparent py-1.5 pr-2 pl-4 text-[13px] leading-snug text-ink-soft transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-[current=location]:border-signal aria-[current=location]:text-ink"
             >
               <span class="w-5 shrink-0 pt-0.5 font-mono text-[11px] text-signal-ink">
                 {String(index + 1).padStart(2, "0")}
@@ -58,7 +58,7 @@ const { items, variant } = Astro.props
           <li>
             <a
               href={`#${item.slug}`}
-              class="flex gap-3 py-1 text-[13px] leading-snug text-ink-soft transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-[current=location]:text-ink"
+              class="flex min-h-11 items-center gap-3 py-1 text-[13px] leading-snug text-ink-soft transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-[current=location]:text-ink"
             >
               <span class="w-5 shrink-0 pt-0.5 font-mono text-[11px] text-signal-ink">
                 {String(index + 1).padStart(2, "0")}

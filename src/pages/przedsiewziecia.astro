@@ -15,18 +15,13 @@ const siteRoot = new URL("/", siteURL).toString()
 
 const metaTitle = "Przedsięwzięcia — Karol Modelski"
 const metaDescription =
-  "Poznaj Tau Technologies, Growth Lab i kierunki rozwoju moich inicjatyw."
+  "Poznaj TAU Technologies, Growth Lab i kierunki poszukiwań własnych produktów cyfrowych."
 
 /** Typograficzny spis przedsięwzięć w hero — jedyny spis treści na stronie. */
 const ventureIndex = [
   {
-    name: "Sposób działania",
-    role: "Etapy pracy",
-    href: "#sposob-dzialania",
-  },
-  {
-    name: "Tau Technologies",
-    role: "Studio produktów cyfrowych",
+    name: "TAU Technologies",
+    role: "Główne przedsięwzięcie",
     href: "#tau-technologies",
   },
   {
@@ -35,17 +30,10 @@ const ventureIndex = [
     href: "#growth-lab",
   },
   {
-    name: "Kolejne produkty",
+    name: "Własne produkty",
     role: "Obszar poszukiwań",
     href: "#kolejne",
   },
-]
-
-/** Trzy kroki podejścia — dosłowne fragmenty istniejącego copy. */
-const approach = [
-  "Najpierw problem i odbiorca.",
-  "Następnie pierwsza wersja rozwiązania, weryfikacja założeń i ekonomika.",
-  "Dopiero wtedy kolejne etapy rozwoju.",
 ]
 
 const breadcrumbSchema = {
@@ -92,9 +80,12 @@ const breadcrumbSchema = {
 
       <div class="shell pt-6 pb-14 sm:pt-8 sm:pb-20">
         <nav aria-label="Ścieżka nawigacji" class="border-b border-line pb-4">
-          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] tracking-[0.14em] text-ink-soft uppercase">
+          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] tracking-[0.14em] text-ink-soft uppercase">
             <li>
-              <a class="transition-colors hover:text-ink" href="/">
+              <a
+                class="inline-flex min-h-11 items-center transition-colors hover:text-ink"
+                href="/"
+              >
                 Strona główna
               </a>
             </li>
@@ -108,15 +99,14 @@ const breadcrumbSchema = {
         <div class="mt-10 grid grid-cols-1 items-start gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-7">
             <p class="eyebrow v-rise" style="--d:0ms">
-              Przedsięwzięcia · Kierunki działalności
+              Przedsięwzięcia
             </p>
             <h1 class="display-1 v-rise mt-6" style="--d:70ms">
-              Przedsięwzięcia, które rozwijam.
+              Co buduję i czego szukam.
             </h1>
             <p class="lede v-rise mt-7 max-w-[46ch]" style="--d:140ms">
-              Technologia jest dla mnie punktem wyjścia, nie celem. Rozwijam
-              przedsięwzięcia, ucząc się na realnych problemach klientów i
-              własnego biznesu.
+              Rozwijam TAU Technologies, testuję pomysły w swoim biznesie i
+              szukam problemów, które warto rozwiązać za pomocą technologii.
             </p>
             <div class="v-rise mt-9" style="--d:210ms">
               <a
@@ -126,7 +116,7 @@ const breadcrumbSchema = {
                   "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
                 )}
               >
-                Poznaj Tau Technologies
+                Poznaj TAU Technologies
                 <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
               </a>
             </div>
@@ -162,93 +152,88 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    {/* 01 · Sposób działania — trzy kroki z istniejącego copy. */}
-    <section
-      id="sposob-dzialania"
-      class="section-y border-t border-line bg-surface-muted"
-    >
-      <div class="shell">
-        <div class="max-w-3xl">
-          <p class="eyebrow">01 · Sposób działania</p>
-          <h2 class="display-2 mt-6">Mój sposób działania</h2>
-        </div>
-
-        <ol class="mt-12 grid grid-cols-1 gap-x-12 border-t border-line md:grid-cols-3">
-          {approach.map((step, index) => (
-            <li class="border-b border-line py-7 md:border-b-0">
-              <span class="tag-mono text-signal-ink" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <p class="mt-3 font-heading text-lg leading-snug font-medium text-balance text-ink sm:text-xl">
-                {step}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-
-    {/* 02 · Tau Technologies — przedsięwzięcie główne (featured). */}
+    {/* 01 · TAU Technologies — główne przedsięwzięcie (featured). */}
     <VentureSection
       id="tau-technologies"
-      index="02"
-      title="Tau Technologies — rozwijane studio"
-      role="Studio produktów cyfrowych"
-      status="Wspólne przedsięwzięcie"
+      index="01"
+      title="TAU Technologies — główne przedsięwzięcie"
+      role="Partner technologiczny"
+      status="Główne przedsięwzięcie"
       illustration="02-product"
       illustrationIndex="Il. 02"
       surface="paper"
       figurePosition="start"
+      href="/kontakt/#napisz"
+      linkLabel="Porozmawiajmy o Twoim projekcie"
       featured
     >
       <p class="copy">
-        Razem z zespołem rozwijam studio, które pomaga przedsiębiorcom{" "}
-        <strong class="font-semibold text-ink"
-          >przełożyć wiedzę, doświadczenie i pomysły na produkty cyfrowe</strong
-        >. Łączymy myślenie produktowe, projektowanie i technologię, żeby
-        sprawdzić, co naprawdę warto zbudować.
+        Wspólnie z zespołem rozwijam firmę, która jest partnerem technologicznym
+        dla innych przedsiębiorców. Pomagamy ustalić, co warto stworzyć lub
+        usprawnić, zaprojektować rozwiązanie, zbudować je i rozwijać w oparciu o
+        potrzeby użytkowników.
       </p>
-      <div class="border-l-2 border-signal pl-5">
-        <p class="tag-mono text-ink-soft">Moja rola</p>
-        <p class="copy mt-2 text-sm sm:text-base">
-          W Tau odpowiadam za{" "}
-          <strong class="font-semibold text-ink"
-            >rozwój biznesu, ofertę, relacje z klientami i organizację
-            współpracy</strong
-          >. To tutaj uczę się budować firmę technologiczną, która nie opiera
-          się wyłącznie na sprzedaży mojego czasu.
-        </p>
+
+      <div class="grid grid-cols-1 gap-5 border-t border-line pt-5">
+        <div>
+          <h3 class="font-heading text-lg leading-snug font-semibold text-ink">
+            Aplikacje i produkty cyfrowe
+          </h3>
+          <p class="copy mt-2 text-base">
+            Dla przedsiębiorców, którzy chcą udostępnić klientom własny produkt
+            — na przykład platformę edukacyjną, narzędzie do ćwiczeń lub
+            kalkulator pomagający dobrać produkt.
+          </p>
+        </div>
+        <div class="border-t border-line pt-5">
+          <h3 class="font-heading text-lg leading-snug font-semibold text-ink">
+            Systemy i automatyzacje dla firm
+          </h3>
+          <p class="copy mt-2 text-base">
+            Dla zespołów, które chcą ograniczyć ręczne przepisywanie danych,
+            uporządkować obsługę klientów lub połączyć rozproszone narzędzia w
+            jeden proces.
+          </p>
+        </div>
       </div>
-      <div class="border border-line bg-surface-muted px-4 py-3.5">
-        <p class="tag-mono text-ink-soft">Aktualny kierunek</p>
-        <p class="mt-1 font-heading text-base leading-snug font-semibold text-ink sm:text-lg">
-          walidacja produktów cyfrowych i dopracowanie procesu współpracy.
+
+      <div class="border-l-2 border-signal pl-5">
+        <p class="tag-mono text-ink-soft">Moja rola w TAU</p>
+        <p class="copy mt-2 text-sm sm:text-base">
+          Odpowiadam za rozwój biznesu, ofertę i relacje z klientami oraz
+          organizację współpracy. To tutaj sprawdzam, jak przełożyć
+          doświadczenie techniczne na budowanie firmy, która nie zależy od
+          jednej osoby.
         </p>
       </div>
     </VentureSection>
 
-    {/* 03 · Growth Lab — eksperymenty (dark). */}
+    {/* 02 · Growth Lab — eksperymenty (dark). */}
     <VentureSection
       id="growth-lab"
-      index="03"
+      index="02"
       title="Growth Lab — eksperymenty we własnym biznesie"
-      role="Eksperymenty biznesowe i marketingowe"
-      status="Laboratorium biznesowe"
+      role="Eksperymenty biznesowe"
+      status="Inicjatywa we własnym biznesie"
       illustration="03-growth"
       illustrationIndex="Il. 03"
       tone="dark"
       figurePosition="end"
       href="/growth-lab/"
-      linkLabel="Zobacz Growth Lab"
+      linkLabel="Zobacz eksperymenty w Growth Lab"
     >
       <p class="copy">
-        Sprawdzam, jak pozyskiwać klientów, budować ofertę i usprawniać
-        sprzedaż. Zapisuję hipotezy, metody i wnioski. To nie jest agencja ani
-        aktywna oferta usług.
+        Sprawdzam, jak pozyskiwać klientów, projektować oferty, usprawniać
+        sprzedaż i automatyzować powtarzalne procesy. Zapisuję pytania,
+        hipotezy, obserwacje oraz ograniczenia wyników.
+      </p>
+      <p class="copy">
+        Growth Lab nie jest osobną agencją ani ofertą usług. To inicjatywa,
+        dzięki której staram się lepiej rozumieć własny biznes.
       </p>
     </VentureSection>
 
-    {/* 04 · Kolejne produkty — obszar poszukiwań (hipotezy). */}
+    {/* 03 · Własne produkty — obszar poszukiwań. */}
     <section
       id="kolejne"
       class="section-y border-t border-line bg-surface-muted"
@@ -263,16 +248,22 @@ const breadcrumbSchema = {
 
           <div class="lg:order-1 lg:col-span-6">
             <p class="venture-n" aria-hidden="true">
-              04
+              03
             </p>
             <p class="tag-mono mt-3 text-ink-soft">Obszar poszukiwań</p>
 
-            <h2 class="display-2 mt-4">Kolejne produkty</h2>
+            <h2 class="display-2 mt-4">Własne produkty — obszar poszukiwań</h2>
 
             <p class="copy mt-6">
-              Obserwuję problemy pojawiające się przy prowadzeniu firmy. Pomysły
-              na własne narzędzia traktuję jako hipotezy, zanim zainwestuję w
-              ich realizację. Nie przedstawiam ich jako gotowych produktów.
+              Zamiast zaczynać od pomysłu na aplikację, obserwuję problemy
+              pojawiające się przy prowadzeniu firmy. Szukam takich, których
+              rozwiązanie jest wartościowe dla potencjalnych użytkowników i może
+              stać się podstawą samodzielnego produktu.
+            </p>
+
+            <p class="copy mt-4">
+              Kiedy podejmę decyzję o kolejnym produkcie, opowiem o tym w
+              Dzienniku Foundera.
             </p>
 
             <a
@@ -282,7 +273,7 @@ const breadcrumbSchema = {
                 "group/button mt-8 h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
               )}
             >
-              Śledź rozwój przedsięwzięć w Dzienniku Foundera
+              Śledź kolejne przedsięwzięcia
               <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
             </a>
           </div>

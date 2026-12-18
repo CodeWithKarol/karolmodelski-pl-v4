@@ -17,19 +17,20 @@ const siteRoot = new URL("/", siteURL).toString()
 
 const metaTitle = "O mnie — Karol Modelski"
 const metaDescription =
-  "Poznaj moją drogę od programowania do przedsiębiorczości technologicznej."
+  "Poznaj moją drogę od programowania do budowania firmy technologicznej i rozwoju TAU Technologies."
 
 const navItems = [
   { href: "#kod", label: "Kod" },
+  { href: "#doba", label: "Doba" },
   { href: "#produkt", label: "Produkt" },
   { href: "#biznes", label: "Biznes" },
   { href: "#skill-stacking", label: "Skill Stacking" },
   { href: "#wartosci", label: "Wartości" },
-  { href: "#teraz", label: "Teraz" },
+  { href: "#dalej", label: "Dalej" },
 ]
 
 const skills = [
-  { label: "Inżynieria oprogramowania" },
+  { label: "Technologia" },
   { label: "Myślenie produktowe" },
   { label: "Marketing" },
   { label: "Sprzedaż" },
@@ -39,37 +40,19 @@ const skills = [
 const beliefs = [
   {
     title: "Praktyka przed deklaracjami.",
-    description: "Weryfikuję pomysły w działaniu.",
+    description: "Pomysły weryfikuję w działaniu.",
   },
   {
     title: "Wartość przed liczbą funkcji.",
-    description: "Zaczynam od problemu.",
-  },
-  {
-    title: "Transparentność przed pewnością na pokaz.",
-    description: "Oddzielam obserwacje od wyników.",
+    description: "Zaczynam od problemu i potrzeb odbiorcy.",
   },
   {
     title: "Prostota przed komplikowaniem.",
-    description: "Najpierw rozumiem proces, później go automatyzuję.",
-  },
-]
-
-const current = [
-  {
-    name: "Tau Technologies",
-    description: "studio produktów cyfrowych",
-    href: "/przedsiewziecia/#tau-technologies",
+    description: "Zanim zacznę automatyzować proces, chcę go zrozumieć.",
   },
   {
-    name: "Growth Lab",
-    description: "eksperymenty we własnym biznesie",
-    href: "/growth-lab/",
-  },
-  {
-    name: "Dziennik Foundera",
-    description: "zapis przedsiębiorczej drogi",
-    href: "/newsletter/",
+    title: "Uczciwość wobec danych.",
+    description: "Oddzielam obserwacje od potwierdzonych wyników.",
   },
 ]
 
@@ -117,9 +100,12 @@ const breadcrumbSchema = {
 
       <div class="shell pt-6 pb-14 sm:pt-8 sm:pb-20">
         <nav aria-label="Ścieżka nawigacji" class="border-b border-line pb-4">
-          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] tracking-[0.14em] text-ink-soft uppercase">
+          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] tracking-[0.14em] text-ink-soft uppercase">
             <li>
-              <a class="transition-colors hover:text-ink" href="/">
+              <a
+                class="inline-flex min-h-11 items-center transition-colors hover:text-ink"
+                href="/"
+              >
                 Strona główna
               </a>
             </li>
@@ -140,10 +126,11 @@ const breadcrumbSchema = {
               Od programisty do przedsiębiorcy technologicznego.
             </h1>
 
-            <p class="lede about-rise mt-7 max-w-[46ch]" style="--d:140ms">
-              Cześć, jestem Karol Modelski. Rozwijam własne przedsięwzięcia
-              technologiczne i zapisuję tę drogę — decyzje, eksperymenty i
-              wnioski.
+            <p class="lede about-rise mt-7 max-w-[48ch]" style="--d:140ms">
+              Cześć, jestem Karol Modelski. Przez lata zajmowałem się tworzeniem
+              oprogramowania. Dziś wspólnie z zespołem rozwijam TAU Technologies
+              i uczę się, jak budować firmę, która nie opiera się wyłącznie na
+              moim czasie pracy.
             </p>
 
             <div
@@ -191,12 +178,12 @@ const breadcrumbSchema = {
     <nav
       aria-label="Spis treści"
       data-section-nav
-      class="border-y border-line bg-paper/95 lg:sticky lg:top-16 lg:z-30 lg:backdrop-blur"
+      class="sticky top-16 z-30 border-y border-line bg-paper/95 backdrop-blur"
     >
       <div class="shell">
-        <ul class="flex flex-wrap items-center gap-x-6 text-sm text-ink-soft">
+        <ul class="flex items-center gap-x-6 overflow-x-auto text-sm text-ink-soft [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:overflow-visible">
           {navItems.map(({ href, label }) => (
-            <li>
+            <li class="shrink-0">
               <a
                 href={href}
                 class="inline-flex min-h-11 items-center whitespace-nowrap transition-colors hover:text-ink"
@@ -223,9 +210,14 @@ const breadcrumbSchema = {
             <p class="copy mt-6">
               Rozwijałem się jako frontend developer, między innymi w
               ekosystemie Angulara, pracując nad rozbudowanymi systemami dla
-              dużych organizacji. Technologia nauczyła mnie rozkładać złożone
-              problemy na mniejsze części, szukać przyczyn i sprawdzać
+              dużych organizacji. Programowanie nauczyło mnie rozkładać złożone
+              problemy na mniejsze części, szukać ich przyczyn i sprawdzać
               rozwiązania.
+            </p>
+
+            <p class="copy mt-4">
+              Przez lata poznawanie kolejnych technologii było dla mnie
+              naturalnym sposobem rozwoju.
             </p>
           </div>
 
@@ -244,36 +236,46 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    {/* Rozdział 02 — Produkt (cytat + narracja) */}
-    <section id="produkt" class="section-y border-t border-line bg-paper">
+    {/* Rozdział 02 — Doba */}
+    <section id="doba" class="section-y border-t border-line bg-paper">
       <div class="shell">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-5">
             <p class="chapter-n" aria-hidden="true">
               02
             </p>
-            <p class="eyebrow mt-4">Rozdział 02 · Produkt</p>
-            <h2 class="display-2 mt-6">Od technologii do produktu</h2>
+            <p class="eyebrow mt-4">Rozdział 02 · Doba</p>
+            <h2 class="display-2 mt-6">Doba nadal ma tylko 24 godziny</h2>
           </div>
 
           <div class="lg:col-span-6 lg:col-start-7">
-            <blockquote class="pull-quote">
-              Dobry kod nie zastąpi zrozumienia użytkownika.
-            </blockquote>
-            <p class="copy mt-7">
-              Z czasem coraz ważniejsze stawało się dla mnie pytanie, co
-              właściwie warto zbudować. Przy tworzeniu aplikacji trzeba także
-              ustalić priorytety, porozmawiać z klientem i zdecydować, czego
-              jeszcze nie robić.
+            <p class="copy">
+              Z czasem zmieniały się projekty i narzędzia, ale coraz więcej
+              zadań wyglądało podobnie. Niektóre potrafiłem wykonywać niemal z
+              zamkniętymi oczami. Zaczęło mnie to nudzić.
+            </p>
+            <p class="copy mt-4">
+              Jednocześnie zrozumiałem, że mogę podnosić stawkę i zdobywać
+              kolejne kompetencje, ale jeśli wciąż sprzedaję własny czas, w
+              końcu natrafię na sufit.
+            </p>
+            <p class="copy mt-4">
+              Chciałem wykorzystać doświadczenie w inny sposób.
+            </p>
+            <p class="copy mt-4">
+              Zacząłem czytać książki o biznesie, marketingu i sprzedaży.
+              Szukałem pomysłów na własne produkty cyfrowe i zainteresowałem się
+              produktowaniem usług — budowaniem oferty wokół określonego
+              rezultatu, a nie tylko godzin pracy.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    {/* Rozdział 03 — Biznes */}
+    {/* Rozdział 03 — Produkt */}
     <section
-      id="biznes"
+      id="produkt"
       class="section-y border-t border-line bg-surface-muted"
     >
       <div class="shell">
@@ -282,7 +284,40 @@ const breadcrumbSchema = {
             <p class="chapter-n" aria-hidden="true">
               03
             </p>
-            <p class="eyebrow mt-4">Rozdział 03 · Biznes</p>
+            <p class="eyebrow mt-4">Rozdział 03 · Produkt</p>
+            <h2 class="display-2 mt-6">
+              Umiejętność tworzenia produktu to nie wszystko
+            </h2>
+          </div>
+
+          <div class="lg:col-span-6 lg:col-start-7">
+            <p class="copy">
+              Potrafiłem tworzyć oprogramowanie, ale szybko przekonałem się, że
+              nie odpowiada to na wszystkie pytania. Kto będzie korzystał z
+              mojego produktu? Jak dotrę do tych osób? Dlaczego miałyby mi
+              zaufać i za co byłyby gotowe zapłacić?
+            </p>
+            <blockquote class="pull-quote mt-7">
+              Bez rozpoznawalności, relacji i umiejętności docierania do
+              odbiorców, samo tworzenie produktów nie wystarczało.
+            </blockquote>
+            <p class="copy mt-7">
+              To jeden z powodów, dla których rozwijam także markę osobistą.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Rozdział 04 — Biznes */}
+    <section id="biznes" class="section-y border-t border-line bg-paper">
+      <div class="shell">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-5">
+            <p class="chapter-n" aria-hidden="true">
+              04
+            </p>
+            <p class="eyebrow mt-4">Rozdział 04 · Biznes</p>
             <h2 class="display-2 mt-6">Od produktu do biznesu</h2>
 
             <a
@@ -299,23 +334,29 @@ const breadcrumbSchema = {
 
           <div class="lg:col-span-6 lg:col-start-7">
             <p class="copy">
-              Dzisiaj wspólnie z zespołem rozwijam Tau Technologies. Uczę się
-              pozyskiwać klientów, projektować ofertę, prowadzić sprzedaż i
-              organizować pracę tak, żeby biznes był powtarzalny i rentowny.
+              Dzisiaj wspólnie z zespołem rozwijam TAU Technologies. Pomagamy
+              przedsiębiorcom tworzyć produkty cyfrowe i rozwiązywać problemy
+              biznesowe za pomocą systemów oraz automatyzacji.
+            </p>
+            <p class="copy mt-4">
+              Moja rola skupia się na rozwoju biznesu, zrozumieniu potrzeb
+              klientów, projektowaniu oferty i organizacji współpracy. Zespół
+              odpowiada za techniczną realizację.
             </p>
             <blockquote class="pull-quote mt-7">
-              Nie mam jeszcze gotowego przepisu na skalowanie firmy. Dokumentuję
-              proces jego poszukiwania.
+              Chcę nauczyć się budować firmę, która potrafi dostarczać wartość
+              klientom w powtarzalny sposób. Nie mam gotowej recepty.
+              Dokumentuję proces jej poszukiwania.
             </blockquote>
           </div>
         </div>
       </div>
     </section>
 
-    {/* Rozdział 04 — Skill Stacking */}
+    {/* Rozdział 05 — Skill Stacking */}
     <section
       id="skill-stacking"
-      class="section-y border-t border-line bg-paper"
+      class="section-y border-t border-line bg-surface-muted"
     >
       <div class="shell">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
@@ -333,22 +374,34 @@ const breadcrumbSchema = {
 
           <div class="lg:col-span-6 lg:col-start-7">
             <p class="chapter-n" aria-hidden="true">
-              04
+              05
             </p>
-            <p class="eyebrow mt-4">Rozdział 04 · Skill Stacking</p>
+            <p class="eyebrow mt-4">Rozdział 05 · Skill Stacking</p>
             <h2 class="display-2 mt-6">
               Skill Stacking — kompetencje, które się uzupełniają
             </h2>
 
             <p class="mt-6 font-heading text-lg leading-snug font-semibold text-balance text-ink sm:text-xl">
-              Inżynieria oprogramowania → myślenie produktowe → marketing →
-              sprzedaż → organizacja biznesu.
+              Technologia → myślenie produktowe → marketing → sprzedaż →
+              organizacja biznesu.
             </p>
 
             <p class="copy mt-4">
-              Nie chodzi o to, by zostać ekspertem od wszystkiego, ale o to, by
-              lepiej rozumieć zależności między tymi obszarami.
+              Nie chodzi mi o zostanie ekspertem w każdej dziedzinie. Chcę
+              rozumieć zależności między nimi, lepiej rozmawiać z klientami i
+              podejmować bardziej świadome decyzje.
             </p>
+
+            <a
+              href="/wiedza/skill-stacking/"
+              class="group mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
+            >
+              <span class="u-sweep">Przeczytaj o Skill Stackingu</span>
+              <ArrowRight
+                className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </a>
           </div>
         </div>
 
@@ -361,18 +414,15 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    {/* Rozdział 05 — Wartości (manifest) */}
-    <section
-      id="wartosci"
-      class="section-y border-t border-line bg-surface-muted"
-    >
+    {/* Rozdział 06 — Wartości */}
+    <section id="wartosci" class="section-y border-t border-line bg-paper">
       <div class="shell">
         <div class="flex flex-wrap items-end justify-between gap-6">
           <div class="max-w-3xl">
             <p class="chapter-n" aria-hidden="true">
-              05
+              06
             </p>
-            <p class="eyebrow mt-4">Rozdział 05 · Wartości</p>
+            <p class="eyebrow mt-4">Rozdział 06 · Wartości</p>
             <h2 class="display-2 mt-6">W co wierzę</h2>
           </div>
           <p class="tag-mono text-ink-soft">
@@ -396,35 +446,24 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    {/* Rozdział 06 — Teraz */}
+    {/* Rozdział 07 — Dalszy ciąg */}
     <section
-      id="teraz"
+      id="dalej"
       class="force-dark on-ink section-y border-t border-line bg-ink text-paper"
     >
       <div class="shell">
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
           <div class="lg:col-span-7">
-            <p class="eyebrow">Rozdział 06 · Teraz</p>
-            <h2 class="display-2 mt-6">Co buduję teraz?</h2>
-
-            <ul class="mt-8 border-t border-paper/15">
-              {current.map(({ name, description, href }) => (
-                <li class="border-b border-paper/15">
-                  <a
-                    href={href}
-                    class="group flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-                  >
-                    <span class="font-heading text-xl leading-snug font-semibold text-paper transition-colors group-hover:text-signal-bright sm:text-2xl">
-                      <span class="u-sweep">{name}</span>
-                    </span>
-                    <span class="text-sm text-paper/70">{description}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <p class="eyebrow">Rozdział 07 · Dalszy ciąg</p>
+            <h2 class="display-2 mt-6">Śledź dalszą część tej historii</h2>
+            <p class="copy mt-6">
+              TAU Technologies, Growth Lab i Dziennik Foundera to różne sposoby,
+              w jaki rozwijam swoje kompetencje przedsiębiorcy. Jeśli interesuje
+              Cię, co wydarzy się dalej, dołącz do Dziennika Foundera.
+            </p>
           </div>
 
-          <div class="lg:col-span-4 lg:col-start-9 lg:self-end">
+          <div class="lg:col-span-4 lg:col-start-9">
             <a
               href="/newsletter/"
               class={cn(
@@ -432,12 +471,9 @@ const breadcrumbSchema = {
                 "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] bg-paper px-6 py-3 text-center text-base text-balance whitespace-normal text-ink hover:bg-paper/85"
               )}
             >
-              Śledź kolejne etapy
+              Dołącz do Dziennika Foundera
               <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
             </a>
-            <p class="mt-3 text-sm text-paper/70">
-              Dołącz do Dziennika Foundera.
-            </p>
           </div>
         </div>
       </div>

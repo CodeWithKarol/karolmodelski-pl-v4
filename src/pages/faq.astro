@@ -17,7 +17,7 @@ const siteRoot = new URL("/", siteURL).toString()
 
 const metaTitle = "Najczęstsze pytania | Karol Modelski"
 const metaDescription =
-  "Dowiedz się, czym jest Growth Lab, o czym piszę i jak można się ze mną skontaktować."
+  "Najczęstsze pytania o TAU Technologies, Growth Lab, Dziennik Foundera i kontakt."
 
 const normalize = (value: string) =>
   value
@@ -94,7 +94,7 @@ const breadcrumbSchema = {
       breadcrumb="FAQ"
       eyebrow="FAQ"
       title="Najczęstsze pytania"
-      lede="Dowiedz się, czym jest Growth Lab, o czym piszę i jak można się ze mną skontaktować."
+      lede="Najczęstsze pytania o TAU Technologies, Growth Lab, Dziennik Foundera i kontakt."
     >
       <p class="tag-mono text-ink-soft">
         {faqAll.length} {pluralPl(faqAll.length, "pytanie", "pytania", "pytań")}
@@ -144,7 +144,7 @@ const breadcrumbSchema = {
                   type="button"
                   data-faq-category="all"
                   aria-pressed="true"
-                  class="inline-flex min-h-9 items-center gap-2 rounded-[4px] border border-line px-3 text-sm text-ink transition-colors hover:text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper lg:w-full lg:justify-between lg:rounded-[4px] lg:border-transparent lg:px-3 lg:py-2 lg:text-ink-soft lg:aria-pressed:border-transparent lg:aria-pressed:bg-paper lg:aria-pressed:font-medium lg:aria-pressed:text-ink"
+                  class="inline-flex min-h-11 items-center gap-2 rounded-[4px] border border-line px-3 text-sm text-ink transition-colors hover:text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper lg:w-full lg:justify-between lg:rounded-[4px] lg:border-transparent lg:px-3 lg:py-2 lg:text-ink-soft lg:aria-pressed:border-transparent lg:aria-pressed:bg-paper lg:aria-pressed:font-medium lg:aria-pressed:text-ink"
                 >
                   Wszystkie
                   <span class="font-mono text-[10px] opacity-70">
@@ -156,7 +156,7 @@ const breadcrumbSchema = {
                     type="button"
                     data-faq-category={category.id}
                     aria-pressed="false"
-                    class="inline-flex min-h-9 items-center gap-2 rounded-[4px] border border-line px-3 text-sm text-ink transition-colors hover:text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper lg:w-full lg:justify-between lg:rounded-[4px] lg:border-transparent lg:px-3 lg:py-2 lg:text-ink-soft lg:aria-pressed:border-transparent lg:aria-pressed:bg-paper lg:aria-pressed:font-medium lg:aria-pressed:text-ink"
+                    class="inline-flex min-h-11 items-center gap-2 rounded-[4px] border border-line px-3 text-sm text-ink transition-colors hover:text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper lg:w-full lg:justify-between lg:rounded-[4px] lg:border-transparent lg:px-3 lg:py-2 lg:text-ink-soft lg:aria-pressed:border-transparent lg:aria-pressed:bg-paper lg:aria-pressed:font-medium lg:aria-pressed:text-ink"
                   >
                     {category.navLabel}
                     <span class="font-mono text-[10px] opacity-70">
@@ -213,9 +213,9 @@ const breadcrumbSchema = {
             <p class="eyebrow">Newsletter</p>
             <h2 class="display-2 mt-6">Dołącz do Dziennika Foundera.</h2>
             <p class="mt-6 max-w-[38rem] text-lg leading-relaxed text-pretty text-paper/80 sm:text-xl">
-              Bezpłatny newsletter o budowaniu firmy, rozwijaniu kompetencji i
-              podejmowaniu decyzji biznesowych. Dzielę się w nim tym, czego uczę
-              się podczas rozwijania przedsięwzięć technologicznych.
+              Historie z budowania TAU Technologies, decyzje, eksperymenty i
+              lekcje z przedsiębiorczości. Na początek pięć wiadomości
+              powitalnych, a następnie regularne wydania w piątki.
             </p>
 
             <div class="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
@@ -226,7 +226,7 @@ const breadcrumbSchema = {
                   "h-auto min-h-12 w-full gap-2 rounded-[6px] bg-paper px-6 py-3 text-center text-base text-ink hover:bg-paper/85 sm:w-auto"
                 )}
               >
-                Dołącz do newslettera
+                Dołącz do Dziennika Foundera
                 <ArrowRight aria-hidden="true" />
               </a>
               <a

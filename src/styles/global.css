@@ -249,10 +249,8 @@ main section li:has(a:focus-visible) {
 }
 
 /* Kotwice sekcji nie chowają się pod sticky nagłówkiem + paskiem sekcji. */
-@media (min-width: 64rem) {
-  main:has([data-section-nav]) section[id] {
-    scroll-margin-top: 8rem;
-  }
+main:has([data-section-nav]) section[id] {
+  scroll-margin-top: 8rem;
 }
 
 /* Kotwice sekcji nie chowają się pod sticky nagłówkiem (h-16 = 4rem). */
@@ -423,7 +421,7 @@ a:focus-visible .u-sweep::after,
 /* Etykieta techniczna – bez kreski, do adnotacji przy ilustracjach */
 .tag-mono {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.4;
   letter-spacing: 0.16em;
   text-transform: uppercase;

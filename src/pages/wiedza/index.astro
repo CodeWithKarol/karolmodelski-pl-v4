@@ -8,21 +8,24 @@ import WiedzaLibrary from "@/components/wiedza-library.astro"
 import SectionCopy from "@/components/section-copy.astro"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { formatDate } from "@/lib/format"
 import { ArrowRight } from "lucide-react"
 import { getCollection } from "astro:content"
 import { WIEDZA_CATEGORIES } from "@/data/wiedza"
+import { upcomingPreviews, wiedzaUpcoming } from "@/data/previews"
 
 const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
 const pageURL = new URL("/wiedza/", siteURL).toString()
 const siteRoot = new URL("/", siteURL).toString()
 
-const metaTitle = "Biblioteka wiedzy — Karol Modelski"
+const metaTitle = "Wiedza — Karol Modelski"
 const metaDescription =
-  "Koncepcje i praktyczne wnioski o marketingu, sprzedaży, technologii i przedsiębiorczości."
+  "Artykuły o produktach cyfrowych, marketingu, sprzedaży, technologii i budowaniu firmy."
 
 const entries = (await getCollection("wiedza")).sort(
   (a, b) => a.data.order - b.data.order
 )
+const upcoming = upcomingPreviews(wiedzaUpcoming)
 
 const breadcrumbSchema = {
   "@type": "BreadcrumbList",
@@ -68,9 +71,12 @@ const breadcrumbSchema = {
 
       <div class="shell pt-6 pb-14 sm:pt-8 sm:pb-20">
         <nav aria-label="Ścieżka nawigacji" class="border-b border-line pb-4">
-          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] tracking-[0.14em] text-ink-soft uppercase">
+          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] tracking-[0.14em] text-ink-soft uppercase">
             <li>
-              <a class="transition-colors hover:text-ink" href="/">
+              <a
+                class="inline-flex min-h-11 items-center transition-colors hover:text-ink"
+                href="/"
+              >
                 Strona główna
               </a>
             </li>
@@ -87,27 +93,40 @@ const breadcrumbSchema = {
               Wiedza · Biblioteka przedsiębiorcy
             </p>
             <h1 class="display-1 w-rise mt-6" style="--d:70ms">
-              Biblioteka wiedzy przedsiębiorcy.
+              Wiedza, którą próbuję stosować w praktyce.
             </h1>
             <p class="lede w-rise mt-7 max-w-[46ch]" style="--d:140ms">
-              Koncepcje i praktyczne wnioski z literatury biznesowej,
-              technologii oraz budowania własnych przedsięwzięć.
+              Koncepcje biznesowe, modele myślenia i doświadczenia z budowania
+              firmy technologicznej. Artykuły o tym, jak przygotować produkt,
+              rozumieć klientów i podejmować kolejne decyzje.
             </p>
             <p class="tag-mono w-rise mt-6 text-ink-soft" style="--d:180ms">
               {entries.length > 0
                 ? `${String(entries.length).padStart(2, "0")} publikacji · ${String(WIEDZA_CATEGORIES.length).padStart(2, "0")} obszarów`
                 : `Publikacje w przygotowaniu · ${String(WIEDZA_CATEGORIES.length).padStart(2, "0")} obszarów`}
             </p>
-            <div class="w-rise mt-8" style="--d:220ms">
+            <div
+              class="w-rise mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center"
+              style="--d:220ms"
+            >
               <a
-                href="#kategorie"
+                href="#publikacje"
                 class={cn(
                   buttonVariants({ size: "lg" }),
                   "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
                 )}
               >
-                Przeglądaj kategorie
+                Zobacz najnowsze artykuły
                 <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
+              </a>
+              <a
+                href="#kategorie"
+                class={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                  "h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
+                )}
+              >
+                Przeglądaj kategorie
               </a>
             </div>
           </div>
@@ -175,7 +194,8 @@ const breadcrumbSchema = {
           <div class="mt-12 grid grid-cols-1 gap-10 border-t border-line pt-10 lg:grid-cols-12 lg:items-end lg:gap-16">
             <div class="lg:col-span-7">
               <p class="font-heading text-[clamp(1.6rem,1.2rem+1.6vw,2.5rem)] leading-[1.15] font-semibold text-balance text-ink">
-                Pracuję nad kolejnymi materiałami.
+                Pracuję nad pierwszymi materiałami. Zobacz, jakie artykuły
+                planuję opublikować.
               </p>
               <p class="copy mt-5 max-w-[52ch]">
                 Wróć później lub dołącz do Dziennika Foundera.
@@ -183,13 +203,13 @@ const breadcrumbSchema = {
             </div>
             <div class="lg:col-span-4 lg:col-start-9">
               <a
-                href="/newsletter/"
+                href="#w-przygotowaniu"
                 class={cn(
-                  buttonVariants({ size: "lg" }),
+                  buttonVariants({ variant: "outline", size: "lg" }),
                   "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal"
                 )}
               >
-                Dołącz do Dziennika Foundera
+                Zobacz planowane artykuły
                 <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
               </a>
             </div>
@@ -198,17 +218,52 @@ const breadcrumbSchema = {
       </div>
     </section>
 
+    {/* 03 · W przygotowaniu — najbliższe zapowiedzi redakcyjne. */}
+    <section
+      id="w-przygotowaniu"
+      class="section-y border-t border-line bg-surface-muted"
+    >
+      <div class="shell">
+        <div class="max-w-3xl">
+          <p class="eyebrow">03 · W przygotowaniu</p>
+          <h2 class="display-2 mt-6">W przygotowaniu</h2>
+          <p class="copy mt-6">
+            Kolejne artykuły planuję publikować co drugi poniedziałek. Na
+            początku przewidziałem kilka dodatkowych publikacji.
+          </p>
+        </div>
+
+        {upcoming.length > 0 ? (
+          <ol class="mt-12 grid grid-cols-1 gap-x-14 border-t border-line md:grid-cols-2">
+            {upcoming.map((item) => (
+              <li class="border-b border-line py-7">
+                <p class="tag-mono text-signal-ink">
+                  Planowana publikacja: {formatDate(new Date(item.date))} —{" "}
+                  {item.title}
+                </p>
+                <p class="copy mt-2 text-base">{item.summary}</p>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p class="copy mt-10 border-t border-line pt-6">
+            Kolejne materiały są w przygotowaniu.
+          </p>
+        )}
+      </div>
+    </section>
+
     <SectionCopy
       id="podejscie"
-      eyebrow="03 · Podejście"
+      eyebrow="04 · Podejście"
       title="Jak podchodzę do wiedzy"
       layout="statement"
-      surface="sand"
+      surface="paper"
     >
       <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
-        Nie chcę jedynie streszczać książek. Interesuje mnie, jak ich koncepcje
-        sprawdzają się w praktyce. Oddzielam to, co przeczytałem, od tego, co
-        sam zaobserwowałem.
+        Nie chcę jedynie streszczać książek. Interesuje mnie, jak opisywane w
+        nich koncepcje mają się do rzeczywistego prowadzenia firmy. Oddzielam
+        to, czego dowiedziałem się ze źródeł, od własnych obserwacji i opinii.
       </p>
     </SectionCopy>
 
@@ -219,7 +274,7 @@ const breadcrumbSchema = {
       <div class="shell">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-7">
-            <p class="eyebrow">04 · Newsletter</p>
+            <p class="eyebrow">05 · Newsletter</p>
             <h2 class="display-2 mt-6">
               Zobacz, jak stosuję wiedzę w praktyce
             </h2>

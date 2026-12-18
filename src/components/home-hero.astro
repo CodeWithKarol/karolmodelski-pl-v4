@@ -8,11 +8,12 @@ import portrait from "@/assets/images/karol-modelski-portrait.webp"
 /** Spis treści strony głównej — edytorskie folio i kotwice nawigacji. */
 const index = [
   { n: "01", label: "O mnie", href: "#o-mnie" },
-  { n: "02", label: "Przedsięwzięcia", href: "#przedsiewziecia" },
-  { n: "03", label: "Filozofia", href: "#filozofia" },
-  { n: "04", label: "Dziennik", href: "#newsletter" },
-  { n: "05", label: "Wiedza", href: "#wiedza" },
-  { n: "06", label: "Kontakt", href: "#kontakt" },
+  { n: "02", label: "Co buduję", href: "#co-buduje" },
+  { n: "03", label: "Tematy", href: "#tematy" },
+  { n: "04", label: "Zapowiedzi", href: "#zapowiedzi" },
+  { n: "05", label: "Dziennik", href: "#newsletter" },
+  { n: "06", label: "Wiedza", href: "#wiedza" },
+  { n: "07", label: "Kontakt", href: "#kontakt" },
 ]
 ---
 
@@ -43,46 +44,43 @@ const index = [
     </p>
 
     <h1 class="hero__title hero__rise" style="--d:70ms">
-      <span>Od technologii</span>
-      <span class="hero__title-2">do przedsiębiorczości.</span>
+      <span>Buduję firmę technologiczną.</span>
+      <span class="hero__title-2">
+        Dzielę się tym, czego uczę się po drodze.
+      </span>
     </h1>
 
-    <p class="lede hero__lede hero__rise mt-7" style="--d:140ms">
-      Od tworzenia oprogramowania do budowania własnych przedsięwzięć.
+    <p class="copy hero__copy hero__rise mt-6" style="--d:140ms">
+      Wspólnie z zespołem rozwijam TAU Technologies. Pokazuję kulisy budowania
+      firmy — od pozyskiwania klientów i tworzenia produktów po decyzje
+      biznesowe, eksperymenty i lekcje z popełnianych błędów.
     </p>
 
-    <p class="copy hero__copy hero__rise mt-4" style="--d:190ms">
-      Wspólnie z zespołem rozwijam Tau Technologies — studio produktów
-      cyfrowych. Na tej stronie pokazuję, jak buduję własny biznes: od tworzenia
-      oferty i pozyskiwania klientów po decyzje produktowe, eksperymenty i
-      rozwój zespołu. Również wtedy, gdy nie znam jeszcze odpowiedzi.
-    </p>
-
-    <div class="hero__actions hero__rise" style="--d:240ms">
+    <div class="hero__actions hero__rise" style="--d:190ms">
       <a
-        href="/przedsiewziecia/#tau-technologies"
+        href="/newsletter/"
         class={cn(
           buttonVariants({ size: "lg" }),
           "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
         )}
       >
-        Poznaj Tau Technologies
+        Dołącz do Dziennika Foundera
         <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
       </a>
       <a
-        href="/o-mnie/"
+        href="/przedsiewziecia/#tau-technologies"
         class={cn(
           buttonVariants({ variant: "outline", size: "lg" }),
           "h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
         )}
       >
-        Poznaj moją drogę
+        Poznaj TAU Technologies
       </a>
     </div>
 
     <nav
       class="hero__index hero__rise"
-      style="--d:300ms"
+      style="--d:240ms"
       aria-label="Spis treści strony"
     >
       <span class="hero__index-label" aria-hidden="true">
@@ -146,7 +144,7 @@ const index = [
   /* Dwuwierszowy nagłówek: obie linie w pełnym kontraście, druga nieco
      mniejsza — razem jedna, mocna deklaracja. */
   .hero__title {
-    max-width: 16ch;
+    max-width: 22ch;
     margin-top: 1.5rem;
     font-family: var(--font-heading);
     font-size: clamp(2.35rem, 9vw, 3.75rem);
@@ -154,6 +152,7 @@ const index = [
     font-weight: 600;
     letter-spacing: -0.045em;
     color: var(--ink);
+    text-wrap: balance;
   }
 
   .hero__title span {
@@ -162,18 +161,14 @@ const index = [
 
   .hero__title-2 {
     margin-top: 0.1em;
-    font-size: 0.66em;
+    font-size: 0.62em;
     font-weight: 600;
     letter-spacing: -0.04em;
     color: var(--ink);
   }
 
-  .hero__lede {
-    max-width: 44ch;
-  }
-
   .hero__copy {
-    max-width: 52ch;
+    max-width: 54ch;
   }
 
   .hero__actions {
@@ -184,7 +179,7 @@ const index = [
     margin-top: 1.5rem;
   }
 
-  /* Mobile: najpierw nagłówek, lead i CTA, dopiero potem dłuższy opis.
+  /* Mobile: najpierw nagłówek i CTA, dopiero potem dłuższy opis.
      Dzięki temu przyciski mieszczą się w pierwszym ekranie. */
   @media (max-width: 59.999rem) {
     .hero__inner {
@@ -197,15 +192,11 @@ const index = [
     .hero__title {
       order: 2;
     }
-    .hero__lede {
-      order: 3;
-      margin-top: 1.5rem;
-    }
     .hero__actions {
-      order: 4;
+      order: 3;
     }
     .hero__copy {
-      order: 5;
+      order: 4;
       margin-top: 1.25rem;
       font-size: 1rem;
       line-height: 1.55;
@@ -214,7 +205,7 @@ const index = [
       padding-bottom: 2.25rem;
     }
     .hero__scroll {
-      order: 6;
+      order: 5;
       align-self: flex-start;
       margin-top: 1.25rem;
     }
@@ -302,13 +293,17 @@ const index = [
 
     .hero__inner {
       margin-top: 0;
-      padding-top: clamp(7rem, 14vh, 10rem);
+      padding-top: clamp(5.5rem, 11vh, 8rem);
       padding-bottom: clamp(2rem, 5vh, 3.5rem);
     }
 
     .hero__title {
-      max-width: 18ch;
-      font-size: clamp(3.4rem, 6vw, 5.75rem);
+      max-width: 17ch;
+      font-size: clamp(2.9rem, 4.7vw, 4.5rem);
+    }
+
+    .hero__title-2 {
+      font-size: 0.66em;
     }
 
     .hero__scroll {
@@ -320,7 +315,7 @@ const index = [
       flex-direction: column;
       align-items: flex-start;
       gap: 0.75rem;
-      max-width: 32rem;
+      max-width: 34rem;
       margin-top: 3rem;
       padding-top: 1.25rem;
       border-top: 1px solid var(--line);

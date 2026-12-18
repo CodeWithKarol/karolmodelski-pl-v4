@@ -42,7 +42,7 @@ const searchData = (entry: CollectionEntry<"wiedza">) =>
       <input
         id="wiedza-search"
         type="search"
-        placeholder="Szukaj artykułów..."
+        placeholder="Szukaj artykułów…"
         autocomplete="off"
         data-wiedza-search
         class="mt-2 h-11 w-full rounded-[6px] border border-line bg-paper px-3 text-sm text-ink placeholder:text-ink-soft focus:border-signal focus:ring-2 focus:ring-signal/30 focus:outline-none"
@@ -60,7 +60,7 @@ const searchData = (entry: CollectionEntry<"wiedza">) =>
           type="button"
           data-wiedza-filter="all"
           aria-pressed="true"
-          class="wiedza-filter tag-mono min-h-9 cursor-pointer border border-line px-3 text-ink-soft transition-colors hover:border-ink/30 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
+          class="wiedza-filter tag-mono min-h-11 cursor-pointer border border-line px-3 text-ink-soft transition-colors hover:border-ink/30 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
         >
           Wszystkie
         </button>
@@ -69,7 +69,7 @@ const searchData = (entry: CollectionEntry<"wiedza">) =>
             type="button"
             data-wiedza-filter={id}
             aria-pressed="false"
-            class="wiedza-filter tag-mono min-h-9 cursor-pointer border border-line px-3 text-ink-soft transition-colors hover:border-ink/30 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
+            class="wiedza-filter tag-mono min-h-11 cursor-pointer border border-line px-3 text-ink-soft transition-colors hover:border-ink/30 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
           >
             {label}
           </button>
@@ -122,8 +122,8 @@ const searchData = (entry: CollectionEntry<"wiedza">) =>
     hidden
   >
     <p>
-      Nie znaleziono artykułów pasujących do wyszukiwania. Spróbuj innej frazy
-      lub wyczyść filtry.
+      Nie znalazłem artykułów pasujących do Twojego wyszukiwania. Spróbuj innej
+      frazy lub wyczyść filtry.
     </p>
     <button
       type="button"

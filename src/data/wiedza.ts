@@ -27,7 +27,7 @@ export const WIEDZA_CATEGORIES: {
   {
     id: "budowanie-biznesu",
     label: "Budowanie biznesu",
-    description: "modele, ekonomika, produktowanie i zespoły.",
+    description: "modele, ekonomika, produktowanie usług i zespoły.",
   },
   {
     id: "produkty-cyfrowe",
@@ -37,12 +37,12 @@ export const WIEDZA_CATEGORIES: {
   {
     id: "ai-i-automatyzacja",
     label: "AI i automatyzacja",
-    description: "praktyczne zastosowania, ograniczenia i procesy.",
+    description: "zastosowania, ograniczenia i procesy.",
   },
   {
     id: "skill-stacking",
     label: "Skill Stacking",
-    description: "rozwój kompetencji, nauka i zastosowanie wiedzy.",
+    description: "rozwój i łączenie kompetencji.",
   },
 ]
 

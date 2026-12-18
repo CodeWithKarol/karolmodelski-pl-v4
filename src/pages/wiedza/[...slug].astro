@@ -72,8 +72,7 @@ if (entry.data.sources.length > 0) {
   if (!tocItems.some((item) => item.slug === sourcesSlug)) {
     tocItems.push({
       slug: sourcesSlug,
-      label:
-        entry.data.tocLabels[sourcesSlug] ?? "Źródła i materiały dodatkowe",
+      label: entry.data.tocLabels[sourcesSlug] ?? "Źródła",
     })
   }
 }

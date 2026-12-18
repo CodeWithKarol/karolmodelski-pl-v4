@@ -6,6 +6,8 @@ import PageHero from "@/components/page-hero.astro"
 import Illustration from "@/components/illustration.astro"
 import IllustrationPlate from "@/components/illustration-plate.astro"
 import { experiments } from "@/data/experiments"
+import { isUpcomingDate } from "@/data/previews"
+import { formatDate } from "@/lib/format"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { ArrowRight } from "lucide-react"
@@ -17,7 +19,13 @@ const growthLabURL = new URL("/growth-lab/", siteURL).toString()
 
 const metaTitle = "Eksperymenty – Growth Lab | Karol Modelski"
 const metaDescription =
-  "Lista eksperymentów Growth Lab: Meta Ads, landing page Tau, mierniki i statusy."
+  "Planowane eksperymenty Growth Lab: Meta Ads, landing page TAU, AI Lead Manager — hipotezy, mierniki i daty publikacji."
+
+const upcomingExperiments = experiments
+  .filter(
+    (experiment) => !experiment.href && isUpcomingDate(experiment.plannedAt)
+  )
+  .sort((a, b) => a.plannedAt.localeCompare(b.plannedAt))
 
 const breadcrumbSchema = {
   "@type": "BreadcrumbList",
@@ -65,11 +73,12 @@ const breadcrumbSchema = {
       parent={{ label: "Growth Lab", href: "/growth-lab/" }}
       eyebrow="Eksperymenty · Growth Lab"
       title="Eksperymenty"
-      lede="Lista eksperymentów Growth Lab — od pytania i hipotezy do wniosków."
+      lede="Hipotezy, sposób pomiaru i zapowiedzi publikacji z Growth Lab."
     >
       <p class="copy max-w-xl">
-        Każdy eksperyment ma numer, status i mierniki. Wyniki publikuję tylko
-        wtedy, gdy pozwalają wyciągnąć wniosek i nie naruszają poufności.
+        Statusy prowadzenia podaję wyłącznie zgodnie z rzeczywistym stanem. Daty
+        publikacji kart nie są terminami startu, zakończenia ani wyników
+        eksperymentów.
       </p>
 
       <IllustrationPlate slot="aside" caption="Eksperyment" index="Il. 04">
@@ -80,37 +89,63 @@ const breadcrumbSchema = {
     <section class="section-y border-t border-line bg-surface-muted">
       <div class="shell">
         <div class="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p class="eyebrow">01 · Lista</p>
-            <h2 class="display-2 mt-6">Zapisane eksperymenty</h2>
+          <div class="max-w-3xl">
+            <p class="eyebrow">01 · Zapowiedzi</p>
+            <h2 class="display-2 mt-6">Eksperymenty i zapowiedzi</h2>
           </div>
 
           <p class="tag-mono text-ink-soft">
-            {String(experiments.length).padStart(2, "0")} eksperymenty
+            {String(upcomingExperiments.length).padStart(2, "0")} zaplanowane
           </p>
         </div>
 
-        <div class="mt-10 border-t border-line">
-          {experiments.map(({ id, title, status, question, measures }) => (
-            <article class="border-b border-line py-7">
-              <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <span class="tag-mono text-signal-ink">{id}</span>
-                <h3 class="font-heading text-xl leading-snug font-semibold text-balance text-ink sm:text-2xl">
-                  {title}
-                </h3>
-                <span class="tag-mono border border-line px-2 py-0.5 text-ink-soft">
-                  {status}
-                </span>
-              </div>
+        <p class="copy mt-6 max-w-[65ch]">
+          Nowe karty eksperymentów planuję publikować co cztery tygodnie, w
+          poniedziałki. Późniejsze obserwacje będę dopisywać do poszczególnych
+          eksperymentów, gdy pojawią się dane.
+        </p>
 
-              <p class="copy mt-3 text-base">{question}</p>
+        {upcomingExperiments.length > 0 ? (
+          <div class="mt-10 border-t border-line">
+            {upcomingExperiments.map(
+              ({ id, title, status, plannedAt, description }) => (
+                <article class="border-b border-line py-7">
+                  <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                    <span class="tag-mono text-signal-ink">
+                      Planowana publikacja: {formatDate(new Date(plannedAt))} ·{" "}
+                      {id}
+                    </span>
+                    <span class="tag-mono border border-line px-2 py-0.5 text-ink-soft">
+                      Status: {status}
+                    </span>
+                  </div>
+                  <h3 class="mt-3 font-heading text-xl leading-snug font-semibold text-balance text-ink sm:text-2xl">
+                    {title}
+                  </h3>
 
-              <p class="mt-2 text-sm text-ink-soft">
-                <span class="tag-mono">Mierniki:</span> {measures}
-              </p>
-            </article>
-          ))}
-        </div>
+                  <p class="copy mt-3 max-w-[65ch] text-base">{description}</p>
+
+                  <a
+                    href="/newsletter/"
+                    class="group mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
+                  >
+                    <span class="u-sweep">
+                      Śledź Growth Lab w Dzienniku Foundera
+                    </span>
+                    <ArrowRight
+                      className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </article>
+              )
+            )}
+          </div>
+        ) : (
+          <p class="copy mt-10 border-t border-line pt-6">
+            Kolejne materiały są w przygotowaniu.
+          </p>
+        )}
 
         <div class="mt-8 flex flex-col items-start gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:gap-8">
           <a
@@ -148,7 +183,7 @@ const breadcrumbSchema = {
                 "h-auto min-h-12 w-full gap-2 rounded-[6px] bg-paper px-6 py-3 text-center text-base text-balance whitespace-normal text-ink hover:bg-paper/85"
               )}
             >
-              Dołącz do newslettera
+              Dołącz do Dziennika Foundera
               <ArrowRight />
             </a>
           </div>

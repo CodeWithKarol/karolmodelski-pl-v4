@@ -10,8 +10,10 @@ import IllustrationPlate from "@/components/illustration-plate.astro"
 import { Image } from "astro:assets"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { formatDate } from "@/lib/format"
 import { ArrowRight } from "lucide-react"
 import portrait from "@/assets/images/karol-modelski-portrait.webp"
+import { newsletterUpcoming, upcomingPreviews } from "@/data/previews"
 
 const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
 const pageURL = new URL("/newsletter/", siteURL).toString()
@@ -19,35 +21,57 @@ const siteRoot = new URL("/", siteURL).toString()
 
 const metaTitle = "Dziennik Foundera — Karol Modelski"
 const metaDescription =
-  "Historie, decyzje i eksperymenty z budowania biznesu technologicznego."
+  "Historie, decyzje i lekcje z budowania TAU Technologies. Pięć wiadomości powitalnych i regularne wydania."
 
-const topics = [
-  "Od Angulara do własnych klientów.",
-  "Trzy osoby, jedna marka.",
-  "Dlaczego lead nie jest jeszcze klientem.",
-  "Co zmienia etapowanie produktu.",
+const included = [
+  {
+    title: "Kulisy TAU Technologies.",
+    description: "Jak rozwijamy wspólną markę, ofertę i sposób współpracy.",
+  },
+  {
+    title: "Decyzje biznesowe.",
+    description: "Co próbuję zrobić, dlaczego i jakie mam wątpliwości.",
+  },
+  {
+    title: "Eksperymenty.",
+    description:
+      "Czego dowiaduję się z pozyskiwania klientów, sprzedaży i automatyzacji procesów.",
+  },
+  {
+    title: "Wiedzę w praktyce.",
+    description: "Jak odnoszę koncepcje biznesowe do rzeczywistych sytuacji.",
+  },
 ]
 
 const faq = [
   {
-    question: "Jak często?",
+    question: "Czy Dziennik Foundera jest o programowaniu?",
     answer:
-      "Częstotliwość wysyłki zostanie ustalona po uruchomieniu newslettera.",
+      "Technologia pozostaje moim punktem wyjścia, ale głównym tematem jest budowanie biznesu.",
   },
   {
-    question: "Czy to newsletter o programowaniu?",
+    question: "Jak często otrzymam wiadomości?",
     answer:
-      "Technologia jest punktem wyjścia, ale główny temat to budowanie biznesu.",
+      "Po potwierdzeniu zapisu otrzymasz pięć wiadomości powitalnych w dniach 0, 2, 4, 6 i 8. Później planuję jedno regularne wydanie tygodniowo, zwykle w piątek.",
   },
   {
     question: "Czy mogę się wypisać?",
-    answer: "Tak, za pomocą mechanizmu rezygnacji w wiadomości, po wdrożeniu.",
+    answer:
+      "Tak. W każdej wiadomości znajdziesz link umożliwiający rezygnację z subskrypcji.",
   },
   {
-    question: "Czy znajdę wcześniejsze wydania?",
-    answer: "Archiwum pojawi się wraz z publikacjami.",
+    question: "Czy dostanę wcześniejsze regularne wydania?",
+    answer:
+      "Zapis daje dostęp do wiadomości powitalnych oraz kolejnych regularnych wydań po zakończeniu serii. Wcześniejsze wydania mogą pojawić się w archiwum.",
+  },
+  {
+    question: "Czy mogę odpowiedzieć na wiadomość?",
+    answer:
+      "Tak. Chętnie przeczytam, nad czym pracujesz i z jakimi wyzwaniami się mierzysz.",
   },
 ]
+
+const upcomingEditions = upcomingPreviews(newsletterUpcoming)
 
 const breadcrumbSchema = {
   "@type": "BreadcrumbList",
@@ -62,7 +86,7 @@ const breadcrumbSchema = {
     {
       "@type": "ListItem",
       position: 2,
-      name: "Newsletter",
+      name: "Dziennik Foundera",
       item: pageURL,
     },
   ],
@@ -94,15 +118,18 @@ const breadcrumbSchema = {
 
       <div class="shell pt-6 pb-14 sm:pt-8 sm:pb-20">
         <nav aria-label="Ścieżka nawigacji" class="border-b border-line pb-4">
-          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] tracking-[0.14em] text-ink-soft uppercase">
+          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] tracking-[0.14em] text-ink-soft uppercase">
             <li>
-              <a class="transition-colors hover:text-ink" href="/">
+              <a
+                class="inline-flex min-h-11 items-center transition-colors hover:text-ink"
+                href="/"
+              >
                 Strona główna
               </a>
             </li>
             <li aria-hidden="true">/</li>
             <li aria-current="page" class="text-ink">
-              Newsletter
+              Dziennik Foundera
             </li>
           </ol>
         </nav>
@@ -115,12 +142,19 @@ const breadcrumbSchema = {
             <h1 class="display-1 n-rise mt-6" style="--d:70ms">
               Dziennik Foundera
             </h1>
-            <p class="lede n-rise mt-6 max-w-[40ch]" style="--d:140ms">
-              Budowanie biznesu. Bez wyreżyserowanego zakończenia.
+            <p class="lede n-rise mt-6 max-w-[42ch]" style="--d:140ms">
+              Historie z budowania firmy, których zakończenia jeszcze nie znam.
             </p>
             <p class="copy n-rise mt-4 max-w-[52ch]" style="--d:180ms">
-              Nie opowiadam o budowaniu biznesu po osiągnięciu sukcesu.
-              Dokumentuję, jak próbuję go zbudować.
+              Rozwijam TAU Technologies i uczę się przedsiębiorczości w
+              praktyce. W Dzienniku Foundera opowiadam o decyzjach, które
+              podejmuję, problemach, z którymi się mierzę, i tym, czego
+              dowiaduję się po drodze.
+            </p>
+            <p class="copy n-rise mt-4 max-w-[52ch]" style="--d:200ms">
+              Jeśli sam budujesz firmę albo myślisz o stworzeniu własnego
+              produktu, znajdziesz tu doświadczenia i pytania, które możesz
+              odnieść do swojej sytuacji.
             </p>
             <div class="n-rise mt-9" style="--d:220ms">
               <a
@@ -166,8 +200,8 @@ const breadcrumbSchema = {
               Karol Modelski
             </p>
             <p class="copy mt-1 text-base">
-              Przedsiębiorca technologiczny. Piszę o tym, czego uczę się,
-              budując własne przedsięwzięcia.
+              Przedsiębiorca technologiczny. Rozwijam TAU Technologies i dzielę
+              się tym, czego uczę się po drodze.
             </p>
           </div>
           <div class="sm:col-span-3 lg:col-span-3 sm:text-right">
@@ -186,20 +220,106 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    {/* 01 · Zapis — pojedynczy formularz MailerLite, zaraz po hero. */}
+    <SectionCopy
+      id="co-znajdziesz"
+      eyebrow="01 · Co znajdziesz"
+      title="Co znajdziesz w Dzienniku Foundera?"
+      layout="split"
+      surface="paper"
+    >
+      <ul class="border-t border-line">
+        {included.map(({ title, description }) => (
+          <li class="border-b border-line py-4">
+            <p class="font-heading text-lg leading-snug font-semibold text-ink">
+              {title}{" "}
+              <span class="font-sans text-base font-normal text-ink-soft">
+                {description}
+              </span>
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p class="copy mt-6">
+        Każde regularne wydanie ma jedną historię lub decyzję, moje przemyślenia
+        i pytanie, które warto sobie zadać.
+      </p>
+    </SectionCopy>
+
+    <SectionCopy
+      id="po-zapisie"
+      eyebrow="02 · Po zapisie"
+      title="Czego możesz się spodziewać po zapisie?"
+      layout="statement"
+      surface="sand"
+    >
+      <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
+        Na początek otrzymasz pięć wiadomości powitalnych, wysyłanych co dwa dni
+        od potwierdzenia zapisu. Opowiem Ci, dlaczego zacząłem budować własny
+        biznes, czego nauczyła mnie technologia i co rozwijam teraz.
+      </p>
+      <p class="mt-4 text-lg leading-relaxed text-pretty text-ink sm:text-xl">
+        Po zakończeniu tej serii dołączysz do regularnych wydań Dziennika
+        Foundera. Planuję wysyłać je w piątki.
+      </p>
+    </SectionCopy>
+
+    {/* 03 · W kolejnych wydaniach — zapowiedzi, nie wydania. */}
+    <section
+      id="kolejne-wydania"
+      class="section-y border-t border-line bg-paper"
+    >
+      <div class="shell">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p class="eyebrow">03 · W kolejnych wydaniach</p>
+            <h2 class="display-2 mt-6">W kolejnych wydaniach</h2>
+          </div>
+          <p class="tag-mono text-ink-soft">Zapowiedzi</p>
+        </div>
+
+        {upcomingEditions.length > 0 ? (
+          <>
+            <ol class="mt-12 grid grid-cols-1 gap-x-14 border-t border-line md:grid-cols-2">
+              {upcomingEditions.map((item) => (
+                <li class="border-b border-line py-7">
+                  <p class="tag-mono text-signal-ink">
+                    {item.statusLabel}: {formatDate(new Date(item.date))}
+                  </p>
+                  <p class="mt-3 font-heading text-xl leading-snug font-semibold text-balance text-ink sm:text-2xl">
+                    {item.title}
+                  </p>
+                  <p class="copy mt-2 text-base">{item.summary}</p>
+                </li>
+              ))}
+            </ol>
+
+            <p class="mt-6 text-sm text-ink-soft">
+              Tematy mogą się zmienić, jeśli bieżące wydarzenia przyniosą
+              ciekawszą historię.
+            </p>
+          </>
+        ) : (
+          <p class="copy mt-10 border-t border-line pt-6">
+            Kolejne materiały są w przygotowaniu.
+          </p>
+        )}
+      </div>
+    </section>
+
+    {/* 04 · Zapis — pojedynczy formularz MailerLite. */}
     <section
       id="zapis"
-      class="section-y-tight scroll-mt-24 border-t border-line bg-paper"
+      class="section-y scroll-mt-24 border-t border-line bg-surface-muted"
     >
       <div class="shell">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-6">
-            <p class="eyebrow">01 · Zapis</p>
-            <h2 class="display-2 mt-6">Zapisz się do Dziennika Foundera</h2>
+            <p class="eyebrow">04 · Zapis</p>
+            <h2 class="display-2 mt-6">Dołącz do Dziennika Foundera.</h2>
 
             <p class="copy mt-6">
-              Zostaw adres e-mail. Częstotliwość wysyłki jest jeszcze do
-              ustalenia. Możesz zrezygnować w dowolnym momencie.
+              Pięć wiadomości na początek, a następnie regularne historie z
+              budowania firmy.
             </p>
 
             <a
@@ -225,8 +345,9 @@ const breadcrumbSchema = {
                 <NewsletterSignup />
               </div>
               <p class="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-ink-soft">
-                Po zapisie sprawdź skrzynkę i potwierdź zapis linkiem w
-                wiadomości.
+                Na początek 5 wiadomości co dwa dni. Następnie jedno wydanie
+                tygodniowo, zwykle w piątek. Możesz zrezygnować w dowolnym
+                momencie.
               </p>
             </div>
           </div>
@@ -234,111 +355,15 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    <SectionCopy
-      eyebrow="02 · Dlaczego"
-      title="Dlaczego piszę?"
-      layout="statement"
-      surface="sand"
-    >
-      <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
-        Większość historii o przedsiębiorczości poznajemy po fakcie. Ja chcę{" "}
-        <strong class="font-semibold"
-          >zapisywać decyzje wtedy, gdy ich wynik jest jeszcze nieznany</strong
-        >. Rozwijam studio, uczę się marketingu i sprzedaży, testuję pomysły
-        oraz próbuję budować powtarzalne procesy.
-      </p>
-    </SectionCopy>
-
-    <SectionCopy
-      eyebrow="03 · Zawartość"
-      title="Co znajdziesz w środku?"
-      layout="split"
-      surface="paper"
-    >
-      <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
-        Jedna historia, rzeczywisty dylemat, sposób myślenia, decyzja i wniosek.
-        Kulisy rozwoju Tau, praktyczne zastosowania koncepcji biznesowych,
-        eksperymenty i ograniczenia wyników.
-      </p>
-    </SectionCopy>
-
-    <SectionCopy
-      eyebrow="04 · Dla kogo"
-      title="Dla kogo?"
-      layout="wide"
-      surface="sand"
-    >
-      <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
-        Dla specjalistów budujących własne przedsięwzięcia, przedsiębiorców
-        zainteresowanych technologią oraz osób, które chcą zrozumieć proces, a
-        nie tylko rezultat.
-      </p>
-    </SectionCopy>
-
-    {/* 05 · Tematy i archiwum — zapowiedzi, nie wydania. */}
     <section class="section-y border-t border-line bg-paper">
       <div class="shell">
-        <div class="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p class="eyebrow">05 · Tematy</p>
-            <h2 class="display-2 mt-6">Przykładowe planowane tematy</h2>
-          </div>
-          <p class="tag-mono text-ink-soft">Zapowiedzi</p>
-        </div>
-
-        <ol class="mt-12 grid grid-cols-1 gap-x-14 border-t border-line md:grid-cols-2">
-          {topics.map((topic, index) => (
-            <li class="border-b border-line py-7">
-              <span class="tag-mono text-signal-ink" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <p class="mt-3 font-heading text-xl leading-snug font-semibold text-balance text-ink sm:text-2xl">
-                {topic}
-              </p>
-            </li>
-          ))}
-        </ol>
-
-        <p class="mt-6 text-sm text-ink-soft">
-          Tematy są zapowiedziami, nie opublikowanymi wydaniami.
-        </p>
-
-        <div
-          id="archiwum"
-          class="mt-12 grid scroll-mt-24 grid-cols-1 gap-6 border-t border-line pt-8 lg:grid-cols-12 lg:items-center lg:gap-16"
-        >
-          <div class="lg:col-span-7">
-            <p class="tag-mono text-ink-soft">Archiwum</p>
-            <p class="mt-3 font-heading text-xl leading-snug font-semibold text-balance text-ink sm:text-2xl">
-              Pierwsze wydania są w przygotowaniu.
-            </p>
-          </div>
-          <div class="lg:col-span-4 lg:col-start-9">
-            <a
-              href="/wiedza/"
-              class={cn(
-                buttonVariants({ variant: "outline", size: "lg" }),
-                "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal"
-              )}
-            >
-              Zobacz bibliotekę wiedzy
-              <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-y border-t border-line bg-surface-muted">
-      <div class="shell">
         <div class="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-10">
-          <p class="eyebrow lg:col-span-4">06 · FAQ</p>
+          <p class="eyebrow lg:col-span-4">05 · FAQ</p>
           <h2 class="display-2 lg:col-span-4 lg:row-start-2">FAQ</h2>
 
-          <SimpleFaq
-            items={faq}
-            class="lg:col-span-7 lg:col-start-6 lg:row-start-2"
-          />
+          <div class="lg:col-span-7 lg:col-start-6 lg:row-start-2">
+            <SimpleFaq items={faq} />
+          </div>
         </div>
       </div>
     </section>
@@ -350,7 +375,7 @@ const breadcrumbSchema = {
       <div class="shell">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div class="lg:col-span-7">
-            <p class="eyebrow">07 · Newsletter</p>
+            <p class="eyebrow">06 · Newsletter</p>
             <h2 class="display-2 mt-6">Dołącz do Dziennika Foundera.</h2>
           </div>
 

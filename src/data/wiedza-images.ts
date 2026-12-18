@@ -13,7 +13,7 @@ interface WiedzaImage {
 export const wiedzaImages: Record<string, WiedzaImage> = {
   "skill-stacking": {
     src: skillStackingCover,
-    alt: "Skill Stacking – łączenie kompetencji technologicznych i biznesowych",
+    alt: "Skill Stacking — łączenie kompetencji technologicznych i biznesowych",
   },
 }
 
