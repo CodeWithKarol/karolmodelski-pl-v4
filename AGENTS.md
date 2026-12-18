@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Astro + shadcn/ui site (personal brand of Karol Modelski: tech entrepreneurship, Growth Lab experiments, Dziennik Foundera newsletter). Node `>=22.12.0`, ESM (`"type": "module"`).
+Astro + shadcn/ui site (personal brand of Karol Modelski: tech entrepreneurship, Growth Lab experiments, Dziennik Foundera newsletter). Node `>=22.23.4`, ESM (`"type": "module"`).
 
 ## Commands
 
