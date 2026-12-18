@@ -31,6 +31,7 @@ const channels = [
     value: "kontakt@karolmodelski.pl",
     href: "mailto:kontakt@karolmodelski.pl",
     copy: "kontakt@karolmodelski.pl",
+    parts: ["kontakt@", "karolmodelski", ".pl"],
     icon: Mail,
     external: false,
   },
@@ -39,6 +40,7 @@ const channels = [
     value: "+48 664 598 563",
     href: "tel:+48664598563",
     copy: "+48 664 598 563",
+    parts: ["+48 664 598 563"],
     icon: Phone,
     external: false,
   },
@@ -47,6 +49,7 @@ const channels = [
     value: "+48 664 598 563",
     href: "https://wa.me/48664598563",
     copy: null,
+    parts: ["+48 664 598 563"],
     icon: MessageCircle,
     external: true,
   },
@@ -257,15 +260,15 @@ const breadcrumbSchema = {
           <div class="lg:col-span-6 lg:col-start-7 lg:row-start-2">
             <div class="border-t border-line">
               {channels.map(
-                ({ label, value, href, copy, icon: Icon, external }) => (
-                  <div class="flex items-center gap-3 border-b border-line py-5">
+                ({ label, value, href, copy, icon: Icon, external, parts }) => (
+                  <div class="flex items-center gap-2 border-b border-line py-5 sm:gap-3">
                     <a
                       href={href}
                       rel={external ? "noopener" : undefined}
                       target={external ? "_blank" : undefined}
-                      class="group flex min-w-0 flex-1 items-center justify-between gap-4"
+                      class="group flex min-w-0 flex-1 items-center justify-between gap-2 sm:gap-4"
                     >
-                      <span class="flex min-w-0 items-baseline gap-4">
+                      <span class="flex min-w-0 items-baseline gap-3 sm:gap-4">
                         <Icon
                           className="size-4 shrink-0 translate-y-0.5 text-ink-soft"
                           aria-hidden="true"
@@ -274,8 +277,13 @@ const breadcrumbSchema = {
                           <span class="tag-mono block text-ink-soft">
                             {label}
                           </span>
-                          <span class="mt-1 block break-all font-heading text-xl leading-snug font-semibold text-ink transition-colors group-hover:text-signal-ink sm:text-2xl">
-                            {value}
+                          <span class="mt-1 block break-words font-heading text-lg leading-snug font-semibold text-ink transition-colors group-hover:text-signal-ink sm:text-2xl">
+                            {parts.map((part, index) => (
+                              <>
+                                {part}
+                                {index < parts.length - 1 && <wbr />}
+                              </>
+                            ))}
                           </span>
                         </span>
                       </span>

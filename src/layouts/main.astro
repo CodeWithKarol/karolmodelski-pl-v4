@@ -472,6 +472,8 @@ const structuredData = noindex
               .filter(Boolean)
             if (!targets.length) return
 
+            var lastActiveIndex = -2
+
             var updateSectionNav = function () {
               var marker = window.innerHeight * 0.35
               var activeIndex = -1
@@ -490,6 +492,33 @@ const structuredData = noindex
                 if (active) link.setAttribute("aria-current", "location")
                 else link.removeAttribute("aria-current")
               })
+
+              if (activeIndex !== lastActiveIndex) {
+                lastActiveIndex = activeIndex
+                var activeLink = links[activeIndex]
+                var scroller = nav.querySelector("ul")
+                if (
+                  activeLink &&
+                  scroller &&
+                  scroller.scrollWidth > scroller.clientWidth + 1
+                ) {
+                  var linkRect = activeLink.getBoundingClientRect()
+                  var scrollerRect = scroller.getBoundingClientRect()
+                  var edge = 16
+                  if (
+                    linkRect.left < scrollerRect.left + edge ||
+                    linkRect.right > scrollerRect.right - edge
+                  ) {
+                    scroller.scrollTo({
+                      left:
+                        scroller.scrollLeft +
+                        (linkRect.left - scrollerRect.left) -
+                        (scroller.clientWidth - linkRect.width) / 2,
+                      behavior: reduce ? "auto" : "smooth",
+                    })
+                  }
+                }
+              }
             }
 
             var ticking = false
@@ -548,15 +577,22 @@ const structuredData = noindex
           var mcta = document.getElementById("mobile-cta")
           if (mcta) {
             var mctaShown = false
-            var contact =
-              document.getElementById("kontakt") ||
-              document.getElementById("newsletter")
+            var hideMctaNear = ["newsletter", "kontakt"]
+              .map(function (id) {
+                return document.getElementById(id)
+              })
+              .filter(Boolean)
+            var footer = document.querySelector("footer")
             var updateMcta = function () {
               var past = window.scrollY > 560
-              var nearContact =
-                contact &&
-                contact.getBoundingClientRect().top < window.innerHeight * 0.9
-              var shouldShow = past && !nearContact
+              var nearContact = hideMctaNear.some(function (section) {
+                var rect = section.getBoundingClientRect()
+                return rect.top < window.innerHeight * 0.9 && rect.bottom > 0
+              })
+              var nearFooter =
+                footer &&
+                footer.getBoundingClientRect().top < window.innerHeight * 0.9
+              var shouldShow = past && !nearContact && !nearFooter
               if (shouldShow !== mctaShown) {
                 mctaShown = shouldShow
                 mcta.classList.toggle("is-visible", shouldShow)

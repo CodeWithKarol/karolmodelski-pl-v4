@@ -54,6 +54,14 @@ const tauStages = [
   },
 ]
 
+const tauAnchors = [
+  { href: "#tau-dlaczego", label: "Dlaczego" },
+  { href: "#tau-oferta", label: "Oferta" },
+  { href: "#tau-etapy", label: "Etapy" },
+  { href: "#tau-przyklady", label: "Przykłady" },
+  { href: "#tau-rola", label: "Moja rola" },
+]
+
 const breadcrumbSchema = {
   "@type": "BreadcrumbList",
   "@id": `${pageURL}#breadcrumb`,
@@ -202,9 +210,23 @@ const breadcrumbSchema = {
           </div>
         </div>
 
+        <nav
+          aria-label="Spis sekcji TAU"
+          class="mt-8 flex flex-wrap gap-2 border-t border-line pt-6 lg:mt-10"
+        >
+          {tauAnchors.map(({ href, label }) => (
+            <a
+              href={href}
+              class="tag-mono inline-flex min-h-11 items-center border border-line px-3 text-ink-soft transition-colors hover:border-ink/30 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+
         <div
           id="tau-dlaczego"
-          class="mt-14 scroll-mt-24 border-t border-line pt-10 lg:mt-16"
+          class="mt-10 scroll-mt-24 border-t border-line pt-8 lg:mt-14 lg:pt-10"
         >
           <div class="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-10">
             <div class="lg:col-span-4">
@@ -237,10 +259,10 @@ const breadcrumbSchema = {
 
         <div
           id="tau-oferta"
-          class="mt-14 scroll-mt-24 border-t border-line pt-10"
+          class="mt-10 scroll-mt-24 border-t border-line pt-8 lg:mt-14 lg:pt-10"
         >
           <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
-            <article class="border border-line bg-card p-6 sm:p-7">
+            <article class="border border-line bg-card p-5 sm:p-7">
               <h3 class="display-3">Aplikacje i produkty cyfrowe</h3>
               <p class="copy mt-4 text-base">
                 Dla przedsiębiorców, którzy chcą udostępnić klientom własny
@@ -248,7 +270,7 @@ const breadcrumbSchema = {
                 lub kalkulator pomagający dobrać produkt.
               </p>
             </article>
-            <article class="border border-line bg-card p-6 sm:p-7">
+            <article class="border border-line bg-card p-5 sm:p-7">
               <h3 class="display-3">Systemy i automatyzacje dla firm</h3>
               <p class="copy mt-4 text-base">
                 Dla zespołów, które chcą ograniczyć ręczne przepisywanie danych,
@@ -261,7 +283,7 @@ const breadcrumbSchema = {
 
         <div
           id="tau-etapy"
-          class="mt-14 scroll-mt-24 border-t border-line pt-10"
+          class="mt-10 scroll-mt-24 border-t border-line pt-8 lg:mt-14 lg:pt-10"
         >
           <div class="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-10">
             <div class="lg:col-span-4">
@@ -292,7 +314,7 @@ const breadcrumbSchema = {
             </div>
           </div>
 
-          <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div class="mt-8 grid grid-cols-1 gap-5 sm:mt-10 md:grid-cols-3">
             {tauStages.map(({ number, name, description }) => (
               <div class="border-t-2 border-ink pt-5 sm:pt-6">
                 <span class="tag-mono text-signal-ink" aria-hidden="true">
@@ -306,7 +328,7 @@ const breadcrumbSchema = {
             ))}
           </div>
 
-          <p class="copy mt-8 max-w-[70ch]">
+          <p class="copy mt-6 max-w-[70ch] sm:mt-8">
             W TAU przekładamy to podejście na trzy możliwe etapy współpracy:
             projekt pierwszej wersji (Blueprint), budowę działającego
             rozwiązania (Build) oraz rozwój istniejącego produktu lub systemu
@@ -316,11 +338,11 @@ const breadcrumbSchema = {
 
         <div
           id="tau-przyklady"
-          class="mt-14 scroll-mt-24 border-t border-line pt-10"
+          class="mt-10 scroll-mt-24 border-t border-line pt-8 lg:mt-14 lg:pt-10"
         >
           <h3 class="display-3">Dwa przykłady doświadczeń zespołu</h3>
-          <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
-            <article class="flex flex-col border border-line bg-card p-6 sm:p-7">
+          <div class="mt-6 grid grid-cols-1 gap-5 sm:mt-8 md:grid-cols-2">
+            <article class="flex flex-col border border-line bg-card p-5 sm:p-7">
               <p class="tag-mono text-signal-ink">Przykład 01</p>
               <h4 class="mt-3 font-heading text-xl leading-snug font-semibold text-balance text-ink sm:text-2xl">
                 Numerabble: od gry planszowej do produktu cyfrowego
@@ -340,7 +362,7 @@ const breadcrumbSchema = {
                 tym, jak korzystają z niej gracze.
               </p>
             </article>
-            <article class="flex flex-col border border-line bg-card p-6 sm:p-7">
+            <article class="flex flex-col border border-line bg-card p-5 sm:p-7">
               <p class="tag-mono text-signal-ink">Przykład 02</p>
               <h4 class="mt-3 font-heading text-xl leading-snug font-semibold text-balance text-ink sm:text-2xl">
                 SpaStock: od informacji o dostępności do procesu sprzedaży
@@ -364,7 +386,7 @@ const breadcrumbSchema = {
 
         <div
           id="tau-rola"
-          class="mt-14 scroll-mt-24 border-t border-line pt-10"
+          class="mt-10 scroll-mt-24 border-t border-line pt-8 lg:mt-14 lg:pt-10"
         >
           <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:items-center lg:gap-10">
             <div class="lg:col-span-7">

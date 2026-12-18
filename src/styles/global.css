@@ -362,6 +362,15 @@ a:focus-visible .u-sweep::after,
   font-weight: 600;
   letter-spacing: -0.04em;
   text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* Na wąskich ekranach długie polskie słowa (np. „technologicznego.”)
+   nie mieszczą się przy minimalnych 41,6 px — skalujemy nagłówek z vw. */
+@media (max-width: 389px) {
+  .display-1 {
+    font-size: clamp(1.5rem, 10.3vw, 2.6rem);
+  }
 }
 
 .display-2 {
@@ -1107,6 +1116,19 @@ footer a:focus-visible {
 
 .newsletter-embed .ml-form-embedSubmit {
   margin: 0 !important;
+}
+
+/* Wskazówka przewijania poziomego paska sekcji na mobile. */
+@media (max-width: 63.999rem) {
+  [data-section-nav]::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset-block: 0;
+    right: 0;
+    width: 1rem;
+    background: linear-gradient(to left, var(--paper), transparent);
+  }
 }
 
 /* ---------------------------------------------------------------
