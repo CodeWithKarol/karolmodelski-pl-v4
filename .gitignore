@@ -3,6 +3,9 @@ dist/
 # generated types
 .astro/
 
+# local tool caches
+.local/
+
 # dependencies
 node_modules/
 

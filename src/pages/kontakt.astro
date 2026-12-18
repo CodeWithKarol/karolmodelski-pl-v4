@@ -1,0 +1,428 @@
+---
+import Layout from "@/layouts/main.astro"
+import SiteHeader from "@/components/site-header.astro"
+import CompactFooter from "@/components/compact-footer.astro"
+import PhotoFigure from "@/components/photo-figure.astro"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Mail,
+  MessageCircle,
+  Phone,
+  Copy,
+  Check,
+} from "lucide-react"
+import wystapienie from "@/assets/images/karol-modelski-wystapienie.webp"
+
+const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
+const pageURL = new URL("/kontakt/", siteURL).toString()
+const siteRoot = new URL("/", siteURL).toString()
+
+const metaTitle = "Kontakt — Karol Modelski"
+const metaDescription =
+  "Napisz do mnie w sprawie współpracy, wymiany doświadczeń lub przedsiębiorczości."
+
+/** Kanały kontaktu — rzeczywiste dane, bez fikcyjnych skrzynek/numerów. */
+const channels = [
+  {
+    label: "E-mail",
+    value: "kontakt@karolmodelski.pl",
+    href: "mailto:kontakt@karolmodelski.pl",
+    copy: "kontakt@karolmodelski.pl",
+    icon: Mail,
+    external: false,
+  },
+  {
+    label: "Telefon",
+    value: "+48 664 598 563",
+    href: "tel:+48664598563",
+    copy: "+48 664 598 563",
+    icon: Phone,
+    external: false,
+  },
+  {
+    label: "WhatsApp",
+    value: "+48 664 598 563",
+    href: "https://wa.me/48664598563",
+    copy: null,
+    icon: MessageCircle,
+    external: true,
+  },
+]
+
+const breadcrumbSchema = {
+  "@type": "BreadcrumbList",
+  "@id": `${pageURL}#breadcrumb`,
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Strona główna",
+      item: siteRoot,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Kontakt",
+      item: pageURL,
+    },
+  ],
+}
+---
+
+<Layout
+  title={metaTitle}
+  description={metaDescription}
+  jsonLd={[breadcrumbSchema]}
+>
+  <a
+    href="#main"
+    class="fixed top-4 left-4 z-50 -translate-y-24 rounded-lg bg-ink px-4 py-2 text-sm font-medium text-paper transition-transform focus:translate-y-0 focus:ring-2 focus:ring-signal focus:ring-offset-2 focus:outline-none motion-reduce:transition-none"
+  >
+    Przejdź do treści
+  </a>
+
+  <SiteHeader variant="page" />
+
+  <main id="main">
+    {/* Hero — masthead kontaktu z natychmiastowym dostępem do kanałów. */}
+    <section class="kontakt-hero relative overflow-hidden bg-paper">
+      <div
+        aria-hidden="true"
+        class="grain pointer-events-none absolute inset-0 -z-10 opacity-50"
+      ></div>
+
+      <div class="shell pt-6 pb-14 sm:pt-8 sm:pb-20">
+        <nav aria-label="Ścieżka nawigacji" class="border-b border-line pb-4">
+          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] tracking-[0.14em] text-ink-soft uppercase">
+            <li>
+              <a class="transition-colors hover:text-ink" href="/">
+                Strona główna
+              </a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-ink">
+              Kontakt
+            </li>
+          </ol>
+        </nav>
+
+        <div class="mt-10 grid grid-cols-1 items-start gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-7">
+            <p class="eyebrow k-rise" style="--d:0ms">
+              Kontakt
+            </p>
+            <h1 class="display-1 k-rise mt-6" style="--d:70ms">
+              Porozmawiajmy.
+            </h1>
+            <p class="lede k-rise mt-7 max-w-[46ch]" style="--d:140ms">
+              Chętnie poznaję ludzi zainteresowanych technologią, tworzeniem
+              produktów i budowaniem biznesu.
+            </p>
+
+            <div
+              class="k-rise mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center"
+              style="--d:210ms"
+            >
+              <a
+                href="#napisz"
+                class={cn(
+                  buttonVariants({ size: "lg" }),
+                  "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
+                )}
+              >
+                Napisz do mnie
+                <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
+              </a>
+            </div>
+
+            <p
+              class="k-rise mt-7 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-line pt-5 font-mono text-[12px] tracking-[0.06em] text-ink-soft"
+              style="--d:260ms"
+            >
+              <span class="tag-mono">Bezpośrednio</span>
+              <a
+                class="u-sweep text-ink transition-colors hover:text-signal-ink"
+                href="mailto:kontakt@karolmodelski.pl"
+              >
+                kontakt@karolmodelski.pl
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                class="u-sweep text-ink transition-colors hover:text-signal-ink"
+                href="https://wa.me/48664598563"
+                rel="noopener"
+                target="_blank"
+              >
+                WhatsApp
+              </a>
+            </p>
+          </div>
+
+          <div class="k-rise lg:col-span-5" style="--d:140ms">
+            <PhotoFigure
+              src={wystapienie}
+              alt="Karol Modelski podczas szkolenia z automatyzacji testów (Playwright)"
+              caption="Karol Modelski"
+              index="Kontakt"
+              aspect="aspect-[4/5]"
+              sizes="(min-width: 1024px) 32vw, calc(100vw - 2rem)"
+              priority
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-y border-t border-line bg-surface-muted">
+      <div class="shell">
+        <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:gap-16">
+          <div class="border-t border-line pt-6">
+            <p class="eyebrow">01 · Wymiana doświadczeń</p>
+            <h2 class="display-3 mt-4">Wymiana doświadczeń</h2>
+            <p class="copy mt-4">
+              Jeżeli rozwijasz własną firmę, testujesz ciekawy pomysł lub chcesz
+              porozmawiać o przedsiębiorczości, napisz do mnie.
+            </p>
+          </div>
+
+          <div class="border-t border-line pt-6">
+            <p class="eyebrow">02 · Współpraca</p>
+            <h2 class="display-3 mt-4">Współpraca</h2>
+            <p class="copy mt-4">
+              Interesują mnie rozmowy o wspólnych inicjatywach, produktach i
+              wymianie wiedzy.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-y border-t border-line bg-paper">
+      <div class="shell">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div class="lg:col-span-7">
+            <p class="eyebrow">03 · Projekt technologiczny</p>
+            <h2 class="display-2 mt-6">Projekt technologiczny?</h2>
+            <p class="copy mt-6 max-w-xl">
+              Jeśli szukasz zespołu do stworzenia aplikacji lub systemu, poznaj
+              Tau Technologies.
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 lg:col-start-9 lg:self-end">
+            <a
+              href="/przedsiewziecia/#tau-technologies"
+              class={cn(
+                buttonVariants({ size: "lg" }),
+                "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal"
+              )}
+            >
+              Poznaj Tau Technologies
+              <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 04 · Napisz — typograficzny directory kanałów z kopiowaniem. */}
+    <section
+      id="napisz"
+      class="section-y scroll-mt-24 border-t border-line bg-surface-muted"
+    >
+      <div class="shell">
+        <div class="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-16">
+          <p class="eyebrow lg:col-span-5">04 · Napisz do mnie</p>
+
+          <div class="lg:col-span-5 lg:row-start-2">
+            <h2 class="display-2">Napisz do mnie</h2>
+            <p class="copy mt-6">
+              Opowiedz krótko, w jakiej sprawie piszesz. Formularz kontaktowy
+              jest w przygotowaniu — najszybciej napiszesz bezpośrednio.
+            </p>
+
+            <p class="mt-4 max-w-xl text-xs leading-relaxed text-pretty text-ink-soft">
+              Dane wykorzystam w celu obsługi Twojej wiadomości. Szczegóły
+              znajdziesz w{" "}
+              <a
+                href="/polityka-prywatnosci/"
+                class="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
+              >
+                polityce prywatności
+              </a>
+              .
+            </p>
+          </div>
+
+          <div class="lg:col-span-6 lg:col-start-7 lg:row-start-2">
+            <div class="border-t border-line">
+              {channels.map(
+                ({ label, value, href, copy, icon: Icon, external }) => (
+                  <div class="flex items-center gap-3 border-b border-line py-5">
+                    <a
+                      href={href}
+                      rel={external ? "noopener" : undefined}
+                      target={external ? "_blank" : undefined}
+                      class="group flex min-w-0 flex-1 items-center justify-between gap-4"
+                    >
+                      <span class="flex min-w-0 items-baseline gap-4">
+                        <Icon
+                          className="size-4 shrink-0 translate-y-0.5 text-ink-soft"
+                          aria-hidden="true"
+                        />
+                        <span class="min-w-0">
+                          <span class="tag-mono block text-ink-soft">
+                            {label}
+                          </span>
+                          <span class="mt-1 block break-all font-heading text-xl leading-snug font-semibold text-ink transition-colors group-hover:text-signal-ink sm:text-2xl">
+                            {value}
+                          </span>
+                        </span>
+                      </span>
+                      <ArrowUpRight
+                        className="size-4 shrink-0 text-ink-soft transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </a>
+                    {copy && (
+                      <button
+                        type="button"
+                        data-copy={copy}
+                        aria-label={`Kopiuj: ${label} ${value}`}
+                        class="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-line text-ink-soft transition-colors hover:border-ink/30 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                      >
+                        <Copy className="copy-icon size-4" aria-hidden="true" />
+                        <Check
+                          className="check-icon hidden size-4 text-signal"
+                          aria-hidden="true"
+                        />
+                      </button>
+                    )}
+                  </div>
+                )
+              )}
+            </div>
+
+            <p
+              class="mt-3 min-h-5 font-mono text-[12px] text-ink-soft"
+              role="status"
+              aria-live="polite"
+              data-copy-status
+            ></p>
+
+            <a
+              href="mailto:kontakt@karolmodelski.pl"
+              class={cn(
+                buttonVariants({ size: "lg" }),
+                "group/button mt-6 h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
+              )}
+            >
+              Wyślij wiadomość
+              <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="force-dark on-ink border-t border-line bg-ink py-14 text-paper sm:py-16">
+      <div class="shell">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div class="lg:col-span-7">
+            <p class="eyebrow">05 · Kontakt</p>
+            <h2 class="display-2 mt-6">Pozostańmy w kontakcie</h2>
+          </div>
+
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center lg:col-span-5 lg:col-start-8 lg:justify-end">
+            <a
+              href="mailto:kontakt@karolmodelski.pl"
+              class={cn(
+                buttonVariants({ size: "lg" }),
+                "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] bg-paper px-6 py-3 text-center text-base text-balance whitespace-normal text-ink hover:bg-paper/85 sm:w-auto"
+              )}
+            >
+              <Mail className="size-4" aria-hidden="true" />
+              Napisz e-mail
+            </a>
+            <a
+              href="https://www.linkedin.com/in/karol-modelski/"
+              rel="me noopener"
+              target="_blank"
+              class="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[6px] border border-paper/25 px-6 text-base font-medium text-paper transition-colors hover:border-paper/50 sm:w-auto"
+            >
+              <span class="u-sweep">LinkedIn</span>
+              <ArrowUpRight
+                className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <CompactFooter />
+</Layout>
+
+<script>
+  // Kopiowanie danych kontaktowych do schowka — realne potwierdzenie i obsługa błędu.
+  const status = document.querySelector<HTMLElement>("[data-copy-status]")
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-copy]")
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", async () => {
+      const value = button.getAttribute("data-copy") ?? ""
+      try {
+        await navigator.clipboard.writeText(value)
+        button.setAttribute("data-copied", "true")
+        if (status) status.textContent = `Skopiowano: ${value}`
+        window.setTimeout(() => {
+          button.removeAttribute("data-copied")
+          if (status) status.textContent = ""
+        }, 2000)
+      } catch {
+        if (status)
+          status.textContent =
+            "Nie udało się skopiować. Zaznacz i skopiuj ręcznie."
+      }
+    })
+  })
+</script>
+
+<style>
+  .k-rise {
+    animation: k-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+  @keyframes k-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  [data-copy][data-copied] .copy-icon {
+    display: none;
+  }
+  [data-copy][data-copied] .check-icon {
+    display: block;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .k-rise {
+      animation: none;
+    }
+  }
+  @media print {
+    .k-rise {
+      animation: none;
+      opacity: 1;
+    }
+  }
+</style>

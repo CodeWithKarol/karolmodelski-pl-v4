@@ -1,0 +1,72 @@
+---
+import { Image } from "astro:assets"
+import { ArrowRight } from "lucide-react"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+import wystapienie from "@/assets/images/karol-modelski-wystapienie.webp"
+---
+
+<section id="o-mnie" class="section-y border-t border-line bg-surface-muted">
+  <div class="shell">
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="order-2 lg:order-1 lg:col-span-6">
+        <figure class="group">
+          <div class="overflow-hidden border border-line bg-white">
+            <Image
+              src={wystapienie}
+              alt="Karol Modelski podczas szkolenia z automatyzacji testów (Playwright)"
+              widths={[480, 720, 960, 1200]}
+              sizes="(min-width: 1024px) 36rem, 100vw"
+              loading="lazy"
+              decoding="async"
+              class="editorial-photo aspect-[4/5] max-h-[34rem] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+            />
+          </div>
+          <figcaption class="mt-3 flex items-baseline justify-between gap-4 border-t border-line pt-3">
+            <span class="tag-mono text-ink-soft">Szkolenie · Playwright</span>
+            <span class="tag-mono text-ink-soft" aria-hidden="true">
+              Fot. 01
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="order-1 lg:order-2 lg:col-span-6 lg:col-start-7">
+        <p class="eyebrow">01 · O mnie</p>
+
+        <h2 class="display-2 mt-6">Od pisania kodu do budowania biznesu.</h2>
+
+        <p class="copy mt-6">
+          Moja droga zaczęła się od programowania. Z czasem coraz bardziej
+          interesowało mnie nie tylko to, jak tworzyć oprogramowanie, ale przede
+          wszystkim to, co warto zbudować, dla kogo i dlaczego.
+        </p>
+
+        <p class="copy mt-4">
+          Dzisiaj wspólnie z zespołem rozwijam Tau Technologies. Uczę się
+          budować firmę wokół rzeczywistych potrzeb klientów, łącząc
+          doświadczenie techniczne z marketingiem, sprzedażą i myśleniem
+          produktowym.
+        </p>
+
+        <p class="copy mt-4">
+          Technologia pozostaje moim fundamentem. Przedsiębiorczość jest
+          kierunkiem, w którym się rozwijam.
+        </p>
+
+        <div class="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+          <a
+            href="/o-mnie/"
+            class={cn(
+              buttonVariants({ variant: "outline", size: "lg" }),
+              "group/button h-auto min-h-11 w-full gap-2 rounded-[6px] px-5 py-2.5 text-center text-sm text-balance whitespace-normal sm:w-auto sm:text-base"
+            )}
+          >
+            Więcej o mnie
+            <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

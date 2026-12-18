@@ -1,0 +1,45 @@
+---
+import { ChevronDown } from "lucide-react"
+
+interface Props {
+  items: { question: string; answer: string }[]
+  tone?: "light" | "dark"
+  class?: string
+}
+
+const { items, tone = "light", class: className } = Astro.props
+const dark = tone === "dark"
+---
+
+<div
+  class:list={["border-t", dark ? "border-paper/15" : "border-line", className]}
+>
+  {items.map(({ question, answer }) => (
+    <details
+      class:list={["group border-b", dark ? "border-paper/15" : "border-line"]}
+    >
+      <summary
+        class:list={[
+          "flex cursor-pointer list-none items-start justify-between gap-6 py-4 [&::-webkit-details-marker]:hidden",
+          dark ? "text-paper" : "text-ink",
+        ]}
+      >
+        <h3 class="font-heading text-base leading-snug font-semibold text-balance sm:text-lg">
+          {question}
+        </h3>
+        <ChevronDown
+          className="details-chevron mt-0.5 size-5 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+          aria-hidden="true"
+        />
+      </summary>
+      <p
+        class:list={[
+          "max-w-[42rem] pb-5 text-sm leading-relaxed text-pretty sm:text-base",
+          dark ? "text-paper/70" : "text-ink-soft",
+        ]}
+      >
+        {answer}
+      </p>
+    </details>
+  ))}
+</div>

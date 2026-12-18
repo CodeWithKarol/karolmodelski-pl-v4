@@ -9,7 +9,6 @@ import ReadingProgress from "@/components/article/ReadingProgress.astro"
 import ArticleTOC from "@/components/article/ArticleTOC.astro"
 import KeyTakeaways from "@/components/article/KeyTakeaways.astro"
 import ArticleFAQ from "@/components/article/ArticleFAQ.astro"
-import ArticleChecklistCTA from "@/components/article/ArticleChecklistCTA.astro"
 import ArticleSources from "@/components/article/ArticleSources.astro"
 import ArticleAuthor from "@/components/article/ArticleAuthor.astro"
 import RelatedArticles from "@/components/article/RelatedArticles.astro"
@@ -207,10 +206,6 @@ const jsonLd = [articleSchema, ...faqSchema, breadcrumbSchema]
 
             <div class="mt-12 space-y-12">
               <ArticleFAQ faq={entry.data.faq} />
-
-              {entry.data.download && (
-                <ArticleChecklistCTA download={entry.data.download} />
-              )}
 
               {entry.data.sources.length > 0 && (
                 <ArticleSources

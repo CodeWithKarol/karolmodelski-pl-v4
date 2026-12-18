@@ -2,179 +2,78 @@
 import Layout from "@/layouts/main.astro"
 import SiteHeader from "@/components/site-header.astro"
 import CompactFooter from "@/components/compact-footer.astro"
-import SectionHeading from "@/components/section-heading.astro"
-import ProjectJourney from "@/components/project-journey.astro"
-import FaqAccordion from "@/components/faq-accordion"
+import PageHero from "@/components/page-hero.astro"
+import Illustration from "@/components/illustration.astro"
+import IllustrationPlate from "@/components/illustration-plate.astro"
+import ProcessCycle from "@/components/process-cycle.astro"
+import ProcessFlow from "@/components/process-flow.astro"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { processFaq, processTimeline } from "@/data/jak-pracuje"
-import { Image } from "astro:assets"
-import planningPhoto from "@/assets/images/oferta-planning.webp"
-import checklistPreview from "@/assets/images/checklista-preview.png"
-import journeyO02 from "@/assets/images/journey-o02-planning.webp"
-import journeyJ01 from "@/assets/images/journey-j01-functional-spec.webp"
-import journeyJ03 from "@/assets/images/journey-j03-interface.webp"
-import journeyJ04 from "@/assets/images/journey-j04-working-function.webp"
-import journeyJ05 from "@/assets/images/journey-j05-handover.webp"
-import { ArrowRight, Check, Pause, Play } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 
 const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
 const pageURL = new URL("/jak-pracuje/", siteURL).toString()
 const siteRoot = new URL("/", siteURL).toString()
 
-const metaTitle =
-  "Jak wygląda tworzenie aplikacji krok po kroku? | Karol Modelski"
+const metaTitle = "Jak pracuję – od hipotezy do wniosków | Karol Modelski"
 const metaDescription =
-  "Poznaj proces tworzenia aplikacji: od pierwszej rozmowy i ustalenia zakresu, przez 4 tygodnie prac, aż po odbiór, poprawki i przekazanie produktu."
+  "Poznaj moje podejście do walidacji pomysłów, eksperymentów marketingowych i rozwoju procesów biznesowych."
 
-const consultationUrl = "/rozmowa/"
-
-const journeyMedia = [
-  {
-    src: journeyO02,
-    alt: "Notatnik, dokumenty i laptop na biurku — ilustracja planowania zakresu projektu",
-  },
-  {
-    src: journeyJ03,
-    alt: "Wydruk makiety strony Numerabble i szkic interfejsu na papierze — ilustracja etapu projektu",
-  },
-  {
-    src: journeyJ04,
-    alt: "Wizualizacja laptopa z interfejsem gry Numerabble",
-  },
-  {
-    src: journeyJ01,
-    alt: "Szkice przepływu i specyfikacji funkcjonalnej na papierze — ilustracja etapu realizacji",
-  },
-  {
-    src: journeyJ05,
-    alt: "Czyste kartki i ołówek na biurku — ilustracja przekazania dokumentacji",
-  },
+const navItems = [
+  { href: "#metoda", label: "Metoda" },
+  { href: "#zasady", label: "Moje zasady" },
 ]
 
-const processMap = [
+const methodSteps = [
   {
-    label: "Pomysł",
-    description: "Rozmowa i najważniejsza potrzeba.",
-  },
-  {
-    label: "Plan",
-    description: "Zakres, cena, termin i odbiór.",
-  },
-  {
-    label: "Projekt",
-    description: "Ekrany i sposób obsługi.",
-  },
-  {
-    label: "Produkt",
-    description: "Działająca wersja i pierwsze testy.",
-  },
-]
-
-const preparationSteps = [
-  {
-    id: "pierwsza-rozmowa",
-    kicker: "Poznajemy pomysł",
-    title: "Najpierw rozumiemy, co chcesz stworzyć.",
+    title: "Rozpoznanie problemu",
     description:
-      "Opowiadasz mi o pomyśle, użytkownikach i najważniejszej potrzebie. Notatki, szkice lub rozmowa wystarczą.",
-    result: "Wspólne rozumienie celu i priorytetów.",
+      "Przyglądam się potrzebom klientów, rozmowom, ofertom i dostępnym danym. Oddzielam fakty od własnych przypuszczeń. Nie zakładam, że zwiększenie budżetu reklamowego automatycznie rozwiąże problem sprzedaży.",
   },
   {
-    id: "ustalanie-zakresu",
-    kicker: "Wybieramy zakres",
-    title: "Określamy, co wchodzi do pierwszej wersji.",
+    title: "Hipoteza i kryterium oceny",
     description:
-      "Ustalamy najważniejszą funkcję, funkcje na później, cenę i termin. Zapisujemy to w planie i umowie.",
-    result: "Uzgodniony zakres, cena, termin i kryteria odbioru.",
+      "Formułuję pytanie: co powinno się zmienić, jeśli moje założenie jest trafne? Przed testem chcę wiedzieć, jakie dane zbierać i jak rozpoznać wynik, który uzasadnia kolejną decyzję.",
   },
   {
-    id: "doprecyzowanie",
-    kicker: "Doprecyzowujemy zasady",
-    title: "Przechodzimy przez scenariusze i wyjątki.",
+    title: "Mały eksperyment",
     description:
-      "Doprecyzowujemy scenariusze, wyjątki i kryteria odbioru, zanim zaczniemy programować.",
-    result: "Specyfikacja funkcjonalna gotowa do pracy.",
-  },
-]
-
-const scopeRows = [
-  { label: "Cel", value: "Sprawdzić pomysł z pierwszymi użytkownikami." },
-  {
-    label: "Zakres",
-    value:
-      "Najważniejsza funkcja, strona i analityka; nowe pomysły na później.",
-  },
-  { label: "Cena", value: "Stała za uzgodniony zakres." },
-  { label: "Termin", value: "4 tygodnie prac; zwykle 6–8 tygodni procesu." },
-]
-
-const specRows = [
-  { label: "Scenariusze", value: "Główne ścieżki użytkownika." },
-  { label: "Wyjątki", value: "Opisane przed programowaniem." },
-  { label: "Kryteria odbioru", value: "Ustalone i zapisane w umowie." },
-  { label: "Status", value: "Do wspólnej akceptacji." },
-]
-
-const startConditions = [
-  "Ustalamy zakres i kryteria odbioru.",
-  "Podpisujemy umowę.",
-  "Wpłacasz pierwszą część (40%).",
-  "Kompletujemy materiały i dostępy.",
-]
-
-const afterLaunchSteps = [
-  {
-    title: "Uruchom",
-    description: "Pokazujesz produkt pierwszym użytkownikom.",
+      "Zamiast zmieniać wszystkie elementy naraz, staram się ograniczać zakres. Może to być nowa kreacja, inne sformułowanie oferty lub zmiana sposobu obsługi zgłoszenia. Ustalam budżet i ramy czasowe adekwatne do testu.",
   },
   {
-    title: "Obserwuj",
-    description: "Podstawowa analityka pokazuje wybrane działania.",
-  },
-  {
-    title: "Wyciągaj wnioski",
-    description: "Sprawdzasz, co działa, a co wymaga zmiany.",
-  },
-  {
-    title: "Rozwijaj",
-    description: "Decydujesz, które funkcje mają sens w kolejnym etapie.",
-  },
-]
-
-const numerabbleSteps = [
-  {
-    label: "Wizja",
-    title: "Gra matematyczna z rozbudowaną wizją.",
+    title: "Pomiar i interpretacja",
     description:
-      "Turnieje, rankingi i rozgrywki online — pomysł rozwijany przez prawie 30 lat.",
+      "Kliknięcia nie są tym samym co zgłoszenia, a zgłoszenia nie są umowami. Chcę obserwować kolejne etapy i uwzględniać jakość kontaktów, koszty oraz czas pracy. Przy małej próbie wyniki traktuję jako wskazówkę, nie dowód uniwersalnej skuteczności.",
   },
   {
-    label: "Decyzja",
-    title: "Najpierw podstawowa rozgrywka.",
+    title: "Decyzja i dokumentacja",
     description:
-      "Zamiast całej wizji zaczęliśmy od gry z komputerem w przeglądarce.",
+      "Zapisuję, co zostało sprawdzone, jakie były ograniczenia i co warto zrobić dalej. Czasem decyzją jest kontynuacja, czasem zmiana podejścia, a czasem zakończenie testu.",
   },
   {
-    label: "Produkt i testy",
-    title: "Działająca wersja i pierwsze poprawki.",
+    title: "Standaryzacja przed automatyzacją",
     description:
-      "Zasady, wygląd i nietypowe sytuacje dopracowywaliśmy na działającym produkcie.",
+      "Jeśli czynność zaczyna się powtarzać, chcę najpierw opisać jej przebieg. Dopiero wtedy oceniam, czy wystarczy prosty szablon, czy warto wdrożyć narzędzie. Ręczny proces pomaga mi zobaczyć, gdzie naprawdę tracę czas.",
   },
 ]
 
-const faqSchema = {
-  "@type": "FAQPage",
-  "@id": `${pageURL}#faq`,
-  mainEntity: processFaq.map(({ question, answer }) => ({
-    "@type": "Question",
-    name: question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: answer,
-    },
-  })),
-}
+/** Krótkie etykiety do diagramu — pełne tytuły są w liście poniżej. */
+const cycleSteps = [
+  { label: "Problem" },
+  { label: "Hipoteza" },
+  { label: "Eksperyment" },
+  { label: "Pomiar" },
+  { label: "Decyzja" },
+  { label: "Standaryzacja" },
+]
+
+const principles = [
+  "Najpierw wartość dla klienta, potem technologia.",
+  "Mały test przed dużą inwestycją.",
+  "Jasny zakres przed rozpoczęciem pracy.",
+  "Dane przed deklaracjami o sukcesie.",
+  "Wnioski również z nieudanych prób.",
+]
 
 const breadcrumbSchema = {
   "@type": "BreadcrumbList",
@@ -199,7 +98,7 @@ const breadcrumbSchema = {
 <Layout
   title={metaTitle}
   description={metaDescription}
-  jsonLd={[faqSchema, breadcrumbSchema]}
+  jsonLd={[breadcrumbSchema]}
 >
   <a
     href="#main"
@@ -211,779 +110,149 @@ const breadcrumbSchema = {
   <SiteHeader variant="page" current="jak-pracuje" />
 
   <main id="main">
-    <section class="relative overflow-hidden bg-paper">
-      <div
-        aria-hidden="true"
-        class="grain pointer-events-none absolute inset-0 -z-10 opacity-50"
-      ></div>
+    <PageHero
+      breadcrumb="Jak pracuję"
+      eyebrow="Jak pracuję · Metoda"
+      title="Jak pracuję"
+      lede="Zamiast zaczynać od narzędzia, zaczynam od problemu."
+    >
+      <p class="copy max-w-xl">
+        W inżynierii produktu nauczyłem się, że nie każda możliwa funkcja jest
+        potrzebna. Podobnie patrzę na marketing i sprzedaż: najpierw próbuję
+        ustalić, co ogranicza postęp, a potem wybieram możliwie prosty sposób
+        sprawdzenia hipotezy.
+      </p>
 
-      <div class="shell pt-8 pb-14 sm:pt-10 lg:pt-16 lg:pb-20">
-        <nav aria-label="Ścieżka nawigacji">
-          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] tracking-[0.14em] text-ink-soft uppercase">
+      <IllustrationPlate slot="aside" caption="Iteracja" index="Il. 08">
+        <Illustration name="08-iterate" loading="eager" class="w-full" />
+      </IllustrationPlate>
+    </PageHero>
+
+    <nav
+      aria-label="Spis treści metody"
+      data-section-nav
+      class="border-y border-line bg-paper/95 lg:sticky lg:top-16 lg:z-30 lg:backdrop-blur"
+    >
+      <div class="shell">
+        <ul class="flex flex-wrap items-center gap-x-6 text-sm text-ink-soft">
+          {navItems.map(({ href, label }) => (
             <li>
-              <a class="transition-colors hover:text-ink" href="/">
-                Strona główna
-              </a>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page">Jak pracuję</li>
-          </ol>
-        </nav>
-
-        <div class="mt-10 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16">
-          <div class="lg:col-span-7">
-            <p class="flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] text-ink-soft uppercase">
-              <span class="h-px w-8 bg-signal" aria-hidden="true" />
-              Proces współpracy
-            </p>
-
-            <h1 class="mt-6 font-heading text-[clamp(2.5rem,1.2rem+3.2vw,3.75rem)] leading-[1.03] font-semibold tracking-tight text-balance">
-              Od Twojego pomysłu do działającego produktu.
-            </h1>
-
-            <p class="lede mt-6">
-              Prowadzę Cię od pomysłu przez zakres i projekt do działającej
-              wersji. Decyzje podejmujemy wspólnie, a efekty oceniasz na
-              bieżąco.
-            </p>
-
-            <dl class="mt-8 grid max-w-md grid-cols-2 gap-6 border-t border-line pt-5">
-              <div>
-                <dt class="font-mono text-[10px] tracking-[0.14em] text-ink-soft uppercase">
-                  Pierwsza wersja
-                </dt>
-                <dd class="mt-1 font-heading text-2xl font-semibold tracking-tight">
-                  4 tygodnie
-                </dd>
-              </div>
-              <div>
-                <dt class="font-mono text-[10px] tracking-[0.14em] text-ink-soft uppercase">
-                  Cały proces
-                </dt>
-                <dd class="mt-1 font-heading text-2xl font-semibold tracking-tight">
-                  6–8 tygodni
-                </dd>
-              </div>
-            </dl>
-            <p class="mt-3 max-w-md text-sm leading-relaxed text-pretty text-ink-soft">
-              Cztery tygodnie dotyczą pierwszej wersji; pełny proces z
-              poprawkami trwa zwykle 6–8 tygodni.
-            </p>
-
-            <div class="mt-8 flex flex-col items-start gap-4">
               <a
-                href={consultationUrl}
-                class={cn(
-                  buttonVariants({ size: "lg" }),
-                  "h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
-                )}
+                href={href}
+                class="inline-flex min-h-11 items-center whitespace-nowrap transition-colors hover:text-ink"
               >
-                Porozmawiajmy o Twoim pomyśle
-                <ArrowRight />
+                <span class="u-sweep">{label}</span>
               </a>
-              <p class="text-sm leading-relaxed text-ink-soft">
-                Bezpłatna rozmowa · 20 minut · Bez zobowiązań · Możliwość NDA
-              </p>
-            </div>
-
-            <a
-              href="/oferta/"
-              class="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
-            >
-              Zobacz pełny zakres i warunki oferty
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </a>
-          </div>
-
-          <aside class="lg:col-span-5">
-            <div class="border-t border-line pt-5">
-              <p class="font-mono text-[10px] tracking-[0.16em] text-signal-ink uppercase">
-                Mapa procesu
-              </p>
-
-              <ol class="relative mt-5 border-l border-line pl-6">
-                {processMap.map(({ label, description }, index) => (
-                  <li class="relative pb-7 last:pb-0">
-                    <span
-                      aria-hidden="true"
-                      class="absolute top-1 -left-[31px] size-2.5 rounded-full bg-signal ring-4 ring-paper"
-                    />
-                    <p class="font-mono text-[10px] tracking-[0.16em] text-ink-soft">
-                      0{index + 1}
-                    </p>
-                    <p class="mt-1 font-heading text-lg leading-snug font-semibold">
-                      {label}
-                    </p>
-                    <p class="mt-1 text-sm leading-relaxed text-pretty text-ink-soft">
-                      {description}
-                    </p>
-                  </li>
-                ))}
-              </ol>
-
-              <p class="mt-5 border-t border-line pt-4 text-sm leading-relaxed text-pretty text-ink-soft">
-                Mapa koncepcyjna.{" "}
-                <a
-                  href="#harmonogram"
-                  class="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
-                >
-                  Zobacz etapy.
-                </a>
-              </p>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section id="start" class="section-y border-t border-line bg-surface-muted">
-      <div class="shell">
-        <SectionHeading
-          eyebrow="01 · Przygotowanie"
-          title="Trzy kroki, zanim zaczniemy programować."
-          lead="Porządkujemy pomysł, zakres i zasady, zanim zaczniemy programować."
-          class="max-w-3xl"
-        />
-
-        <div class="mt-12 space-y-12 lg:mt-16 lg:space-y-16">
-          {preparationSteps.map((step, index) => (
-            <article
-              id={step.id}
-              class="grid scroll-mt-24 grid-cols-1 gap-8 border-t border-line pt-8 lg:grid-cols-12 lg:gap-16"
-            >
-              <div
-                class:list={["lg:col-span-6", index % 2 === 1 && "lg:order-2"]}
-              >
-                <p class="font-mono text-[10px] tracking-[0.16em] text-signal-ink uppercase">
-                  0{index + 1} · {step.kicker}
-                </p>
-                <h3 class="mt-3 font-heading text-2xl leading-snug font-semibold text-balance sm:text-3xl">
-                  {step.title}
-                </h3>
-                <p class="copy mt-4">{step.description}</p>
-                <p class="mt-4 text-sm leading-relaxed text-pretty text-ink sm:text-base">
-                  <span class="font-mono text-[10px] tracking-[0.14em] text-signal-ink uppercase">
-                    Rezultat:
-                  </span>{" "}
-                  {step.result}
-                </p>
-              </div>
-
-              <figure
-                class:list={[
-                  "lg:col-span-5",
-                  index % 2 === 1
-                    ? "lg:order-1 lg:col-start-1"
-                    : "lg:col-start-8",
-                ]}
-              >
-                {index === 0 && (
-                  <Image
-                    src={planningPhoto}
-                    alt="Notatnik ze szkicami produktu, planem i osią procesu"
-                    widths={[400, 600, 800, 1100]}
-                    sizes="(min-width: 1024px) 420px, calc(100vw - 2rem)"
-                    quality={82}
-                    loading="lazy"
-                    decoding="async"
-                    class="aspect-[4/3] w-full rounded-xl border border-line object-cover"
-                  />
-                )}
-
-                {index === 1 && (
-                  <div class="rounded-xl border border-line bg-paper p-5 sm:p-6">
-                    <p class="font-mono text-[10px] tracking-[0.16em] text-ink-soft uppercase">
-                      Dokument roboczy
-                    </p>
-                    <p class="mt-2 font-heading text-lg font-semibold text-balance">
-                      Zakres pierwszej wersji
-                    </p>
-                    <dl class="mt-4 border-t border-line">
-                      {scopeRows.map(({ label, value }) => (
-                        <div class="border-b border-line py-2.5 last:border-b-0">
-                          <dt class="font-mono text-[10px] tracking-[0.12em] text-signal-ink uppercase">
-                            {label}
-                          </dt>
-                          <dd class="mt-0.5 text-sm leading-relaxed text-pretty text-ink">
-                            {value}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                )}
-
-                {index === 2 && (
-                  <div class="rounded-xl border border-line bg-paper p-5 sm:p-6">
-                    <p class="font-mono text-[10px] tracking-[0.16em] text-ink-soft uppercase">
-                      Functional Specification
-                    </p>
-                    <p class="mt-2 font-heading text-lg font-semibold text-balance">
-                      Specyfikacja funkcjonalna
-                    </p>
-                    <dl class="mt-4 border-t border-line">
-                      {specRows.map(({ label, value }) => (
-                        <div class="border-b border-line py-2.5 last:border-b-0">
-                          <dt class="font-mono text-[10px] tracking-[0.12em] text-signal-ink uppercase">
-                            {label}
-                          </dt>
-                          <dd class="mt-0.5 text-sm leading-relaxed text-pretty text-ink">
-                            {value}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                )}
-              </figure>
-            </article>
-          ))}
-        </div>
-
-        <div class="mt-12 grid grid-cols-1 gap-6 border-t border-line pt-6 md:grid-cols-3 md:gap-10">
-          <div>
-            <p class="font-mono text-[10px] tracking-[0.16em] text-signal-ink uppercase">
-              Rezultat przygotowania
-            </p>
-            <p class="mt-2 font-heading text-lg leading-snug font-semibold text-balance">
-              Zakres, cena i zasady w jednym miejscu.
-            </p>
-          </div>
-          <ul class="md:col-span-2 grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
-            {[
-              "Zakres pierwszej wersji",
-              "Cena: 29 500 zł brutto",
-              "Termin: 4 tygodnie / zwykle 6–8 tygodni",
-              "Kryteria odbioru i warunki w umowie",
-            ].map((item) => (
-              <li class="flex items-start gap-3 border-t border-line py-2.5">
-                <Check
-                  className="mt-0.5 size-4 shrink-0 text-signal"
-                  aria-hidden="true"
-                />
-                <span class="text-sm leading-relaxed text-pretty text-ink">
-                  {item}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="checklista" class="section-y border-t border-line bg-paper">
-      <div class="shell">
-        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
-          <div class="lg:col-span-7">
-            <SectionHeading
-              eyebrow="02 · Checklista"
-              title="Nie musisz zaczynać od gotowej dokumentacji."
-              lead="12 pytań pomaga uporządkować pomysł, użytkowników, budżet i ryzyka przed rozmową."
-              class="max-w-3xl"
-            />
-            <p class="copy mt-4">Bezpłatna i dostępna bez rejestracji.</p>
-            <a
-              href="/checklista/"
-              class={cn(
-                buttonVariants({ variant: "outline", size: "lg" }),
-                "mt-6 h-auto min-h-11 gap-2 rounded-[6px] px-5 py-2.5 text-center text-sm text-balance whitespace-normal sm:w-auto sm:text-base"
-              )}
-            >
-              Pobierz bezpłatną checklistę
-              <ArrowRight />
-            </a>
-            <p class="mt-3 text-sm leading-relaxed text-pretty text-ink-soft">
-              Wypełnienie nie jest warunkiem rozpoczęcia współpracy. PDF · 4
-              strony.
-            </p>
-          </div>
-
-          <figure class="mx-auto w-full max-w-[15rem] lg:col-span-4 lg:col-start-9">
-            <Image
-              src={checklistPreview}
-              alt="Podgląd pierwszej strony checklisty „12 pytań, zanim zaczniesz budować aplikację”"
-              widths={[240, 320, 480, 640]}
-              sizes="240px"
-              quality={80}
-              loading="lazy"
-              decoding="async"
-              class="w-full rounded-lg border border-line"
-            />
-            <figcaption class="mt-3 text-sm leading-relaxed text-ink-soft">
-              Podgląd pierwszej strony.
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section
-      id="analiza"
-      class="section-y border-t border-line bg-surface-muted"
-    >
-      <div class="shell">
-        <SectionHeading
-          eyebrow="03 · Analiza i start"
-          title="Opcjonalna analiza i jasne warunki startu."
-          lead="Analiza nie jest obowiązkowa. Podstawowe ustalenie zakresu jest częścią standardowego pakietu."
-          class="max-w-3xl"
-        />
-
-        <div class="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-16">
-          <div class="border-t border-line pt-5">
-            <h3 class="font-heading text-xl leading-snug font-semibold text-balance">
-              Analiza pomysłu i plan realizacji
-            </h3>
-            <p class="copy mt-3 text-sm">
-              Dla projektów z kilkoma kierunkami lub potrzebą pisemnego planu
-              przed decyzją o realizacji.
-            </p>
-            <a
-              href="/oferta/#plan"
-              class="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
-            >
-              Zobacz szczegóły analizy
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </a>
-            <p class="mt-3 text-sm leading-relaxed text-pretty text-ink-soft">
-              Usługa opcjonalna, wyceniana osobno. Nie jest warunkiem
-              rozpoczęcia standardowego pakietu.
-            </p>
-          </div>
-
-          <div class="border-t border-line pt-5">
-            <h3 class="font-heading text-xl leading-snug font-semibold text-balance">
-              Warunki rozpoczęcia prac
-            </h3>
-            <ul class="mt-3 border-t border-line">
-              {startConditions.map((item) => (
-                <li class="flex items-start gap-3 border-b border-line py-2.5">
-                  <Check
-                    className="mt-0.5 size-4 shrink-0 text-signal"
-                    aria-hidden="true"
-                  />
-                  <span class="text-sm leading-relaxed text-pretty text-ink">
-                    {item}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <p class="mt-3 text-sm leading-relaxed text-pretty text-ink-soft">
-              Od tego momentu liczy się termin czterech tygodni prac nad
-              pierwszą wersją.
-            </p>
-            <a
-              href="/oferta/#platnosci"
-              class="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
-            >
-              Zobacz płatności i warunki
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="harmonogram" class="section-y border-t border-line bg-paper">
-      <div class="shell">
-        <SectionHeading
-          eyebrow="04 · Harmonogram"
-          title="Pięć etapów, trzy punkty kontrolne."
-          lead="Od zakresu do przekazania produktu. Na desktopie przełączaj etapy, na mobile rozwiń szczegóły."
-          class="max-w-3xl"
-        />
-
-        <ProjectJourney stages={processTimeline} media={journeyMedia} />
-
-        <div class="mt-8 grid grid-cols-1 gap-6 border-t border-line pt-6 md:grid-cols-3 md:gap-10">
-          <div>
-            <p class="font-mono text-[10px] tracking-[0.16em] text-signal-ink uppercase">
-              Start prac
-            </p>
-            <p class="copy mt-2 text-sm">
-              Po ustaleniu zakresu, podpisaniu umowy, wpłacie pierwszej części i
-              skompletowaniu materiałów oraz dostępów.
-            </p>
-          </div>
-          <div id="odbior" class="scroll-mt-24">
-            <p class="font-mono text-[10px] tracking-[0.16em] text-signal-ink uppercase">
-              Odbiór
-            </p>
-            <p class="copy mt-2 text-sm">
-              10 dni roboczych na sprawdzenie produktu i zgłoszenie niezgodności
-              w uzgodnionym zakresie.
-            </p>
-          </div>
-          <div>
-            <p class="font-mono text-[10px] tracking-[0.16em] text-signal-ink uppercase">
-              Pierwsza wersja a proces
-            </p>
-            <p class="copy mt-2 text-sm">
-              4 tygodnie to pierwsza wersja; cały proces zwykle 6–8 tygodni.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section
-      id="udzial"
-      class="section-y border-t border-line bg-surface-muted"
-    >
-      <div class="shell">
-        <SectionHeading
-          eyebrow="05 · Współpraca"
-          title="Ty decydujesz o produkcie. Ja prowadzę realizację."
-          lead="Twoja wiedza o pomyśle jest potrzebna. Technologią i zespołem zajmuję się ja."
-          class="max-w-3xl"
-        />
-
-        <dl
-          id="twoj-czas"
-          class="mt-10 grid max-w-3xl scroll-mt-24 grid-cols-1 gap-8 border-t border-line pt-8 sm:grid-cols-2"
-        >
-          <div>
-            <dt class="font-mono text-[10px] tracking-[0.14em] text-ink-soft uppercase">
-              Na początku
-            </dt>
-            <dd class="mt-1 font-heading text-[clamp(2rem,1.5rem+1.5vw,2.75rem)] leading-none font-semibold text-signal-ink">
-              4–6 godzin
-            </dd>
-            <dd class="mt-2 text-sm leading-relaxed text-pretty text-ink-soft">
-              Na rozmowy, decyzje i przekazanie wiedzy o pomyśle.
-            </dd>
-          </div>
-          <div>
-            <dt class="font-mono text-[10px] tracking-[0.14em] text-ink-soft uppercase">
-              W trakcie realizacji
-            </dt>
-            <dd class="mt-1 font-heading text-[clamp(2rem,1.5rem+1.5vw,2.75rem)] leading-none font-semibold text-signal-ink">
-              ok. 1 godzina
-            </dd>
-            <dd class="mt-2 text-sm leading-relaxed text-pretty text-ink-soft">
-              Tygodniowo na omówienie postępów i bieżące decyzje.
-            </dd>
-          </div>
-        </dl>
-        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-pretty text-ink-soft">
-          Wartości orientacyjne; złożone projekty mogą wymagać więcej.
-        </p>
-
-        <div class="mt-10 grid grid-cols-1 gap-10 border-t border-line pt-8 md:grid-cols-2 md:gap-16">
-          <div>
-            <h3 class="font-mono text-[11px] tracking-[0.16em] text-signal-ink uppercase">
-              Ty
-            </h3>
-            <ul class="mt-3 space-y-2">
-              {[
-                "Wizja i odbiorcy produktu",
-                "Priorytety i decyzje o zakresie",
-                "Akceptacja kierunku i efektów",
-              ].map((item) => (
-                <li class="flex items-start gap-3">
-                  <Check
-                    className="mt-0.5 size-4 shrink-0 text-signal"
-                    aria-hidden="true"
-                  />
-                  <span class="text-sm leading-relaxed text-pretty text-ink">
-                    {item}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 class="font-mono text-[11px] tracking-[0.16em] text-ink-soft uppercase">
-              Ja
-            </h3>
-            <ul class="mt-3 space-y-2">
-              {[
-                "Ustalenie zakresu i kryteriów odbioru",
-                "Organizacja zespołu i technologia",
-                "Koordynacja realizacji i komunikacja",
-              ].map((item) => (
-                <li class="flex items-start gap-3">
-                  <Check
-                    className="mt-0.5 size-4 shrink-0 text-signal"
-                    aria-hidden="true"
-                  />
-                  <span class="text-sm leading-relaxed text-pretty text-ink">
-                    {item}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <a
-          href="/o-mnie/"
-          class="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
-        >
-          Poznaj mnie i moje podejście
-          <ArrowRight className="size-4" aria-hidden="true" />
-        </a>
-      </div>
-    </section>
-
-    <section id="zmiany" class="section-y border-t border-line bg-paper">
-      <div class="shell">
-        <SectionHeading
-          eyebrow="06 · Zmiany i gwarancja"
-          title="Co, jeśli w trakcie prac pojawi się nowy pomysł?"
-          lead="Najpierw rozróżniamy niezgodność z uzgodnionym zakresem od nowej funkcji."
-          class="max-w-3xl"
-        />
-
-        <div
-          class="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-16"
-          role="group"
-          aria-label="Diagram decyzji: niezgodność z zakresem albo nowa funkcja"
-        >
-          <div class="border-t border-line pt-5">
-            <p class="font-mono text-[10px] tracking-[0.16em] text-signal-ink uppercase">
-              A · Niezgodność z uzgodnionym zakresem
-            </p>
-            <h3 class="mt-2 font-heading text-xl leading-snug font-semibold text-balance">
-              Poprawka w ramach umowy.
-            </h3>
-            <p class="copy mt-3 text-sm">
-              Jeżeli funkcja nie działa zgodnie z ustaleniami, poprawiamy ją w
-              ramach odbioru i umowy.
-            </p>
-          </div>
-          <div class="border-t border-line pt-5">
-            <p class="font-mono text-[10px] tracking-[0.16em] text-signal-ink uppercase">
-              B · Nowa funkcja lub zmiana zakresu
-            </p>
-            <h3 class="mt-2 font-heading text-xl leading-snug font-semibold text-balance">
-              Osobna decyzja, wycena i termin.
-            </h3>
-            <p class="copy mt-3 text-sm">
-              Nowe pomysły zapisujemy. Przed realizacją ustalamy koszt, zakres i
-              termin; nie są automatycznie objęte ceną pakietu.
-            </p>
-          </div>
-        </div>
-
-        <div
-          id="gwarancja"
-          class="mt-10 max-w-3xl scroll-mt-24 border-t border-line pt-6"
-        >
-          <h3 class="font-heading text-xl leading-snug font-semibold text-balance">
-            3 miesiące gwarancji technicznej
-          </h3>
-          <p class="copy mt-2 text-sm">
-            Usterki objęte umową usuwamy bez dodatkowych opłat, na zasadach w
-            niej zapisanych. Gwarancja nie obejmuje nowych funkcji ani stałej
-            opieki.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section
-      id="po-uruchomieniu"
-      class="section-y border-t border-line bg-surface-muted"
-    >
-      <div class="shell">
-        <SectionHeading
-          eyebrow="07 · Po uruchomieniu"
-          title="Uruchom. Obserwuj. Wyciągaj wnioski. Rozwijaj."
-          lead="Pierwsza wersja daje dane, na których można oprzeć kolejne decyzje."
-          class="max-w-3xl"
-        />
-
-        <ol class="mt-10 grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-          {afterLaunchSteps.map(({ title, description }, index) => (
-            <li class="border-t border-line pt-4">
-              <span class="font-mono text-xs tracking-[0.16em] text-signal-ink">
-                0{index + 1}
-              </span>
-              <h3 class="mt-2 font-heading text-lg leading-snug font-semibold text-balance">
-                {title}
-              </h3>
-              <p class="copy mt-2 text-sm">{description}</p>
             </li>
           ))}
-        </ol>
-
-        <div class="mt-8 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p class="max-w-2xl text-sm leading-relaxed text-pretty text-ink-soft">
-            Dalszy rozwój jest opcjonalny — ze mną, z innym wykonawcą lub
-            później.
-          </p>
-          <a
-            href="/oferta/#po-uruchomieniu"
-            class="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
-          >
-            Usługi po uruchomieniu
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </a>
-        </div>
+        </ul>
       </div>
-    </section>
+    </nav>
 
-    <section id="przyklad" class="section-y border-t border-line bg-paper">
+    <section
+      id="metoda"
+      class="section-y border-t border-line bg-surface-muted"
+    >
       <div class="shell">
-        <SectionHeading
-          eyebrow="08 · Numerabble"
-          title="Proces w prawdziwym projekcie."
-          lead="Od rozbudowanej wizji do działającej gry i pierwszych testów."
-          class="max-w-3xl"
-        />
+        <p class="eyebrow">01 · Metoda</p>
+        <h2 class="display-2 mt-6 max-w-3xl">
+          Od rozpoznania problemu do standaryzacji
+        </h2>
 
-        <div class="mt-10 grid grid-cols-1 gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-16">
-          <div class="order-2 lg:order-1 lg:col-span-5">
-            <ol class="border-t border-line">
-              {numerabbleSteps.map(({ label, title, description }, index) => (
-                <li class="border-b border-line py-4">
-                  <div class="flex items-baseline gap-3">
-                    <span class="font-mono text-[10px] tracking-[0.16em] text-signal-ink">
-                      0{index + 1}
-                    </span>
-                    <p class="font-mono text-[10px] tracking-[0.14em] text-ink-soft uppercase">
-                      {label}
-                    </p>
-                  </div>
-                  <h3 class="mt-2 font-heading text-base leading-snug font-semibold text-balance">
+        <div class="mt-12 lg:mt-14">
+          <div class="mx-auto max-w-[42rem] md:hidden">
+            <ProcessFlow steps={cycleSteps} />
+          </div>
+
+          <div class="mx-auto hidden max-w-[42rem] md:block">
+            <ProcessCycle steps={cycleSteps} background="sand" />
+          </div>
+
+          <p class="tag-mono mt-6 text-center text-ink-soft">
+            Cykl pracy · kroki 01–06
+          </p>
+        </div>
+
+        <ol class="mt-12 grid grid-cols-1 gap-x-14 border-t border-line md:grid-cols-2 lg:mt-16">
+          {methodSteps.map(({ title, description }, index) => {
+            const match = description.match(/^(.+?[.?])\s+(.*)$/)
+            const lead = match ? match[1] : description
+            const remainder = match ? match[2] : ""
+            return (
+              <li class="border-b border-line py-6">
+                <div class="flex items-baseline gap-3">
+                  <span class="tag-mono text-signal-ink" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 class="font-heading text-xl leading-snug font-semibold text-balance text-ink">
                     {title}
                   </h3>
-                  <p class="copy mt-1 text-sm">{description}</p>
-                </li>
-              ))}
-            </ol>
-
-            <p class="mt-4 text-sm leading-relaxed text-pretty text-ink"></p>
-
-            <a
-              href="/realizacje/numerabble/"
-              class="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
-            >
-              Pełne studium realizacji Numerabble
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </a>
-          </div>
-
-          <figure class="order-1 lg:order-2 lg:col-span-7">
-            <div class="overflow-hidden rounded-xl border border-line bg-[#0f0d0b]">
-              <div
-                class="flex items-center gap-2 border-b border-white/10 bg-[#0f0d0b] px-4 py-2.5"
-                aria-hidden="true"
-              >
-                <span class="size-2 rounded-full bg-signal/80"></span>
-                <span class="size-2 rounded-full bg-white/15"></span>
-                <span class="size-2 rounded-full bg-white/15"></span>
-                <p class="ml-2 truncate font-mono text-[10px] tracking-[0.14em] text-white/50 uppercase">
-                  Numerabble · rozgrywka
+                </div>
+                <p class="mt-3 text-[15px] leading-snug font-semibold text-pretty text-ink sm:text-base">
+                  {lead}
                 </p>
-              </div>
-              <video
-                data-clip
-                class="block aspect-[4/3] w-full object-cover"
-                src="/showcase/numerabble-gameplay.webm"
-                poster="/showcase/numerabble-gameplay.webp"
-                width="960"
-                height="720"
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-label="Prawdziwa rozgrywka w Numerabble — plansza i panel punktacji"
-              ></video>
-            </div>
-            <figcaption class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <p class="text-sm leading-relaxed text-pretty text-ink-soft">
-                Prawdziwa rozgrywka. Nagranie z rzeczywistego projektu.
-              </p>
-              <button
-                type="button"
-                data-clip-toggle
-                data-state="playing"
-                class="inline-flex shrink-0 items-center gap-2 self-start rounded-md border border-line px-3 py-1.5 font-mono text-[11px] tracking-[0.14em] text-ink-soft uppercase transition-colors hover:border-ink/25 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
-              >
-                <Pause
-                  data-clip-icon-pause
-                  className="size-3.5"
-                  aria-hidden="true"
-                />
-                <Play
-                  data-clip-icon-play
-                  className="size-3.5"
-                  aria-hidden="true"
-                />
-                <span data-clip-label>Wstrzymaj nagranie</span>
-              </button>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="faq" class="section-y border-t border-line bg-surface-muted">
-      <div class="shell">
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-          <div class="lg:col-span-4">
-            <SectionHeading
-              eyebrow="09 · FAQ"
-              title="Pytania o przebieg współpracy."
-              lead="Najważniejsze warunki, terminy i zasady — w jednym miejscu."
-            />
-          </div>
-
-          <div class="lg:col-span-7 lg:col-start-6">
-            <div class="mt-8 lg:mt-0">
-              <FaqAccordion
-                items={processFaq}
-                defaultValue={[]}
-                className="border-t border-line"
-                client:visible
-              />
-            </div>
-
-            <p class="mt-6 text-sm leading-relaxed text-pretty text-ink-soft">
-              Masz inne pytanie?{" "}
-              <a
-                href="/faq/#proces"
-                class="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
-              >
-                Najczęstsze pytania o realizację
-              </a>
-              .
-            </p>
-          </div>
-        </div>
+                {remainder && (
+                  <p class="copy mt-2 text-sm sm:text-base">{remainder}</p>
+                )}
+              </li>
+            )
+          })}
+        </ol>
       </div>
     </section>
 
     <section
-      id="kontakt"
+      id="zasady"
       class="force-dark on-ink section-y border-t border-line bg-ink text-paper"
     >
       <div class="shell">
-        <div class="max-w-3xl">
-          <SectionHeading
-            eyebrow="10 · Rozmowa"
-            title="Każdy dobry projekt zaczyna się od rozmowy."
-            lead="Opowiesz mi, co chcesz stworzyć. W 20 minut sprawdzimy pierwszy krok."
-            tone="dark"
-          />
+        <div class="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-16">
+          <p class="eyebrow lg:col-span-5">02 · Moje zasady</p>
 
-          <div class="mt-8">
-            <a
-              href={consultationUrl}
-              class={cn(
-                buttonVariants({ size: "lg" }),
-                "h-auto min-h-12 w-full gap-2 rounded-[6px] bg-paper px-6 py-3 text-center text-base text-balance whitespace-normal text-ink hover:bg-paper/85 sm:w-auto"
-              )}
-            >
-              Umów bezpłatną rozmowę
-              <ArrowRight />
-            </a>
-            <p class="mt-4 text-sm leading-relaxed text-paper/60">
-              Bezpłatna rozmowa · 20 minut · Online · Bez zobowiązań · Możliwość
-              podpisania NDA
+          <div class="lg:col-span-5 lg:row-start-2">
+            <h2 class="display-2">Moje zasady</h2>
+            <p class="mt-6 max-w-md text-lg leading-relaxed text-pretty text-paper/80 sm:text-xl">
+              To sposób, który rozwijam, a nie gotowa metodyka z gwarantowaną
+              skutecznością.
             </p>
+          </div>
+
+          <div class="lg:col-span-6 lg:col-start-7 lg:row-start-2">
+            <ul class="border-t border-paper/15">
+              {principles.map((principle, index) => (
+                <li class="flex items-baseline gap-4 border-b border-paper/15 py-5">
+                  <span
+                    class="tag-mono shrink-0 text-signal-bright"
+                    aria-hidden="true"
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <p class="font-heading text-lg leading-snug font-semibold text-balance sm:text-xl">
+                    {principle}
+                  </p>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+              <a
+                href="/growth-lab/"
+                class={cn(
+                  buttonVariants({ size: "lg" }),
+                  "h-auto min-h-12 w-full gap-2 rounded-[6px] bg-paper px-6 py-3 text-center text-base text-balance whitespace-normal text-ink hover:bg-paper/85 sm:w-auto"
+                )}
+              >
+                Poznaj Growth Lab
+                <ArrowRight />
+              </a>
+              <a
+                href="/newsletter/"
+                class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper underline decoration-paper/25 underline-offset-4 transition-colors hover:decoration-signal"
+              >
+                Czytaj Dziennik Foundera
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -991,83 +260,4 @@ const breadcrumbSchema = {
   </main>
 
   <CompactFooter />
-
-  <script is:inline>
-    ;(() => {
-      const clips = Array.prototype.slice.call(
-        document.querySelectorAll("main video[data-clip]")
-      )
-      if (!clips.length) return
-
-      const btn = document.querySelector("[data-clip-toggle]")
-      const label = btn ? btn.querySelector("[data-clip-label]") : null
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)")
-      let enabled = !reduce.matches
-
-      const render = () => {
-        if (!btn) return
-        btn.dataset.state = enabled ? "playing" : "paused"
-        if (label) {
-          label.textContent = enabled
-            ? "Wstrzymaj nagranie"
-            : "Odtwórz nagranie"
-        }
-      }
-
-      const sync = () => {
-        clips.forEach((clip) => {
-          const shouldPlay =
-            enabled && clip.dataset.inView === "true" && !document.hidden
-          if (shouldPlay) {
-            if (clip.paused) {
-              const p = clip.play()
-              if (p && p.catch) p.catch(() => {})
-            }
-          } else if (!clip.paused) {
-            clip.pause()
-          }
-        })
-      }
-
-      if ("IntersectionObserver" in window) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              entry.target.dataset.inView = entry.isIntersecting
-                ? "true"
-                : "false"
-            })
-            sync()
-          },
-          { threshold: 0.35 }
-        )
-        clips.forEach((clip) => io.observe(clip))
-      } else {
-        clips.forEach((clip) => {
-          clip.dataset.inView = "true"
-        })
-      }
-
-      document.addEventListener("visibilitychange", sync)
-
-      if (btn) {
-        btn.addEventListener("click", () => {
-          enabled = !enabled
-          render()
-          sync()
-        })
-      }
-
-      if (reduce.addEventListener) {
-        reduce.addEventListener("change", (event) => {
-          enabled = !event.matches
-          render()
-          sync()
-        })
-      }
-
-      render()
-      sync()
-    })()
-  </script>
 </Layout>

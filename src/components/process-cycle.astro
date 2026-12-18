@@ -1,0 +1,155 @@
+---
+/**
+ * Cykl pracy: sześć kroków na okręgu. Wersja dla większych ekranów —
+ * poniżej `md` strony używają liniowego `ProcessFlow`.
+ */
+interface Step {
+  label: string
+}
+
+interface Props {
+  steps: Step[]
+  /** Dwie linie w środku okręgu. */
+  center?: [string, string]
+  /** Kolor tła sekcji — maskuje linię pod węzłami. */
+  background?: "paper" | "sand"
+  class?: string
+}
+
+const {
+  steps,
+  center = ["OD PROBLEMU", "DO WNIOSKÓW"],
+  background = "paper",
+  class: className,
+} = Astro.props
+
+const pageBackground =
+  background === "sand" ? "var(--surface-muted)" : "var(--paper)"
+
+const cx = 360
+const cy = 360
+const radius = 200
+
+const nodes = steps.map((step, index) => {
+  const angle = (-90 + index * (360 / steps.length)) * (Math.PI / 180)
+  const x = cx + radius * Math.cos(angle)
+  const y = cy + radius * Math.sin(angle)
+  const cos = Math.cos(angle)
+  const sin = Math.sin(angle)
+  const horizontal = Math.abs(cos) >= 0.2
+  const stepAngle = 360 / steps.length
+  const midAngle = (-90 + index * stepAngle + stepAngle / 2) * (Math.PI / 180)
+
+  return {
+    ...step,
+    index,
+    number: String(index + 1).padStart(2, "0"),
+    x,
+    y,
+    anchor: horizontal ? (cos > 0 ? "start" : "end") : "middle",
+    labelX: horizontal ? x + (cos > 0 ? 28 : -28) : x,
+    labelY: horizontal ? y + 4 : sin < 0 ? y - 30 : y + 42,
+    arrow: {
+      x: cx + radius * Math.cos(midAngle),
+      y: cy + radius * Math.sin(midAngle),
+      rotate: -90 + index * stepAngle + stepAngle / 2 + 90,
+    },
+  }
+})
+---
+
+<svg
+  viewBox="0 0 720 720"
+  class:list={["w-full", className]}
+  role="img"
+  aria-label={`Cykl pracy: ${steps.map((s) => s.label).join(", ")}`}
+>
+  <circle
+    cx={cx}
+    cy={cy}
+    r={radius}
+    fill="none"
+    stroke="var(--line)"
+    stroke-width="1.25"
+    stroke-dasharray="5 7"
+  ></circle>
+
+  <g fill="none" stroke={pageBackground} stroke-width="6">
+    <!-- przerwy pod węzłami, żeby linia nie przechodziła przez numery -->
+    {nodes.map((node) => (
+      <circle cx={node.x} cy={node.y} r="26"></circle>
+    ))}
+  </g>
+
+  <g fill="var(--ink-soft)" opacity="0.55">
+    {nodes.map((node) => (
+      <path
+        d="M-5 -4 L5 0 L-5 4 Z"
+        transform={`translate(${node.arrow.x} ${node.arrow.y}) rotate(${node.arrow.rotate})`}
+      ></path>
+    ))}
+  </g>
+
+  <g>
+    {nodes.map((node) => (
+      <g>
+        <circle
+          cx={node.x}
+          cy={node.y}
+          r="18"
+          fill={pageBackground}
+          stroke="var(--ink)"
+          stroke-width="1.25"
+        ></circle>
+        <text
+          x={node.x}
+          y={node.y + 4}
+          text-anchor="middle"
+          font-family="var(--font-mono)"
+          font-size="11"
+          letter-spacing="0.08em"
+          fill="var(--ink)"
+        >
+          {node.number}
+        </text>
+      </g>
+    ))}
+  </g>
+
+  <g
+    font-family="var(--font-heading)"
+    font-size="15"
+    font-weight="600"
+    fill="var(--ink)"
+  >
+    {nodes.map((node) => (
+      <text x={node.labelX} y={node.labelY} text-anchor={node.anchor}>
+        {node.label}
+      </text>
+    ))}
+  </g>
+
+  <g
+    font-family="var(--font-mono)"
+    font-size="12"
+    letter-spacing="0.16em"
+    text-anchor="middle"
+    fill="var(--ink-soft)"
+  >
+    <text x={cx} y={cy - 8}>
+      {center[0]}
+    </text>
+    <text x={cx} y={cy + 14}>
+      {center[1]}
+    </text>
+  </g>
+
+  <line
+    x1={cx - 24}
+    y1={cy + 28}
+    x2={cx + 24}
+    y2={cy + 28}
+    stroke="var(--signal)"
+    stroke-width="1.25"
+  ></line>
+</svg>

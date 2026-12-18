@@ -1,0 +1,161 @@
+---
+import Layout from "@/layouts/main.astro"
+import SiteHeader from "@/components/site-header.astro"
+import CompactFooter from "@/components/compact-footer.astro"
+import PageHero from "@/components/page-hero.astro"
+import Illustration from "@/components/illustration.astro"
+import IllustrationPlate from "@/components/illustration-plate.astro"
+import { experiments } from "@/data/experiments"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+import { ArrowRight } from "lucide-react"
+
+const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
+const pageURL = new URL("/growth-lab/eksperymenty/", siteURL).toString()
+const siteRoot = new URL("/", siteURL).toString()
+const growthLabURL = new URL("/growth-lab/", siteURL).toString()
+
+const metaTitle = "Eksperymenty – Growth Lab | Karol Modelski"
+const metaDescription =
+  "Lista eksperymentów Growth Lab: Meta Ads, landing page Tau, mierniki i statusy."
+
+const breadcrumbSchema = {
+  "@type": "BreadcrumbList",
+  "@id": `${pageURL}#breadcrumb`,
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Strona główna",
+      item: siteRoot,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Growth Lab",
+      item: growthLabURL,
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Eksperymenty",
+      item: pageURL,
+    },
+  ],
+}
+---
+
+<Layout
+  title={metaTitle}
+  description={metaDescription}
+  jsonLd={[breadcrumbSchema]}
+>
+  <a
+    href="#main"
+    class="fixed top-4 left-4 z-50 -translate-y-24 rounded-lg bg-ink px-4 py-2 text-sm font-medium text-paper transition-transform focus:translate-y-0 focus:ring-2 focus:ring-signal focus:ring-offset-2 focus:outline-none motion-reduce:transition-none"
+  >
+    Przejdź do treści
+  </a>
+
+  <SiteHeader variant="page" current="growth-lab" />
+
+  <main id="main">
+    <PageHero
+      breadcrumb="Eksperymenty"
+      parent={{ label: "Growth Lab", href: "/growth-lab/" }}
+      eyebrow="Eksperymenty · Growth Lab"
+      title="Eksperymenty"
+      lede="Lista eksperymentów Growth Lab — od pytania i hipotezy do wniosków."
+    >
+      <p class="copy max-w-xl">
+        Każdy eksperyment ma numer, status i mierniki. Wyniki publikuję tylko
+        wtedy, gdy pozwalają wyciągnąć wniosek i nie naruszają poufności.
+      </p>
+
+      <IllustrationPlate slot="aside" caption="Eksperyment" index="Il. 04">
+        <Illustration name="04-experiment" loading="eager" class="w-full" />
+      </IllustrationPlate>
+    </PageHero>
+
+    <section class="section-y border-t border-line bg-surface-muted">
+      <div class="shell">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p class="eyebrow">01 · Lista</p>
+            <h2 class="display-2 mt-6">Zapisane eksperymenty</h2>
+          </div>
+
+          <p class="tag-mono text-ink-soft">
+            {String(experiments.length).padStart(2, "0")} eksperymenty
+          </p>
+        </div>
+
+        <div class="mt-10 border-t border-line">
+          {experiments.map(({ id, title, status, question, measures }) => (
+            <article class="border-b border-line py-7">
+              <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span class="tag-mono text-signal-ink">{id}</span>
+                <h3 class="font-heading text-xl leading-snug font-semibold text-balance text-ink sm:text-2xl">
+                  {title}
+                </h3>
+                <span class="tag-mono border border-line px-2 py-0.5 text-ink-soft">
+                  {status}
+                </span>
+              </div>
+
+              <p class="copy mt-3 text-base">{question}</p>
+
+              <p class="mt-2 text-sm text-ink-soft">
+                <span class="tag-mono">Mierniki:</span> {measures}
+              </p>
+            </article>
+          ))}
+        </div>
+
+        <div class="mt-8 flex flex-col items-start gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:gap-8">
+          <a
+            href="/growth-lab/#metoda"
+            class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
+          >
+            Zobacz metodę
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </a>
+          <a
+            href="/growth-lab/"
+            class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink-soft underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-signal"
+          >
+            Wróć do Growth Lab
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="force-dark on-ink section-y border-t border-line bg-ink text-paper">
+      <div class="shell">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div class="lg:col-span-7">
+            <p class="eyebrow">02 · Newsletter</p>
+            <h2 class="display-2 mt-6">
+              Śledź kolejne eksperymenty w Dzienniku Foundera
+            </h2>
+          </div>
+
+          <div class="lg:col-span-4 lg:col-start-9">
+            <a
+              href="/newsletter/"
+              class={cn(
+                buttonVariants({ size: "lg" }),
+                "h-auto min-h-12 w-full gap-2 rounded-[6px] bg-paper px-6 py-3 text-center text-base text-balance whitespace-normal text-ink hover:bg-paper/85"
+              )}
+            >
+              Dołącz do newslettera
+              <ArrowRight />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <CompactFooter />
+</Layout>

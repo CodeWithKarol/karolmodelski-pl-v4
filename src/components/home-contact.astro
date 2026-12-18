@@ -1,0 +1,97 @@
+---
+import { ArrowRight, ArrowUpRight, Mail, MessageCircle } from "lucide-react"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+
+const channels = [
+  {
+    label: "E-mail",
+    value: "kontakt@karolmodelski.pl",
+    href: "mailto:kontakt@karolmodelski.pl",
+    icon: Mail,
+  },
+  {
+    label: "WhatsApp",
+    value: "+48 664 598 563",
+    href: "https://wa.me/48664598563",
+    icon: MessageCircle,
+  },
+]
+---
+
+<section
+  id="kontakt"
+  class="on-ink section-y border-t border-paper/15 bg-ink text-paper"
+>
+  <div class="shell">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-6">
+        <p class="eyebrow">06 · Kontakt</p>
+
+        <h2 class="display-2 mt-6">
+          Dobre przedsięwzięcia często zaczynają się od rozmowy.
+        </h2>
+
+        <p class="copy mt-6 max-w-xl">
+          Jeżeli budujesz własną firmę, rozwijasz produkt technologiczny lub
+          widzisz przestrzeń do wspólnego działania — chętnie Cię poznam.
+        </p>
+
+        <div class="mt-9">
+          <a
+            href="/kontakt/"
+            class={cn(
+              buttonVariants({ size: "lg" }),
+              "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] bg-paper px-6 py-3 text-center text-base text-balance whitespace-normal text-ink hover:bg-paper/85 sm:w-auto"
+            )}
+          >
+            Porozmawiajmy
+            <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
+          </a>
+        </div>
+
+        <p class="mt-5 max-w-xl text-sm text-paper/70">
+          Masz pomysł na produkt cyfrowy i szukasz zespołu?{" "}
+          <a
+            href="/przedsiewziecia/#tau-technologies"
+            class="font-medium text-paper underline decoration-paper/30 underline-offset-4 transition-colors hover:decoration-signal-bright"
+          >
+            Poznaj Tau Technologies
+          </a>
+          .
+        </p>
+      </div>
+
+      <div class="lg:col-span-5 lg:col-start-8 lg:self-end">
+        <p class="tag-mono text-paper/60">Napisz bezpośrednio</p>
+        <ul class="mt-4 border-t border-paper/15">
+          {channels.map(({ label, value, href, icon: Icon }) => (
+            <li class="border-b border-paper/15">
+              <a
+                href={href}
+                class="group flex items-center justify-between gap-4 py-5"
+              >
+                <span class="flex min-w-0 flex-1 items-baseline gap-4">
+                  <Icon
+                    className="size-4 shrink-0 translate-y-0.5 text-paper/60"
+                    aria-hidden="true"
+                  />
+                  <span class="min-w-0">
+                    <span class="tag-mono block text-paper/60">{label}</span>
+                    <span class="mt-1 block break-all font-heading text-xl leading-snug font-semibold text-paper transition-colors group-hover:text-signal-bright sm:text-2xl">
+                      <span class="u-sweep">{value}</span>
+                    </span>
+                  </span>
+                </span>
+                <ArrowUpRight
+                  className="size-5 shrink-0 text-paper/60 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal-bright"
+                  aria-hidden="true"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

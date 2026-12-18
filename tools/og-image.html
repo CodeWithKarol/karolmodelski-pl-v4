@@ -1,0 +1,172 @@
+<!doctype html>
+<!--
+  Szablon obrazu Open Graph (public/og-image.png), 1200×630.
+
+  Renderowanie (wymaga Chrome i zbudowanego dist/ dla czcionek albo internetu dla Google Fonts):
+
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+      --headless=new --disable-gpu --hide-scrollbars \
+      --force-device-scale-factor=1 --window-size=1200,630 \
+      --screenshot=public/og-image.png \
+      "file://$(pwd)/tools/og-image.html"
+
+  Po zmianie obietnicy w copy zaktualizuj tekst tutaj, przerysuj PNG i sprawdź
+  `og:image:alt` w src/layouts/main.astro (sekcja Copy changes w AGENTS.md).
+-->
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: "Inter";
+        src: url("../dist/_astro/fonts/35475886762aa2d5.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Inter";
+        src: url("../dist/_astro/fonts/2640269fc0017342.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+        unicode-range:
+          U+0100-024F, U+2000-206F, U+20AC, U+2BC9, U+2500-2BFF, U+00A0-00FF;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          "Helvetica Neue",
+          sans-serif;
+        background: #f7f5f2;
+        color: #141414;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 56px 72px 48px;
+        position: relative;
+      }
+      .frame {
+        position: absolute;
+        inset: 24px;
+        border: 1px solid #e7e2dc;
+        border-radius: 20px;
+        pointer-events: none;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo {
+        height: 34px;
+        display: block;
+      }
+      .domain {
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #6a6a6a;
+      }
+      .middle {
+        max-width: 980px;
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #6a6a6a;
+      }
+      .eyebrow .dash {
+        width: 34px;
+        height: 2px;
+        background: #c75b3b;
+      }
+      h1 {
+        margin-top: 26px;
+        font-size: 66px;
+        line-height: 1.06;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+      h1 .accent {
+        color: #c75b3b;
+      }
+      .sub {
+        margin-top: 26px;
+        font-size: 24px;
+        line-height: 1.45;
+        font-weight: 500;
+        color: #7a4a43;
+      }
+      .bottom {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        border-top: 1px solid #e7e2dc;
+        padding-top: 22px;
+      }
+      .facts {
+        display: flex;
+        gap: 12px;
+        font-size: 18px;
+        font-weight: 500;
+        color: #141414;
+      }
+      .facts .dot {
+        color: #c75b3b;
+      }
+      .name {
+        font-size: 18px;
+        font-weight: 600;
+        color: #6a6a6a;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame"></div>
+    <header class="top">
+      <img class="logo" src="../public/logo-compact.svg" alt="Karol Modelski" />
+      <span class="domain">karolmodelski.pl</span>
+    </header>
+    <main class="middle">
+      <p class="eyebrow">
+        <span class="dash"></span>Przedsiębiorczość · Technologie · Produkty
+      </p>
+      <h1>
+        Od technologii<br />do
+        <span class="accent">przedsiębiorczości.</span>
+      </h1>
+      <p class="sub">
+        Rozwijam własne przedsięwzięcia i dzielę się decyzjami oraz wnioskami z
+        tej drogi.
+      </p>
+    </main>
+    <footer class="bottom">
+      <p class="facts">
+        <span>Tau Technologies</span>
+        <span class="dot">·</span>
+        <span>Growth Lab</span>
+        <span class="dot">·</span>
+        <span>Dziennik Foundera</span>
+      </p>
+      <p class="name">Karol Modelski</p>
+    </footer>
+  </body>
+</html>

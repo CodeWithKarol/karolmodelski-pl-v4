@@ -37,16 +37,6 @@ const wiedza = defineCollection({
         })
       )
       .default([]),
-    download: z
-      .object({
-        title: z.string(),
-        description: z.string(),
-        href: z.string(),
-        label: z.string().default("Pobierz materiał"),
-        meta: z.string().optional(),
-        note: z.string().optional(),
-      })
-      .optional(),
     faq: z
       .array(
         z.object({
