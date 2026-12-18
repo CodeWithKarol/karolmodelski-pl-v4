@@ -19,7 +19,7 @@ const { items, variant } = Astro.props
     <div class="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto pr-2">
       <p
         id="spis-tresci"
-        class="font-mono text-[11px] tracking-[0.16em] text-ink-soft uppercase"
+        class="font-mono text-[12px] tracking-[0.16em] text-ink-soft uppercase"
       >
         Spis treści
       </p>
@@ -30,7 +30,7 @@ const { items, variant } = Astro.props
               href={`#${item.slug}`}
               class="-ml-px flex min-h-11 items-center gap-3 border-l-2 border-transparent py-1.5 pr-2 pl-4 text-[13px] leading-snug text-ink-soft transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-[current=location]:border-signal aria-[current=location]:text-ink"
             >
-              <span class="w-5 shrink-0 pt-0.5 font-mono text-[11px] text-signal-ink">
+              <span class="w-5 shrink-0 pt-0.5 font-mono text-[12px] text-signal-ink">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <span>{item.label}</span>
@@ -43,7 +43,7 @@ const { items, variant } = Astro.props
 ) : (
   <details class="group mb-8 border-y border-line xl:hidden">
     <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-1 [&::-webkit-details-marker]:hidden">
-      <span class="font-mono text-[11px] tracking-[0.16em] text-ink-soft uppercase">
+      <span class="font-mono text-[12px] tracking-[0.16em] text-ink-soft uppercase">
         Spis treści
         <span class="ml-2 text-ink-soft">({items.length})</span>
       </span>
@@ -60,7 +60,7 @@ const { items, variant } = Astro.props
               href={`#${item.slug}`}
               class="flex min-h-11 items-center gap-3 py-1 text-[13px] leading-snug text-ink-soft transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-[current=location]:text-ink"
             >
-              <span class="w-5 shrink-0 pt-0.5 font-mono text-[11px] text-signal-ink">
+              <span class="w-5 shrink-0 pt-0.5 font-mono text-[12px] text-signal-ink">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <span>{item.label}</span>

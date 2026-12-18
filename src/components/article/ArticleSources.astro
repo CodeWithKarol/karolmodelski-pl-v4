@@ -52,14 +52,14 @@ const groups = sources.map((group) => ({
   <div class="mt-8 space-y-8">
     {groups.map((group) => (
       <div>
-        <h3 class="font-mono text-[11px] tracking-[0.16em] text-signal-ink uppercase">
+        <h3 class="font-mono text-[12px] tracking-[0.16em] text-signal-ink uppercase">
           {group.group}
         </h3>
         <ol class="mt-3 border-t border-line">
           {group.items.map((item) => (
             <li class="border-b border-line py-4">
               <div class="flex gap-3">
-                <span class="mt-1 w-5 shrink-0 font-mono text-[11px] text-signal-ink">
+                <span class="mt-1 w-5 shrink-0 font-mono text-[12px] text-signal-ink">
                   {String(item.index).padStart(2, "0")}
                 </span>
                 <div class="min-w-0">
@@ -75,7 +75,7 @@ const groups = sources.map((group) => ({
                     </p>
                   )}
                   {item.domain && (
-                    <p class="mt-1.5 font-mono text-[11px] tracking-[0.1em] text-ink-soft">
+                    <p class="mt-1.5 font-mono text-[12px] tracking-[0.1em] text-ink-soft">
                       {item.domain}
                     </p>
                   )}
