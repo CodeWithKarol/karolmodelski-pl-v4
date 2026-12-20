@@ -7,6 +7,7 @@
 Karol Modelski — przedsiębiorca technologiczny. Buduję firmę technologiczną i dzielę się tym, czego uczę się po drodze. Wspólnie z zespołem rozwijam TAU Technologies, pomagając przedsiębiorcom tworzyć aplikacje i usprawniać pracę ich firm. Pokazuję, jak budujemy tę firmę, jakie decyzje podejmuję i czego uczę się o biznesie, produktach i współpracy z klientami.
 
 - Strona: https://www.karolmodelski.pl
+- TAU Technologies (witryna firmowa): https://tautechnologies.pl/
 - E-mail: kontakt@karolmodelski.pl
 - Telefon / WhatsApp: +48 664 598 563
 - LinkedIn: https://www.linkedin.com/in/karol-modelski/
@@ -42,7 +43,7 @@ W TAU pomagamy firmom w dwóch sytuacjach:
 
 Ja zajmuję się ofertą, relacjami z klientami i organizacją współpracy. W zespole łączymy te zadania z projektowaniem i tworzeniem oprogramowania. Klient wnosi wiedzę o swoim biznesie, a my uzgadniamy z nim zakres i zajmujemy się realizacją techniczną.
 
-**Wezwanie do działania:** Poznaj TAU Technologies → https://www.karolmodelski.pl/przedsiewziecia/tau-technologies/
+**Wezwanie do działania:** Zobacz, czym zajmuje się TAU → https://tautechnologies.pl/
 
 #### Dwa przykłady doświadczeń zespołu
 
@@ -50,7 +51,7 @@ Ja zajmuję się ofertą, relacjami z klientami i organizacją współpracy. W z
 
 **SpaStock.** Platforma B2B stworzona przez członków zespołu łączy dostępność towarów z rezerwacjami, ofertami i zamówieniami.
 
-**Wezwania do działania:** Zobacz historię Numerabble → https://www.karolmodelski.pl/przedsiewziecia/tau-technologies/#numerabble · Zobacz historię SpaStock → https://www.karolmodelski.pl/przedsiewziecia/tau-technologies/#spastock
+**Wezwania do działania:** Zobacz historię Numerabble → https://tautechnologies.pl/realizacje/numerabble · Zobacz historię SpaStock → https://tautechnologies.pl/realizacje/spastock
 
 ---
 
@@ -153,6 +154,6 @@ Jeśli rozwijasz własne przedsięwzięcie i chcesz wymienić się doświadczeni
 
 Chcesz stworzyć aplikację dla klientów albo usprawnić konkretny proces w firmie? Opowiedz zespołowi TAU, nad czym pracujesz — nie musisz mieć gotowej specyfikacji technicznej.
 
-**Wezwanie do działania:** Opowiedz nam o swoim projekcie → https://www.karolmodelski.pl/kontakt/#napisz
+**Wezwanie do działania:** Opowiedz nam o swoim projekcie → https://tautechnologies.pl/rozmowa
 
 Napisz bezpośrednio: e-mail kontakt@karolmodelski.pl · WhatsApp +48 664 598 563.

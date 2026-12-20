@@ -6,7 +6,13 @@ import Illustration from "@/components/illustration.astro"
 import IllustrationPlate from "@/components/illustration-plate.astro"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { ArrowRight } from "lucide-react"
+import {
+  TAU_CASE_URLS,
+  TAU_CONTACT_URL,
+  TAU_OFFER_URLS,
+  TAU_SITE_URL,
+} from "@/data/tau"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 
 const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
 const pageURL = new URL(
@@ -56,7 +62,7 @@ const stages = [
       "Możesz zobaczyć, jak użytkownik przejdzie przez najważniejszą część aplikacji, i podjąć bardziej świadomą decyzję o realizacji.",
     ],
     linkLabel: "Zobacz, co obejmuje Blueprint",
-    href: "#jak-pracujemy",
+    href: TAU_OFFER_URLS.blueprint,
   },
   {
     number: "02",
@@ -66,7 +72,7 @@ const stages = [
       "Dzięki temu możesz zacząć obserwować rzeczywiste korzystanie z produktu lub pracę procesu.",
     ],
     linkLabel: "Zobacz, co obejmuje Build",
-    href: "#jak-pracujemy",
+    href: TAU_OFFER_URLS.build,
   },
   {
     number: "03",
@@ -75,7 +81,7 @@ const stages = [
       "Jeśli potrzebujesz nowej funkcji, zmiany istniejącego procesu albo dalszego rozwoju, uzgadniamy konkretne prace. Możesz zamówić jednorazowe usprawnienie lub dalszą współpracę.",
     ],
     linkLabel: "Zobacz, co obejmuje Evolve",
-    href: "#jak-pracujemy",
+    href: TAU_OFFER_URLS.evolve,
   },
 ]
 
@@ -178,7 +184,9 @@ const breadcrumbSchema = {
               style="--d:220ms"
             >
               <a
-                href="/kontakt/#napisz"
+                href={TAU_CONTACT_URL}
+                target="_blank"
+                rel="noopener"
                 class={cn(
                   buttonVariants({ size: "lg" }),
                   "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
@@ -188,12 +196,14 @@ const breadcrumbSchema = {
                 <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
               </a>
               <a
-                href="#jak-pracujemy"
+                href={TAU_SITE_URL}
+                target="_blank"
+                rel="noopener"
                 class="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
               >
-                <span class="u-sweep">Zobacz, jak pracujemy</span>
-                <ArrowRight
-                  className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                <span class="u-sweep">Przejdź do strony TAU Technologies</span>
+                <ArrowUpRight
+                  className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </a>
@@ -329,13 +339,17 @@ const breadcrumbSchema = {
             </p>
             <div class="mt-auto flex flex-wrap gap-x-5 gap-y-1 pt-4">
               <a
-                href="#jak-pracujemy"
+                href={TAU_OFFER_URLS.blueprint}
+                target="_blank"
+                rel="noopener"
                 class="inline-flex min-h-11 items-center text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
               >
                 Zobacz TAU Blueprint
               </a>
               <a
-                href="#jak-pracujemy"
+                href={TAU_OFFER_URLS.build}
+                target="_blank"
+                rel="noopener"
                 class="inline-flex min-h-11 items-center text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
               >
                 Zobacz TAU Build
@@ -357,13 +371,17 @@ const breadcrumbSchema = {
             </p>
             <div class="mt-auto flex flex-wrap gap-x-5 gap-y-1 pt-4">
               <a
-                href="#jak-pracujemy"
+                href={TAU_OFFER_URLS.build}
+                target="_blank"
+                rel="noopener"
                 class="inline-flex min-h-11 items-center text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
               >
                 Zobacz TAU Build
               </a>
               <a
-                href="#jak-pracujemy"
+                href={TAU_OFFER_URLS.evolve}
+                target="_blank"
+                rel="noopener"
                 class="inline-flex min-h-11 items-center text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
               >
                 Zobacz TAU Evolve
@@ -476,11 +494,13 @@ const breadcrumbSchema = {
               </div>
               <a
                 href={href}
+                target="_blank"
+                rel="noopener"
                 class="group mt-auto inline-flex min-h-11 items-center gap-2 pt-3 text-sm font-medium text-ink"
               >
                 <span class="u-sweep">{linkLabel}</span>
-                <ArrowRight
-                  className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                <ArrowUpRight
+                  className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </a>
@@ -530,6 +550,18 @@ const breadcrumbSchema = {
               Działająca pierwsza wersja pozwala zacząć zbierać informacje o
               tym, jak korzystają z niej gracze.
             </p>
+            <a
+              href={TAU_CASE_URLS.numerabble}
+              target="_blank"
+              rel="noopener"
+              class="group mt-auto inline-flex min-h-11 items-center gap-2 pt-5 text-sm font-medium text-ink"
+            >
+              <span class="u-sweep">Zobacz, jak powstało Numerabble</span>
+              <ArrowUpRight
+                className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </a>
           </article>
           <article
             id="spastock"
@@ -554,7 +586,34 @@ const breadcrumbSchema = {
               sprzedaży. Gdy wiadomo, jak pracują użytkownicy, łatwiej
               zdecydować, jakie informacje i narzędzia są im potrzebne.
             </p>
+            <a
+              href={TAU_CASE_URLS.spastock}
+              target="_blank"
+              rel="noopener"
+              class="group mt-auto inline-flex min-h-11 items-center gap-2 pt-5 text-sm font-medium text-ink"
+            >
+              <span class="u-sweep">Poznaj historię SpaStock</span>
+              <ArrowUpRight
+                className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </a>
           </article>
+        </div>
+
+        <div class="mt-8">
+          <a
+            href={TAU_CASE_URLS.all}
+            target="_blank"
+            rel="noopener"
+            class="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
+          >
+            <span class="u-sweep">Zobacz pozostałe realizacje zespołu</span>
+            <ArrowUpRight
+              className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </a>
         </div>
       </div>
     </section>
@@ -589,9 +648,11 @@ const breadcrumbSchema = {
               na jakim etapie jesteś. W rozmowie ustalimy, czy możemy pomóc i
               jaki kolejny krok ma sens.
             </p>
-            <div class="mt-8">
+            <div class="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center">
               <a
-                href="/kontakt/#napisz"
+                href={TAU_CONTACT_URL}
+                target="_blank"
+                rel="noopener"
                 class={cn(
                   buttonVariants({ variant: "outline", size: "lg" }),
                   "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
@@ -599,6 +660,18 @@ const breadcrumbSchema = {
               >
                 Opowiedz nam o swoim projekcie
                 <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
+              </a>
+              <a
+                href={TAU_SITE_URL}
+                target="_blank"
+                rel="noopener"
+                class="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
+              >
+                <span class="u-sweep">Zobacz ofertę TAU</span>
+                <ArrowUpRight
+                  className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </a>
             </div>
           </div>

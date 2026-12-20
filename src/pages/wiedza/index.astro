@@ -9,8 +9,9 @@ import SectionCopy from "@/components/section-copy.astro"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { formatDate } from "@/lib/format"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { getCollection } from "astro:content"
+import { TAU_OFFER_URLS } from "@/data/tau"
 import { WIEDZA_CATEGORIES } from "@/data/wiedza"
 import { upcomingPreviews, wiedzaUpcoming } from "@/data/previews"
 import { pluralPl } from "@/lib/plural"
@@ -317,14 +318,16 @@ const breadcrumbSchema = {
             </p>
 
             <a
-              href="/przedsiewziecia/tau-technologies/"
+              href={TAU_OFFER_URLS.blueprint}
+              target="_blank"
+              rel="noopener"
               class="group mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
             >
               <span class="u-sweep">
                 Zobacz, jak TAU pomaga zaprojektować pierwszą wersję
               </span>
-              <ArrowRight
-                className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+              <ArrowUpRight
+                className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </a>

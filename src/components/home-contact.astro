@@ -2,6 +2,7 @@
 import { ArrowRight, ArrowUpRight, Mail, MessageCircle } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { TAU_CONTACT_URL } from "@/data/tau"
 
 const channels = [
   {
@@ -53,7 +54,9 @@ const channels = [
           w firmie? Opowiedz zespołowi TAU, nad czym pracujesz — nie musisz mieć
           gotowej specyfikacji technicznej.{" "}
           <a
-            href="/kontakt/#napisz"
+            href={TAU_CONTACT_URL}
+            target="_blank"
+            rel="noopener"
             class="font-medium text-paper underline decoration-paper/30 underline-offset-4 transition-colors hover:decoration-signal-bright"
           >
             Opowiedz nam o swoim projekcie

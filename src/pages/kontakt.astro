@@ -15,6 +15,7 @@ import {
   Check,
 } from "lucide-react"
 import wystapienie from "@/assets/images/karol-modelski-wystapienie.webp"
+import { TAU_CONTACT_URL } from "@/data/tau"
 
 const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
 const pageURL = new URL("/kontakt/", siteURL).toString()
@@ -228,18 +229,21 @@ const breadcrumbSchema = {
 
           <div class="lg:col-span-4 lg:col-start-9 lg:self-end">
             <a
-              href="mailto:kontakt@karolmodelski.pl?subject=Projekt%20technologiczny"
+              href={TAU_CONTACT_URL}
+              target="_blank"
+              rel="noopener"
               class={cn(
                 buttonVariants({ size: "lg" }),
                 "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal"
               )}
             >
               Opowiedz nam o swoim projekcie
-              <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
+              <ArrowUpRight className="transition-transform duration-300 group-hover/button:-translate-y-0.5 group-hover/button:translate-x-0.5" />
             </a>
             <p class="copy mt-4 max-w-xs text-sm">
-              Wystarczy krótki opis Twojego pomysłu lub problemu. Nie musisz
-              mieć gotowej specyfikacji.
+              Przejdziesz na stronę TAU Technologies. Wystarczy krótki opis
+              Twojego pomysłu lub problemu. Nie musisz mieć gotowej
+              specyfikacji.
             </p>
           </div>
         </div>

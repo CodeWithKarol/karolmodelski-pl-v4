@@ -1,7 +1,8 @@
 ---
-import { ArrowRight } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { TAU_CASE_URLS, TAU_SITE_URL } from "@/data/tau"
 
 const scenarios = [
   {
@@ -22,14 +23,14 @@ const examples = [
     description:
       "Członkowie obecnego zespołu TAU jeszcze przed powstaniem studia stworzyli grywalną wersję przeglądarkową gry planszowej, z automatycznym sprawdzaniem reguł i przeciwnikiem komputerowym.",
     linkLabel: "Zobacz historię Numerabble",
-    href: "/przedsiewziecia/tau-technologies/#numerabble",
+    href: TAU_CASE_URLS.numerabble,
   },
   {
     name: "SpaStock",
     description:
       "Platforma B2B stworzona przez członków zespołu łączy dostępność towarów z rezerwacjami, ofertami i zamówieniami.",
     linkLabel: "Zobacz historię SpaStock",
-    href: "/przedsiewziecia/tau-technologies/#spastock",
+    href: TAU_CASE_URLS.spastock,
   },
 ]
 ---
@@ -46,14 +47,16 @@ const examples = [
 
         <div class="mt-8">
           <a
-            href="/przedsiewziecia/tau-technologies/"
+            href={TAU_SITE_URL}
+            target="_blank"
+            rel="noopener"
             class={cn(
               buttonVariants({ variant: "outline", size: "lg" }),
               "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
             )}
           >
-            Poznaj TAU Technologies
-            <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
+            Zobacz, czym zajmuje się TAU
+            <ArrowUpRight className="transition-transform duration-300 group-hover/button:-translate-y-0.5 group-hover/button:translate-x-0.5" />
           </a>
         </div>
       </div>
@@ -98,11 +101,13 @@ const examples = [
             <p class="copy mt-3 text-base">{description}</p>
             <a
               href={href}
+              target="_blank"
+              rel="noopener"
               class="group mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
             >
               <span class="u-sweep">{linkLabel}</span>
-              <ArrowRight
-                className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+              <ArrowUpRight
+                className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </a>

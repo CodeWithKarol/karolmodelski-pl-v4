@@ -1,6 +1,7 @@
 ---
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { TAU_SITE_URL } from "@/data/tau"
 import { Menu, X } from "lucide-react"
 
 interface Props {
@@ -215,6 +216,14 @@ const isCurrent = (item: NavItem) =>
               </a>
 
               <div class="mt-6 flex flex-col gap-2 border-t border-line pt-4">
+                <a
+                  href={TAU_SITE_URL}
+                  rel="noopener"
+                  target="_blank"
+                  class="inline-flex min-h-11 w-full items-center font-mono text-xs tracking-[0.02em] text-ink-soft transition-colors hover:text-ink"
+                >
+                  TAU Technologies — strona firmy
+                </a>
                 <a
                   href="https://www.linkedin.com/in/karol-modelski/"
                   rel="me noopener"
