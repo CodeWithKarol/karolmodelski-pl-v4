@@ -112,17 +112,23 @@ Wracam do książek i konkretnych koncepcji, gdy pojawia się pytanie w praktyce
 
 Zobacz, nad czym pracuję i o czym będę pisał w kolejnych tygodniach.
 
-#### Planowane wydanie: 28 grudnia 2026 · Dziennik Foundera
+#### Planowana publikacja: 4 stycznia 2027 · Wiedza
+
+**Jak próbuję ustalić zakres pierwszej wersji aplikacji?**
+
+Pytania, które rozważam przy ustalaniu zakresu pierwszej wersji produktu — zanim zapadnie decyzja o realizacji.
+
+#### Planowane wydanie: 8 stycznia 2027 · Dziennik Foundera
 
 **Pozyskałem klienta. Nadal nie wiem, ile mnie kosztował.**
 
 O tym, dlaczego liczba zgłoszeń nie wystarcza do oceny skuteczności marketingu i jakie pytania zadaję sobie, próbując mierzyć pozyskiwanie klientów.
 
-#### Planowana publikacja: 4 stycznia 2027 · Wiedza
+#### Planowana publikacja: 11 stycznia 2027 · Wiedza
 
-**Jak określić minimalny zakres MVP?**
+**Lead a płacący klient.**
 
-Pytania, które rozważam przy ustalaniu zakresu pierwszej wersji produktu — zanim zapadnie decyzja o realizacji.
+Dlaczego liczba zgłoszeń nie pokazuje jeszcze wyniku sprzedaży.
 
 **Wezwanie do działania:** Nie przegap kolejnych publikacji — Dołącz do Dziennika Foundera → https://www.karolmodelski.pl/newsletter/
 

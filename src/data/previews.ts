@@ -41,8 +41,16 @@ export function upcomingPreviews<T extends PreviewItem>(
 
 export const homeUpcoming: PreviewItem[] = [
   {
+    statusLabel: "Planowana publikacja",
+    date: "2027-01-04",
+    format: "Wiedza",
+    title: "Jak próbuję ustalić zakres pierwszej wersji aplikacji?",
+    summary:
+      "Pytania, które rozważam przy ustalaniu zakresu pierwszej wersji produktu — zanim zapadnie decyzja o realizacji.",
+  },
+  {
     statusLabel: "Planowane wydanie",
-    date: "2026-12-28",
+    date: "2027-01-08",
     format: "Dziennik Foundera",
     title: "Pozyskałem klienta. Nadal nie wiem, ile mnie kosztował.",
     summary:
@@ -50,18 +58,17 @@ export const homeUpcoming: PreviewItem[] = [
   },
   {
     statusLabel: "Planowana publikacja",
-    date: "2027-01-04",
+    date: "2027-01-11",
     format: "Wiedza",
-    title: "Jak określić minimalny zakres MVP?",
-    summary:
-      "Pytania, które rozważam przy ustalaniu zakresu pierwszej wersji produktu — zanim zapadnie decyzja o realizacji.",
+    title: "Lead a płacący klient.",
+    summary: "Dlaczego liczba zgłoszeń nie pokazuje jeszcze wyniku sprzedaży.",
   },
 ]
 
 export const newsletterUpcoming: PreviewItem[] = [
   {
     statusLabel: "Planowane wydanie",
-    date: "2026-12-28",
+    date: "2027-01-08",
     format: "Dziennik Foundera",
     title: "Pozyskałem klienta. Nadal nie wiem, ile mnie kosztował.",
     summary:
@@ -69,7 +76,7 @@ export const newsletterUpcoming: PreviewItem[] = [
   },
   {
     statusLabel: "Planowane wydanie",
-    date: "2027-01-08",
+    date: "2027-01-15",
     format: "Dziennik Foundera",
     title: "Nie chcę budować sobie drugiego etatu.",
     summary:
@@ -77,7 +84,7 @@ export const newsletterUpcoming: PreviewItem[] = [
   },
   {
     statusLabel: "Planowane wydanie",
-    date: "2027-01-15",
+    date: "2027-01-22",
     format: "Dziennik Foundera",
     title: "Trzy osoby, jedna marka. Jak budujemy TAU?",
     summary:
@@ -85,7 +92,7 @@ export const newsletterUpcoming: PreviewItem[] = [
   },
   {
     statusLabel: "Planowane wydanie",
-    date: "2027-01-22",
+    date: "2027-01-29",
     format: "Dziennik Foundera",
     title: "Dlaczego nie zaczynam od wyceny aplikacji?",
     summary:
@@ -98,7 +105,7 @@ export const wiedzaUpcoming: PreviewItem[] = [
     statusLabel: "Planowana publikacja",
     date: "2027-01-04",
     format: "Wiedza",
-    title: "Jak określić minimalny zakres MVP?",
+    title: "Jak próbuję ustalić zakres pierwszej wersji aplikacji?",
     summary:
       "O pytaniach, które zadaję sobie i klientom, gdy rozważamy zakres pierwszej wersji.",
   },
