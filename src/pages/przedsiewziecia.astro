@@ -34,6 +34,26 @@ const ventureIndex = [
   },
 ]
 
+const collectionSchema = {
+  "@type": "CollectionPage",
+  "@id": `${pageURL}#collection`,
+  url: pageURL,
+  name: metaTitle,
+  description: metaDescription,
+  inLanguage: "pl-PL",
+  isPartOf: { "@id": `${siteRoot}#website` },
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: ventureIndex.map((venture, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: venture.name,
+      description: venture.role,
+      url: new URL(venture.href, pageURL).toString(),
+    })),
+  },
+}
+
 const breadcrumbSchema = {
   "@type": "BreadcrumbList",
   "@id": `${pageURL}#breadcrumb`,
@@ -57,7 +77,7 @@ const breadcrumbSchema = {
 <Layout
   title={metaTitle}
   description={metaDescription}
-  jsonLd={[breadcrumbSchema]}
+  jsonLd={[collectionSchema, breadcrumbSchema]}
 >
   <a
     href="#main"

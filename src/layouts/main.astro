@@ -1,20 +1,7 @@
 ---
 import "@/styles/global.css"
-import { execSync } from "node:child_process"
 import { Font } from "astro:assets"
 import { mailerLiteAccountId } from "@/data/mailing"
-
-function getLastModified() {
-  try {
-    const committedAt = execSync("git log -1 --format=%cI", {
-      encoding: "utf8",
-    }).trim()
-    if (committedAt) return new Date(committedAt).toISOString()
-  } catch {}
-  return new Date().toISOString()
-}
-
-const lastModified = getLastModified()
 
 // Zgody cookies, GTM i Meta Pixel – tylko produkcja (dev nie zaśmieca statystyk)
 const enableGoogleTagManager = import.meta.env.PROD
@@ -36,6 +23,12 @@ interface Props {
   /** Opcjonalny obraz Open Graph, np. dedykowana okładka artykułu. */
   ogImage?: string
   ogImageAlt?: string
+  ogImageWidth?: number
+  ogImageHeight?: number
+  /** Encja, której dotyczy strona (WebPage.about). Domyślnie organizacja Karola. */
+  aboutId?: string
+  /** Rzeczywista data ostatniej zmiany treści strony (ISO 8601). */
+  dateModified?: string
 }
 
 const {
@@ -51,6 +44,10 @@ const {
   enableMailerLite = false,
   ogImage,
   ogImageAlt,
+  ogImageWidth,
+  ogImageHeight,
+  aboutId = "https://www.karolmodelski.pl/#organization",
+  dateModified,
 } = Astro.props
 
 const canonicalURL =
@@ -70,10 +67,18 @@ const ogImageType =
         ? "image/avif"
         : "image/png"
 const ogImageAltText =
-  ogImageAlt ?? "Karol Modelski — przedsiębiorca technologiczny"
+  ogImageAlt ??
+  "Buduję firmę technologiczną. Dzielę się tym, czego uczę się po drodze. — Karol Modelski"
+const resolvedOgImageWidth = ogImageWidth ?? (hasCustomOgImage ? undefined : 1200)
+const resolvedOgImageHeight =
+  ogImageHeight ?? (hasCustomOgImage ? undefined : 630)
 
 const pageURL =
   canonicalURL ?? new URL(Astro.url.pathname, Astro.site).toString()
+
+const breadcrumbId = jsonLd.find(
+  (node) => node["@type"] === "BreadcrumbList" && typeof node["@id"] === "string"
+)?.["@id"] as string | undefined
 
 const structuredData = noindex
   ? null
@@ -88,8 +93,9 @@ const structuredData = noindex
           description,
           inLanguage: "pl-PL",
           isPartOf: { "@id": "https://www.karolmodelski.pl/#website" },
-          about: { "@id": "https://www.karolmodelski.pl/#organization" },
-          dateModified: lastModified,
+          about: { "@id": aboutId },
+          ...(breadcrumbId ? { breadcrumb: { "@id": breadcrumbId } } : {}),
+          ...(dateModified ? { dateModified } : {}),
         },
         {
           "@type": "Organization",
@@ -109,14 +115,7 @@ const structuredData = noindex
             "@type": "PostalAddress",
             addressCountry: "PL",
           },
-          sameAs: [
-            "https://www.linkedin.com/in/karol-modelski/",
-            "https://g.page/r/CZSVfAGtTiIzEBM",
-            "https://github.com/CodeWithKarol",
-            "https://x.com/modelski_karol",
-            "https://karol-modelski.medium.com/",
-            "https://karol-modelski.hashnode.dev/",
-          ],
+          sameAs: ["https://g.page/r/CZSVfAGtTiIzEBM"],
           contactPoint: {
             "@type": "ContactPoint",
             contactType: "customer service",
@@ -150,7 +149,6 @@ const structuredData = noindex
           ],
           sameAs: [
             "https://www.linkedin.com/in/karol-modelski/",
-            "https://g.page/r/CZSVfAGtTiIzEBM",
             "https://github.com/CodeWithKarol",
             "https://x.com/modelski_karol",
             "https://karol-modelski.medium.com/",
@@ -225,6 +223,12 @@ const structuredData = noindex
     <link rel="manifest" href="/site.webmanifest" />
     {canonicalURL && <link rel="canonical" href={canonicalURL} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link
+      rel="alternate"
+      type="text/markdown"
+      href="/llms.txt"
+      title="llms.txt"
+    />
     <meta name="theme-color" content="#f5f3f0" />
     <Font cssVariable="--font-inter" preload />
     <Font cssVariable="--font-newsreader" />
@@ -268,11 +272,11 @@ const structuredData = noindex
     )}
     <meta property="og:image" content={ogImageURL} />
     <meta property="og:image:type" content={ogImageType} />
-    {!hasCustomOgImage && (
-      <>
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-      </>
+    {resolvedOgImageWidth && (
+      <meta property="og:image:width" content={String(resolvedOgImageWidth)} />
+    )}
+    {resolvedOgImageHeight && (
+      <meta property="og:image:height" content={String(resolvedOgImageHeight)} />
     )}
     <meta property="og:image:alt" content={ogImageAltText} />
 

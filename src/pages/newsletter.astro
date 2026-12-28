@@ -72,6 +72,19 @@ const faq = [
 
 const upcomingEditions = upcomingPreviews(newsletterUpcoming)
 
+const faqSchema = {
+  "@type": "FAQPage",
+  "@id": `${pageURL}#faq`,
+  mainEntity: faq.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: answer,
+    },
+  })),
+}
+
 const breadcrumbSchema = {
   "@type": "BreadcrumbList",
   "@id": `${pageURL}#breadcrumb`,
@@ -96,7 +109,7 @@ const breadcrumbSchema = {
   title={metaTitle}
   description={metaDescription}
   enableMailerLite
-  jsonLd={[breadcrumbSchema]}
+  jsonLd={[faqSchema, breadcrumbSchema]}
 >
   <a
     href="#main"

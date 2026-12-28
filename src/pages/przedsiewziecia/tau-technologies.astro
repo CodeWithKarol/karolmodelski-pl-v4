@@ -85,6 +85,13 @@ const stages = [
   },
 ]
 
+const tauOrganizationSchema = {
+  "@type": "Organization",
+  "@id": "https://tautechnologies.pl/#organization",
+  name: "TAU Technologies",
+  url: TAU_SITE_URL,
+}
+
 const breadcrumbSchema = {
   "@type": "BreadcrumbList",
   "@id": `${pageURL}#breadcrumb`,
@@ -114,7 +121,8 @@ const breadcrumbSchema = {
 <Layout
   title={metaTitle}
   description={metaDescription}
-  jsonLd={[breadcrumbSchema]}
+  aboutId="https://tautechnologies.pl/#organization"
+  jsonLd={[tauOrganizationSchema, breadcrumbSchema]}
 >
   <a
     href="#main"

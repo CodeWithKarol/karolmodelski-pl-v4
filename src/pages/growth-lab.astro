@@ -17,7 +17,7 @@ const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
 const pageURL = new URL("/growth-lab/", siteURL).toString()
 const siteRoot = new URL("/", siteURL).toString()
 
-const metaTitle = "Growth Lab — eksperymenty biznesowe"
+const metaTitle = "Growth Lab — eksperymenty biznesowe | Karol Modelski"
 const metaDescription =
   "Eksperymenty z marketingu, sprzedaży i automatyzacji we własnym biznesie. Poznaj hipotezy, obserwacje i wnioski."
 
@@ -147,6 +147,41 @@ const faq = [
   },
 ]
 
+const faqSchema = {
+  "@type": "FAQPage",
+  "@id": `${pageURL}#faq`,
+  mainEntity: faq.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: answer,
+    },
+  })),
+}
+
+const collectionSchema = {
+  "@type": "CollectionPage",
+  "@id": `${pageURL}#collection`,
+  url: pageURL,
+  name: metaTitle,
+  description: metaDescription,
+  inLanguage: "pl-PL",
+  isPartOf: { "@id": `${siteRoot}#website` },
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: experiments.map((experiment, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: `${experiment.id} — ${experiment.title}`,
+      description: experiment.summary,
+      ...(experiment.href
+        ? { url: new URL(experiment.href, siteURL).toString() }
+        : {}),
+    })),
+  },
+}
+
 const breadcrumbSchema = {
   "@type": "BreadcrumbList",
   "@id": `${pageURL}#breadcrumb`,
@@ -170,7 +205,7 @@ const breadcrumbSchema = {
 <Layout
   title={metaTitle}
   description={metaDescription}
-  jsonLd={[breadcrumbSchema]}
+  jsonLd={[collectionSchema, faqSchema, breadcrumbSchema]}
 >
   <a
     href="#main"

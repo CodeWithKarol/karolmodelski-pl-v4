@@ -12,7 +12,7 @@ import { formatDate } from "@/lib/format"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { getCollection } from "astro:content"
 import { TAU_OFFER_URLS } from "@/data/tau"
-import { WIEDZA_CATEGORIES } from "@/data/wiedza"
+import { WIEDZA_CATEGORIES, wiedzaArticlePath } from "@/data/wiedza"
 import { upcomingPreviews, wiedzaUpcoming } from "@/data/previews"
 import { pluralPl } from "@/lib/plural"
 
@@ -28,6 +28,25 @@ const entries = (await getCollection("wiedza")).sort(
   (a, b) => a.data.order - b.data.order
 )
 const upcoming = upcomingPreviews(wiedzaUpcoming)
+
+const collectionSchema = {
+  "@type": "CollectionPage",
+  "@id": `${pageURL}#collection`,
+  url: pageURL,
+  name: metaTitle,
+  description: metaDescription,
+  inLanguage: "pl-PL",
+  isPartOf: { "@id": `${siteRoot}#website` },
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: entries.map((entry, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: new URL(wiedzaArticlePath(entry.id), siteURL).toString(),
+      name: entry.data.title,
+    })),
+  },
+}
 
 const breadcrumbSchema = {
   "@type": "BreadcrumbList",
@@ -52,7 +71,7 @@ const breadcrumbSchema = {
 <Layout
   title={metaTitle}
   description={metaDescription}
-  jsonLd={[breadcrumbSchema]}
+  jsonLd={[collectionSchema, breadcrumbSchema]}
 >
   <a
     href="#main"

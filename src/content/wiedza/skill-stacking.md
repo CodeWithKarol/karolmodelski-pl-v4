@@ -1,6 +1,6 @@
 ---
 title: "Skill Stacking — od programisty do przedsiębiorcy technologicznego"
-metaTitle: "Skill Stacking — jak łączyć kompetencje w biznesie | Karol Modelski"
+metaTitle: "Skill Stacking — jak łączyć kompetencje | Karol Modelski"
 description: "Czym jest Skill Stacking? Moja droga od Angulara do przedsiębiorczości i łączenia technologii, myślenia produktowego, marketingu i sprzedaży w TAU Technologies."
 teaser: "Przez lata rozwijałem przede wszystkim kompetencje techniczne. Budowanie biznesu pokazało mi, że potrzebuję innych umiejętności – i że liczy się sposób, w jaki je łączę."
 cardDescription: "Dlaczego doświadczenie techniczne to dobry fundament, ale nie wystarcza do budowania biznesu? Opisuję własną mapę kompetencji, powody, dla których zacząłem rozwijać umiejętności marketingowe i sprzedażowe, oraz przykład ich wykorzystania w TAU."

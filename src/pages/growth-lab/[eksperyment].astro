@@ -65,8 +65,9 @@ const articleSchema = {
   headline: `${experiment.id} — ${experiment.title}`,
   description: entry.data.description,
   inLanguage: "pl-PL",
+  isAccessibleForFree: true,
   datePublished: entry.data.publishedAt.toISOString(),
-  dateModified: entry.data.updatedAt?.toISOString(),
+  dateModified: (entry.data.updatedAt ?? entry.data.publishedAt).toISOString(),
   articleSection: "Growth Lab",
   wordCount: wordCount || undefined,
   timeRequired: readingTime ? `PT${readingTime}M` : undefined,
@@ -122,10 +123,13 @@ const breadcrumbSchema = {
   description={entry.data.description}
   ogType="article"
   articlePublishedTime={entry.data.publishedAt.toISOString()}
-  articleModifiedTime={entry.data.updatedAt?.toISOString()}
+  articleModifiedTime={(entry.data.updatedAt ?? entry.data.publishedAt).toISOString()}
+  dateModified={(entry.data.updatedAt ?? entry.data.publishedAt).toISOString()}
   articleSection="Growth Lab"
   ogImage={cover?.src.src}
   ogImageAlt={cover?.alt}
+  ogImageWidth={cover?.src.width}
+  ogImageHeight={cover?.src.height}
   jsonLd={[articleSchema, breadcrumbSchema]}
 >
   <a

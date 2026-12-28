@@ -89,8 +89,11 @@ const articleSchema = {
   headline: entry.data.title,
   description: entry.data.description,
   inLanguage: "pl-PL",
+  isAccessibleForFree: true,
   datePublished: entry.data.publishedAt?.toISOString(),
-  dateModified: entry.data.updatedAt?.toISOString(),
+  dateModified: (
+    entry.data.updatedAt ?? entry.data.publishedAt
+  )?.toISOString(),
   articleSection: categoryLabel,
   wordCount: wordCount || undefined,
   timeRequired: readingTime ? `PT${readingTime}M` : undefined,
@@ -163,11 +166,16 @@ const jsonLd = [articleSchema, ...faqSchema, breadcrumbSchema]
   description={entry.data.description}
   ogType="article"
   articlePublishedTime={entry.data.publishedAt?.toISOString()}
-  articleModifiedTime={entry.data.updatedAt?.toISOString()}
+  articleModifiedTime={
+    (entry.data.updatedAt ?? entry.data.publishedAt)?.toISOString()
+  }
+  dateModified={(entry.data.updatedAt ?? entry.data.publishedAt)?.toISOString()}
   articleSection={categoryLabel}
   noindex={isDraft}
   ogImage={cover?.src.src}
   ogImageAlt={cover?.alt}
+  ogImageWidth={cover?.src.width}
+  ogImageHeight={cover?.src.height}
   jsonLd={jsonLd}
 >
   <a

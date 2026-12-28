@@ -15,7 +15,7 @@ No test runner is configured. `.astro/` is generated (gitignored) — run `npx a
 
 Canonical user-facing copy lives in `karolmodelski-copywriting-2026-12-12-v3.0.md` (Copywriting 3.0; covers `/` as seven sections and six subpages, plus navigation/footer, article and experiment templates, form microcopy and metadata). `karolmodelski-copywriting-2026-12-01-v2.0.md` stays as history. Its "Uwagi wewnętrzne — nie publikować" section and source links are internal — never publish them or their integration comments. When copy and code disagree, the draft is the source of truth.
 
-Copywriting 3.0 adds one standing rule: write in Polish, do not translate Anglo-American marketing language. Avoid calques such as "buduję biznesy", "pokazuję, jak robię to od środka", "butikowe studio" or "tworzenie wartości". Hero headline is the two-line "Od technologii do przedsiębiorczości." (Karol's pick, not variant A–D from the draft); `public/llms*.txt` and the OG image must follow it.
+Copywriting 3.0 adds one standing rule: write in Polish, do not translate Anglo-American marketing language. Avoid calques such as "buduję biznesy", "pokazuję, jak robię to od środka", "butikowe studio" or "tworzenie wartości". Hero headline is "Buduję firmę technologiczną. Dzielę się tym, czego uczę się po drodze."; `public/llms*.txt` and the OG image must follow it.
 
 ## Stack quirks (easy to get wrong)
 
@@ -42,7 +42,7 @@ After ANY change to user-facing copy, re-check every place that repeats it. Do n
 - `src/layouts/main.astro` — default `<title>`/`description`, Open Graph/Twitter meta, `og:image:alt` and JSON-LD graph (`WebPage`, `Organization`, `Person`, `WebSite`; pages add `BreadcrumbList`/`FAQPage` via the `jsonLd` prop). No `Service`/`Offer` schema since V3.
 - Architektura stron wg Copywriting 3.5 (aktualizacja 18.12) to 8 stron: `/`, `/o-mnie/`, `/przedsiewziecia/`, `/przedsiewziecia/tau-technologies/`, `/growth-lab/`, `/wiedza/` (+ `/wiedza/[slug]/`), `/newsletter/`, `/kontakt/` oraz wspierające `/polityka-prywatnosci/` i 404. FAQ i metodologia są sekcjami na stronach formatów, nie osobnymi URL-ami. Katalog `/przedsiewziecia/` jest krótkim przeglądem trzech inicjatyw z kotwicą `#tau-technologies` na karcie TAU; szczegóły TAU żyją na dedykowanej podstronie.
 - `public/llms.txt` — short AI summary + per-page resource lines.
-- `public/llms-full.txt` — full text mirror of the homepage; keep it in sync section by section (`## 00 · Wstęp` = HERO … `## 06 · Kontakt`; the homepage itself has seven sections: hero, O mnie, Przedsięwzięcia, Filozofia, Dziennik Foundera, Wiedza, Kontakt).
+- `public/llms-full.txt` — full text mirror of the homepage; keep it in sync section by section (`## 00 · Wstęp` = HERO, `## 01` Co buduję … `## 08` Kontakt; the homepage itself has eight numbered sections plus hero).
 - `public/og-image.png` — text baked into the social preview image; regenerate with `tools/og-image.html` (render command in its header comment), then rebuild.
 - Other places that repeat claims: `src/pages/404.astro`, `src/components/compact-footer.astro` (3-column footer links + tagline), `src/components/site-header.astro` (desktop + mobile menus), nav/mobile CTA labels, `vercel.json` redirect targets.
 

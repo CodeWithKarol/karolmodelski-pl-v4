@@ -28,6 +28,10 @@ NIP: 6112800950
 
 - [LinkedIn](https://www.linkedin.com/in/karol-modelski/): Profil zawodowy Karola Modelskiego.
 - [Wizytówka Google](https://g.page/r/CZSVfAGtTiIzEBM): Profil firmy w Mapach Google.
+- [GitHub](https://github.com/CodeWithKarol): Profil programistyczny i repozytoria.
+- [X](https://x.com/modelski_karol): Profil na X.
+- [Medium](https://karol-modelski.medium.com/): Profil na Medium.
+- [Hashnode](https://karol-modelski.hashnode.dev/): Profil na Hashnode.
 
 ## Zasady i zastrzeżenia
 

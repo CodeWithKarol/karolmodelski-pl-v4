@@ -1,6 +1,6 @@
 ---
 number: "#001"
-metaTitle: "Od Meta Ads do podpisanej umowy – Growth Lab #001 | Karol Modelski"
+metaTitle: "Od Meta Ads do podpisanej umowy | Growth Lab #001"
 description: "Jak badam proces pozyskiwania klientów TAU Technologies – od reklamy i kwalifikacji zgłoszeń po rozmowy, umowy i koszt pozyskania klienta."
 lead: "Udało mi się pozyskać płacącego klienta za pośrednictwem Meta Ads. Nie wiem jednak jeszcze, czy potrafię regularnie powtarzać ten rezultat ani ile rzeczywiście kosztuje mnie jego osiągnięcie."
 keyTakeaways:

@@ -67,7 +67,17 @@
       "permanent": true
     },
     {
+      "source": "/rozmowa/potwierdzenie/",
+      "destination": "/kontakt/",
+      "permanent": true
+    },
+    {
       "source": "/rozmowa/",
+      "destination": "/kontakt/",
+      "permanent": true
+    },
+    {
+      "source": "/rozmowa",
       "destination": "/kontakt/",
       "permanent": true
     },
@@ -77,7 +87,17 @@
       "permanent": true
     },
     {
+      "source": "/realizacje",
+      "destination": "/przedsiewziecia/",
+      "permanent": true
+    },
+    {
       "source": "/oferta/",
+      "destination": "/growth-lab/",
+      "permanent": true
+    },
+    {
+      "source": "/oferta",
       "destination": "/growth-lab/",
       "permanent": true
     },
@@ -87,7 +107,17 @@
       "permanent": true
     },
     {
+      "source": "/projektowanie-mvp/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/aplikacje-internetowe-dla-firm",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/aplikacje-internetowe-dla-firm/",
       "destination": "/",
       "permanent": true
     },
@@ -97,7 +127,17 @@
       "permanent": true
     },
     {
+      "source": "/doradztwo-techniczne-dla-firm/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/blog/strategia-it",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/strategia-it/",
       "destination": "/wiedza/",
       "permanent": true
     },
@@ -107,7 +147,17 @@
       "permanent": true
     },
     {
+      "source": "/blog/aplikacje-dla-firm/",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
       "source": "/blog/szybka-wersja-startowa",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/szybka-wersja-startowa/",
       "destination": "/wiedza/",
       "permanent": true
     },
@@ -117,7 +167,17 @@
       "permanent": true
     },
     {
+      "source": "/blog/bezinwazyjna-modernizacja-systemow/",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
       "source": "/blog/ile-trwa-tworzenie-aplikacji",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ile-trwa-tworzenie-aplikacji/",
       "destination": "/wiedza/",
       "permanent": true
     },
@@ -127,7 +187,17 @@
       "permanent": true
     },
     {
+      "source": "/blog/czy-chatgpt-zrobi-aplikacje/",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
       "source": "/blog/czy-taniej-jest-stworzyc-aplikacje-samemu",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/czy-taniej-jest-stworzyc-aplikacje-samemu/",
       "destination": "/wiedza/",
       "permanent": true
     },
@@ -137,7 +207,17 @@
       "permanent": true
     },
     {
+      "source": "/blog/jak-stworzyc-aplikacje-ktora-zarabia/",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
       "source": "/blog/jakie-narzedzia-do-modernizacji-aplikacji-webowych",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/jakie-narzedzia-do-modernizacji-aplikacji-webowych/",
       "destination": "/wiedza/",
       "permanent": true
     },
@@ -147,7 +227,17 @@
       "permanent": true
     },
     {
+      "source": "/blog/jak-wybrac-dostawce-modernizacji-aplikacji/",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
       "source": "/blog/ile-kosztuje-stworzenie-aplikacji-dla-firmy",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ile-kosztuje-stworzenie-aplikacji-dla-firmy/",
       "destination": "/wiedza/",
       "permanent": true
     },
@@ -157,7 +247,17 @@
       "permanent": true
     },
     {
+      "source": "/blog/czy-stworzenie-aplikacji-dla-firmy-jest-trudne/",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
       "source": "/blog",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/",
       "destination": "/",
       "permanent": true
     },
@@ -172,7 +272,17 @@
       "permanent": true
     },
     {
+      "source": "/realizacje/numerabble/",
+      "destination": "/przedsiewziecia/tau-technologies/#numerabble",
+      "permanent": true
+    },
+    {
       "source": "/checklista",
+      "destination": "/newsletter/",
+      "permanent": true
+    },
+    {
+      "source": "/checklista/",
       "destination": "/newsletter/",
       "permanent": true
     },
@@ -187,7 +297,17 @@
       "permanent": true
     },
     {
+      "source": "/wiedza/masz-pomysl-na-aplikacje-od-czego-zaczac/",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
       "source": "/wiedza/ile-kosztuje-stworzenie-aplikacji-2026",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
+      "source": "/wiedza/ile-kosztuje-stworzenie-aplikacji-2026/",
       "destination": "/wiedza/",
       "permanent": true
     },
@@ -197,7 +317,17 @@
       "permanent": true
     },
     {
+      "source": "/wiedza/jak-zabezpieczyc-pomysl-na-aplikacje/",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
       "source": "/wiedza/freelancer-software-house-czy-partner-technologiczny",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
+      "source": "/wiedza/freelancer-software-house-czy-partner-technologiczny/",
       "destination": "/wiedza/",
       "permanent": true
     },
@@ -207,7 +337,17 @@
       "permanent": true
     },
     {
+      "source": "/wiedza/jak-sprawdzic-pomysl-na-aplikacje/",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
       "source": "/wiedza/czy-mozna-stworzyc-aplikacje-za-10-20-tys-zl",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
+      "source": "/wiedza/czy-mozna-stworzyc-aplikacje-za-10-20-tys-zl/",
       "destination": "/wiedza/",
       "permanent": true
     },
@@ -217,7 +357,17 @@
       "permanent": true
     },
     {
+      "source": "/wiedza/ile-trwa-stworzenie-aplikacji/",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
       "source": "/wiedza/jak-stworzyc-aplikacje-bez-programowania",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
+      "source": "/wiedza/jak-stworzyc-aplikacje-bez-programowania/",
       "destination": "/wiedza/",
       "permanent": true
     },
@@ -227,12 +377,27 @@
       "permanent": true
     },
     {
+      "source": "/wiedza/prototyp-mvp-czy-gotowa-aplikacja/",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
       "source": "/wiedza/jak-przygotowac-pomysl-na-aplikacje-do-rozmowy",
       "destination": "/wiedza/",
       "permanent": true
     },
     {
+      "source": "/wiedza/jak-przygotowac-pomysl-na-aplikacje-do-rozmowy/",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
       "source": "/wiedza/co-po-stworzeniu-aplikacji-koszty-utrzymania",
+      "destination": "/wiedza/",
+      "permanent": true
+    },
+    {
+      "source": "/wiedza/co-po-stworzeniu-aplikacji-koszty-utrzymania/",
       "destination": "/wiedza/",
       "permanent": true
     }
