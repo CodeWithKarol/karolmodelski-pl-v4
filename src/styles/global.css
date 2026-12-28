@@ -430,9 +430,9 @@ a:focus-visible .u-sweep::after,
 /* Etykieta techniczna – bez kreski, do adnotacji przy ilustracjach */
 .tag-mono {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -595,6 +595,13 @@ html {
   transform: translateY(110%);
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
   transition: transform 0.3s ease;
+}
+
+/* Stały pasek CTA na stronie głównej nie może zasłaniać fokusowanego elementu. */
+@media (max-width: 767px) {
+  html:has(#mobile-cta) {
+    scroll-padding-bottom: 5.75rem;
+  }
 }
 #mobile-cta.is-visible {
   transform: translateY(0);

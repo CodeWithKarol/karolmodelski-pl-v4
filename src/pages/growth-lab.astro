@@ -2,9 +2,10 @@
 import Layout from "@/layouts/main.astro"
 import SiteHeader from "@/components/site-header.astro"
 import CompactFooter from "@/components/compact-footer.astro"
-import ProcessFlow from "@/components/process-flow.astro"
-import ProcessCycle from "@/components/process-cycle.astro"
 import SimpleFaq from "@/components/simple-faq.astro"
+import LabStatusCard from "@/components/lab-status-card.astro"
+import ExperimentAreas from "@/components/experiment-areas.astro"
+import LabMethod from "@/components/lab-method.astro"
 import { experiments } from "@/data/experiments"
 import { isUpcomingDate } from "@/data/previews"
 import { formatDate } from "@/lib/format"
@@ -118,12 +119,14 @@ const labStatus = [
   { label: "Charakter", value: "eksperymenty we własnym biznesie" },
   {
     label: "Zapowiedzi",
-    value: `${String(upcomingExperiments.length).padStart(2, "0")} zaplanowane`,
+    flap: String(upcomingExperiments.length).padStart(2, "0"),
+    value: "zaplanowane",
   },
   { label: "Wyniki", value: "pierwsze obserwacje" },
   {
     label: "Obszary",
-    value: `${String(areas.length).padStart(2, "0")} obszary`,
+    flap: String(areas.length).padStart(2, "0"),
+    value: "obszary",
   },
 ]
 
@@ -188,7 +191,7 @@ const breadcrumbSchema = {
 
       <div class="shell pt-6 pb-14 sm:pt-8 sm:pb-20">
         <nav aria-label="Ścieżka nawigacji" class="border-b border-line pb-4">
-          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[12px] tracking-[0.14em] text-ink-soft uppercase">
+          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[13px] tracking-[0.14em] text-ink-soft uppercase">
             <li>
               <a
                 class="inline-flex min-h-11 items-center transition-colors hover:text-ink"
@@ -232,22 +235,7 @@ const breadcrumbSchema = {
           </div>
 
           <div class="g-rise lg:col-span-5" style="--d:140ms">
-            <div class="border border-line bg-card p-6 sm:p-7">
-              <p class="tag-mono text-ink-soft">Karta laboratorium</p>
-              <dl class="mt-5 border-t border-line">
-                {labStatus.map(({ label, value }) => (
-                  <div class="flex items-baseline justify-between gap-4 border-b border-line py-3">
-                    <dt class="tag-mono text-ink-soft">{label}</dt>
-                    <dd class="text-right font-heading text-sm font-semibold text-ink sm:text-base">
-                      {value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <p class="mt-4 text-xs leading-relaxed text-ink-soft">
-                Wartości opisują stan inicjatywy, nie obietnicę wyników.
-              </p>
-            </div>
+            <LabStatusCard items={labStatus} />
           </div>
         </div>
       </div>
@@ -312,58 +300,12 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    {/* Metoda — pętla eksperymentu (cykl na desktop, linia na mobile). */}
-    <section id="metoda" class="section-y border-t border-line bg-paper">
-      <div class="shell">
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
-          <div class="lg:col-span-5">
-            <p class="eyebrow">02 · Metoda</p>
-            <h2 class="display-2 mt-6">Jak prowadzę eksperymenty?</h2>
-
-            <p class="copy mt-6">
-              Nie zaczynam od narzędzia ani od oczekiwanego wyniku. Zaczynam od
-              pytania, na które chcę odpowiedzieć.
-            </p>
-          </div>
-
-          <div class="lg:col-span-6 lg:col-start-7">
-            <div class="hidden md:block">
-              <ProcessCycle
-                steps={method}
-                center={["OD PYTANIA", "DO WNIOSKU"]}
-                background="paper"
-              />
-            </div>
-            <div class="md:hidden">
-              <ProcessFlow
-                steps={method}
-                caption="Pytanie → hipoteza → pomiar → test → wnioski."
-              />
-            </div>
-          </div>
-        </div>
-
-        <ol class="mt-12 grid grid-cols-1 gap-x-14 border-t border-line md:grid-cols-2 lg:mt-16">
-          {methodSteps.map(({ title, description }, index) => (
-            <li class="border-b border-line py-7">
-              <span class="tag-mono text-signal-ink" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 class="mt-3 font-heading text-xl leading-snug font-semibold text-balance text-ink sm:text-2xl">
-                {title}
-              </h3>
-              <p class="copy mt-3 text-base">{description}</p>
-            </li>
-          ))}
-        </ol>
-
-        <p class="mt-10 max-w-3xl border-l-2 border-signal pl-6 font-editorial text-[clamp(1.25rem,1rem+1vw,1.75rem)] leading-[1.4] font-medium text-pretty text-ink">
-          Nie każdy eksperyment musi zakończyć się jednoznacznym wynikiem.
-          Czasem największą wartością jest lepsze pytanie lub odkrycie problemu
-          w samym sposobie pomiaru.
-        </p>
-      </div>
-    </section>
+    {/* Metoda — sticky cykl po lewej, przewijane kroki po prawej. */}
+    <LabMethod
+      steps={method}
+      methodSteps={methodSteps}
+      quote="Nie każdy eksperyment musi zakończyć się jednoznacznym wynikiem. Czasem największą wartością jest lepsze pytanie lub odkrycie problemu w samym sposobie pomiaru."
+    />
 
     <section
       id="przyklad"
@@ -378,30 +320,62 @@ const breadcrumbSchema = {
             </h2>
           </div>
 
-          <div class="space-y-4 lg:col-span-6 lg:col-start-7">
-            <p class="copy">
-              Pracując nad pozyskiwaniem klientów TAU, zauważyłem, że obsługa
-              zgłoszeń to kilka odrębnych czynności: otrzymanie kontaktu,
-              potwierdzenie zgłoszenia, rozmowa, kwalifikacja i kolejne
-              działania sprzedażowe.
-            </p>
-            <p class="copy">
-              Zamiast zaczynać od rozbudowanego systemu z AI, postanowiłem
-              najpierw sprawdzić prostszą automatyzację potwierdzenia
-              zgłoszenia. Przygotowałem ją w Make i przetestowałem mechanizm
-              wysyłki. Sam kontakt z klientem oraz decyzja, czy i jak możemy mu
-              pomóc, pozostają osobnym etapem.
-            </p>
-            <p class="copy">
-              Chcę, żeby klient po wysłaniu zgłoszenia wiedział, że dotarło i
-              czego może się spodziewać dalej. To dla mnie ważniejsze niż sama
-              automatyzacja.
-            </p>
-            <p class="copy">
-              Nie utożsamiam poprawnego testu technicznego z udowodnioną poprawą
-              wyników sprzedażowych. Żeby ocenić cały proces, muszę sprawdzić,
-              co dzieje się po otrzymaniu zgłoszenia, i zebrać odpowiednie dane.
-            </p>
+          <div class="space-y-6 lg:col-span-6 lg:col-start-7">
+            <div>
+              <p class="copy">
+                Pracując nad pozyskiwaniem klientów TAU, zauważyłem, że obsługa
+                zgłoszeń to kilka odrębnych czynności:
+              </p>
+              <ol class="mt-4 flex flex-wrap gap-2">
+                {[
+                  "otrzymanie kontaktu",
+                  "potwierdzenie zgłoszenia",
+                  "rozmowa",
+                  "kwalifikacja",
+                  "kolejne działania sprzedażowe",
+                ].map((step, index) => (
+                  <li class="flex items-center gap-2 border border-line bg-card px-3 py-1.5 text-sm text-ink">
+                    <span class="tag-mono text-signal-ink" aria-hidden="true">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    {step}
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div class="border border-line bg-card p-5">
+                <p class="tag-mono text-signal-ink">Co zrobiłem</p>
+                <p class="copy mt-3 text-base">
+                  Zamiast zaczynać od rozbudowanego systemu z AI, postanowiłem
+                  najpierw sprawdzić prostszą automatyzację potwierdzenia
+                  zgłoszenia. Przygotowałem ją w Make i przetestowałem mechanizm
+                  wysyłki. Sam kontakt z klientem oraz decyzja, czy i jak możemy
+                  mu pomóc, pozostają osobnym etapem.
+                </p>
+              </div>
+              <div class="border border-line bg-card p-5">
+                <p class="tag-mono text-signal-ink">Dlaczego to ważne</p>
+                <p class="copy mt-3 text-base">
+                  Chcę, żeby klient po wysłaniu zgłoszenia wiedział, że dotarło
+                  i czego może się spodziewać dalej. To dla mnie ważniejsze niż
+                  sama automatyzacja.
+                </p>
+              </div>
+            </div>
+
+            <div class="border-l-2 border-signal pl-5">
+              <p class="font-heading text-base leading-snug font-semibold text-ink sm:text-lg">
+                Nie utożsamiam poprawnego testu technicznego z udowodnioną
+                poprawą wyników sprzedażowych.
+              </p>
+              <p class="copy mt-2 text-base">
+                Żeby ocenić cały proces, muszę sprawdzić, co dzieje się po
+                otrzymaniu zgłoszenia, i zebrać odpowiednie dane.
+              </p>
+            </div>
+
             <p class="copy">
               To właśnie chcę dokumentować w Growth Lab: nie tylko efekt, ale
               też uzasadnienie decyzji, sposób weryfikacji i pytania, na które
@@ -426,36 +400,7 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    <section id="obszary" class="section-y border-t border-line bg-paper">
-      <div class="shell">
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
-          <div class="lg:col-span-4">
-            <p class="eyebrow">04 · Obszary</p>
-            <h2 class="display-2 mt-6">Obszary eksperymentów</h2>
-
-            <p class="tag-mono mt-6 text-ink-soft">
-              {String(areas.length).padStart(2, "0")} obszarów
-            </p>
-          </div>
-
-          <ol class="border-t border-line lg:col-span-8">
-            {areas.map(({ title, description }, index) => (
-              <li class="grid grid-cols-[2.25rem_1fr] gap-4 border-b border-line py-5 sm:grid-cols-[4rem_1fr] sm:gap-6">
-                <span class="tag-mono text-signal-ink" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <p class="font-heading text-xl leading-snug font-semibold text-balance text-ink">
-                  {title}{" "}
-                  <span class="font-sans text-base font-normal text-ink-soft">
-                    — {description}
-                  </span>
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
-    </section>
+    <ExperimentAreas areas={areas} />
 
     {/* Eksperymenty — indeks zapowiedzi dziennika badawczego. */}
     <section

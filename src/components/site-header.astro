@@ -15,6 +15,7 @@ interface Props {
     | "tau-technologies"
     | "jak-pracuje"
     | "newsletter"
+    | "kontakt"
   /** Globalny pasek postępu — na artykułach zastępuje go dedykowany ReadingProgress. */
   showProgress?: boolean
 }
@@ -44,12 +45,12 @@ const navItems: NavItem[] = [
   },
   { label: "Growth Lab", href: "/growth-lab/", current: "growth-lab" },
   { label: "Wiedza", href: "/wiedza/", current: "wiedza" },
+  { label: "Kontakt", href: "/kontakt/", current: "kontakt" },
 ]
 
 const mobileItems: NavItem[] = [
   { label: "Strona główna", href: homeHref },
   ...navItems,
-  { label: "Kontakt", href: "/kontakt/" },
 ]
 
 const isCurrent = (item: NavItem) =>
@@ -85,14 +86,14 @@ const isCurrent = (item: NavItem) =>
 
     <nav
       aria-label="Nawigacja główna"
-      class="hidden items-center gap-6 text-sm text-ink-soft lg:flex"
+      class="hidden items-center gap-3 text-sm whitespace-nowrap text-ink-soft lg:flex xl:gap-6"
     >
       {navItems.map((item) => (
         <a
           href={item.href}
           aria-current={isCurrent(item) ? "page" : undefined}
           class:list={[
-            "inline-flex min-h-11 items-center transition-colors hover:text-ink",
+            "inline-flex min-h-11 items-center whitespace-nowrap transition-colors hover:text-ink",
             { "is-active": isCurrent(item) },
           ]}
         >
@@ -148,14 +149,19 @@ const isCurrent = (item: NavItem) =>
 
       <details id="mobile-menu" class="lg:hidden">
         <summary
+          id="mobile-menu-toggle"
           class="flex size-11 cursor-pointer list-none items-center justify-center rounded-lg border border-line text-ink [&::-webkit-details-marker]:hidden"
           aria-label="Menu"
+          aria-controls="mobile-menu-panel"
         >
           <Menu className="menu-icon-open size-5" aria-hidden="true" />
           <X className="menu-icon-close size-5" aria-hidden="true" />
         </summary>
 
-        <div class="menu-panel absolute inset-x-0 top-full z-30 overflow-y-auto overscroll-contain border-t border-line bg-paper">
+        <div
+          id="mobile-menu-panel"
+          class="menu-panel absolute inset-x-0 top-full z-30 overflow-y-auto overscroll-contain border-t border-line bg-paper"
+        >
           <div class="flex min-h-full flex-col px-4 pt-6 pb-10">
             <div class="flex items-baseline justify-between gap-4 border-b border-line pb-3">
               <p class="tag-mono text-ink-soft">Spis</p>
@@ -249,12 +255,51 @@ const isCurrent = (item: NavItem) =>
 </header>
 
 <script>
+  const header = document.getElementById("site-header")
   const menu = document.getElementById(
     "mobile-menu"
   ) as HTMLDetailsElement | null
+  const summary = menu?.querySelector<HTMLElement>("summary")
+  const panel = menu?.querySelector<HTMLElement>("#mobile-menu-panel")
 
-  if (menu) {
-    const sync = () => document.body.classList.toggle("menu-open", menu.open)
+  if (menu && summary && panel) {
+    // Tło pod otwartym menu nie może być fokusowalne ani czytane przez AT.
+    const background = Array.from(document.body.children).filter(
+      (el): el is HTMLElement => el instanceof HTMLElement && !el.contains(menu)
+    )
+    const headerOutside = Array.from(
+      header?.querySelectorAll<HTMLElement>("a[href], button, nav") ?? []
+    ).filter((el) => !menu.contains(el))
+
+    const focusableInMenu = () =>
+      [
+        summary,
+        ...Array.from(
+          panel.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        ),
+      ].filter((el) => el.getClientRects().length > 0)
+
+    const setBackgroundInert = (inert: boolean) => {
+      background.forEach((el) => {
+        el.inert = inert
+      })
+      headerOutside.forEach((el) => {
+        el.inert = inert
+      })
+    }
+
+    const sync = () => {
+      const open = menu.open
+      document.body.classList.toggle("menu-open", open)
+      setBackgroundInert(open)
+      summary.setAttribute("aria-label", open ? "Zamknij menu" : "Menu")
+
+      if (!open && menu.contains(document.activeElement)) {
+        summary.focus()
+      }
+    }
 
     menu.addEventListener("toggle", sync)
 
@@ -265,12 +310,43 @@ const isCurrent = (item: NavItem) =>
     })
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && menu.open) menu.open = false
+      if (!menu.open) return
+
+      if (event.key === "Escape") {
+        menu.open = false
+        summary.focus()
+        return
+      }
+
+      if (event.key !== "Tab") return
+
+      const items = focusableInMenu()
+      if (!items.length) return
+
+      const first = items[0]
+      const last = items[items.length - 1]
+      const active = document.activeElement as HTMLElement | null
+
+      if (!active || !items.includes(active)) {
+        event.preventDefault()
+        first.focus()
+        return
+      }
+
+      if (event.shiftKey && active === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault()
+        first.focus()
+      }
     })
 
     const desktop = window.matchMedia("(min-width: 1024px)")
     desktop.addEventListener("change", (event) => {
       if (event.matches) menu.open = false
     })
+
+    sync()
   }
 </script>

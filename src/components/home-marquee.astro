@@ -1,0 +1,181 @@
+---
+import { homeTopics } from "@/data/home-topics"
+---
+
+<div class="marquee" data-marquee>
+  <div class="marquee__track" aria-hidden="true">
+    {[0, 1].map(() => (
+      <div class="marquee__group">
+        {homeTopics.map(({ area }) => (
+          <span class="marquee__item">
+            {area}
+            <span class="marquee__dot"></span>
+          </span>
+        ))}
+      </div>
+    ))}
+  </div>
+
+  <button
+    type="button"
+    class="marquee__toggle"
+    data-marquee-toggle
+    aria-pressed="false"
+    aria-label="Zatrzymaj przewijanie tematów"
+  >
+    <svg
+      class="marquee__icon-pause"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+      <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+    </svg>
+    <svg
+      class="marquee__icon-play"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M8 5v14l11-7z"></path>
+    </svg>
+  </button>
+</div>
+
+<script>
+  const marquee = document.querySelector<HTMLElement>("[data-marquee]")
+  const toggle = marquee?.querySelector<HTMLButtonElement>(
+    "[data-marquee-toggle]"
+  )
+
+  if (marquee && toggle) {
+    toggle.addEventListener("click", () => {
+      const paused = marquee.classList.toggle("is-paused")
+      toggle.setAttribute("aria-pressed", String(paused))
+      toggle.setAttribute(
+        "aria-label",
+        paused ? "Wznów przewijanie tematów" : "Zatrzymaj przewijanie tematów"
+      )
+    })
+  }
+</script>
+
+<style>
+  .marquee {
+    position: relative;
+    overflow: hidden;
+    border-block: 1px solid color-mix(in oklch, var(--paper) 15%, transparent);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 44s linear infinite;
+  }
+
+  .marquee:hover .marquee__track,
+  .marquee.is-paused .marquee__track {
+    animation-play-state: paused;
+  }
+
+  .marquee__group {
+    display: flex;
+    flex: none;
+    align-items: center;
+  }
+
+  .marquee__item {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    padding-block: clamp(0.95rem, 1.7vw, 1.4rem);
+    padding-right: clamp(1.5rem, 3vw, 3rem);
+    font-family: var(--font-heading);
+    font-size: clamp(1.05rem, 1.7vw, 1.9rem);
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+
+  .marquee__dot {
+    width: 0.42em;
+    height: 0.42em;
+    flex: none;
+    border-radius: 9999px;
+    background: var(--signal);
+  }
+
+  .marquee__toggle {
+    position: absolute;
+    inset-block: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    width: 3rem;
+    align-items: center;
+    justify-content: center;
+    border-left: 1px solid color-mix(in oklch, var(--paper) 15%, transparent);
+    background: var(--ink);
+    color: var(--paper);
+    transition: color 0.2s ease;
+  }
+  .marquee__toggle:hover {
+    color: color-mix(in oklch, var(--paper) 50%, var(--signal));
+  }
+  .marquee__toggle:focus-visible {
+    outline: 2px solid color-mix(in oklch, var(--paper) 45%, var(--signal));
+    outline-offset: -3px;
+  }
+  .marquee__icon-pause,
+  .marquee__icon-play {
+    width: 1rem;
+    height: 1rem;
+  }
+  .marquee__icon-play,
+  .marquee__toggle[aria-pressed="true"] .marquee__icon-pause {
+    display: none;
+  }
+  .marquee__toggle[aria-pressed="true"] .marquee__icon-play {
+    display: block;
+  }
+
+  @keyframes marquee-scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track {
+      width: auto;
+      animation: none;
+    }
+
+    .marquee__group {
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: 0.25rem;
+      padding-inline: 1rem;
+    }
+
+    .marquee__group:last-child {
+      display: none;
+    }
+
+    .marquee__item {
+      gap: 1.25rem;
+      padding-block: 0.5rem;
+      padding-right: 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .marquee__toggle {
+      display: none;
+    }
+  }
+</style>

@@ -132,7 +132,7 @@ const profilePageSchema = {
 
       <div class="shell pt-6 pb-14 sm:pt-8 sm:pb-20">
         <nav aria-label="Ścieżka nawigacji" class="border-b border-line pb-4">
-          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[12px] tracking-[0.14em] text-ink-soft uppercase">
+          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[13px] tracking-[0.14em] text-ink-soft uppercase">
             <li>
               <a
                 class="inline-flex min-h-11 items-center transition-colors hover:text-ink"
@@ -324,25 +324,51 @@ const profilePageSchema = {
           </div>
 
           <div class="lg:col-span-6 lg:col-start-7">
-            <p class="copy">
-              Z czasem zmieniały się projekty i narzędzia, ale coraz więcej
-              zadań wyglądało podobnie. Niektóre potrafiłem wykonywać niemal z
-              zamkniętymi oczami. Zaczęło mnie to nudzić.
-            </p>
-            <p class="copy mt-4">
-              Jednocześnie zrozumiałem, że mogę podnosić stawkę i zdobywać
-              kolejne kompetencje, ale jeśli wciąż sprzedaję własny czas, w
-              końcu natrafię na sufit.
-            </p>
-            <p class="copy mt-4">
-              Chciałem wykorzystać doświadczenie w inny sposób.
-            </p>
-            <p class="copy mt-4">
-              Zacząłem czytać książki o biznesie, marketingu i sprzedaży.
-              Szukałem pomysłów na własne produkty cyfrowe i zainteresowałem się
-              produktowaniem usług — budowaniem oferty wokół określonego
-              rezultatu, a nie tylko godzin pracy.
-            </p>
+            <ol class="space-y-6 border-l border-line pl-6">
+              <li class="relative">
+                <span
+                  class="absolute top-2 -left-7 size-2 rounded-full bg-signal"
+                  aria-hidden="true"
+                ></span>
+                <p class="copy">
+                  Z czasem zmieniały się projekty i narzędzia, ale coraz więcej
+                  zadań wyglądało podobnie. Niektóre potrafiłem wykonywać niemal
+                  z zamkniętymi oczami. Zaczęło mnie to nudzić.
+                </p>
+              </li>
+              <li class="relative">
+                <span
+                  class="absolute top-2 -left-7 size-2 rounded-full bg-signal"
+                  aria-hidden="true"
+                ></span>
+                <p class="copy">
+                  Jednocześnie zrozumiałem, że mogę podnosić stawkę i zdobywać
+                  kolejne kompetencje, ale jeśli wciąż sprzedaję własny czas, w
+                  końcu natrafię na sufit.
+                </p>
+              </li>
+              <li class="relative">
+                <span
+                  class="absolute top-2 -left-7 size-2 rounded-full bg-signal"
+                  aria-hidden="true"
+                ></span>
+                <p class="copy">
+                  Chciałem wykorzystać doświadczenie w inny sposób.
+                </p>
+              </li>
+              <li class="relative">
+                <span
+                  class="absolute top-2 -left-7 size-2 rounded-full bg-signal"
+                  aria-hidden="true"
+                ></span>
+                <p class="copy">
+                  Zacząłem czytać książki o biznesie, marketingu i sprzedaży.
+                  Szukałem pomysłów na własne produkty cyfrowe i zainteresowałem
+                  się produktowaniem usług — budowaniem oferty wokół określonego
+                  rezultatu, a nie tylko godzin pracy.
+                </p>
+              </li>
+            </ol>
           </div>
         </div>
       </div>
@@ -408,28 +434,48 @@ const profilePageSchema = {
           </div>
 
           <div class="lg:col-span-6 lg:col-start-7">
-            <p class="copy">
+            <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
               Dzisiaj wspólnie z zespołem rozwijam TAU Technologies. Pomagamy
               przedsiębiorcom tworzyć produkty cyfrowe i rozwiązywać problemy
               biznesowe za pomocą systemów oraz automatyzacji.
             </p>
-            <p class="copy mt-4">
-              Moja rola skupia się na rozwoju biznesu, zrozumieniu potrzeb
-              klientów, projektowaniu oferty i organizacji współpracy. Zespół
-              odpowiada za techniczną realizację.
-            </p>
-            <p class="copy mt-4">
-              Chciałbym zbudować firmę, która nie zależy ode mnie przy każdej
-              decyzji i potrafi dobrze obsłużyć kolejnego klienta.
-            </p>
-            <p class="copy mt-4">
-              Zespół ma doświadczenie w tworzeniu oprogramowania, a ja uczę się,
-              jak organizować pracę i rozwijać biznes, który to doświadczenie
-              wykorzystuje. To właśnie tę drogę dokumentuję.
-            </p>
+            <ul class="mt-6 space-y-4">
+              <li class="flex gap-3">
+                <span
+                  class="mt-2.5 size-1.5 shrink-0 rounded-full bg-signal"
+                  aria-hidden="true"
+                ></span>
+                <p class="copy">
+                  Moja rola skupia się na rozwoju biznesu, zrozumieniu potrzeb
+                  klientów, projektowaniu oferty i organizacji współpracy.
+                  Zespół odpowiada za techniczną realizację.
+                </p>
+              </li>
+              <li class="flex gap-3">
+                <span
+                  class="mt-2.5 size-1.5 shrink-0 rounded-full bg-signal"
+                  aria-hidden="true"
+                ></span>
+                <p class="copy">
+                  Chciałbym zbudować firmę, która nie zależy ode mnie przy
+                  każdej decyzji i potrafi dobrze obsłużyć kolejnego klienta.
+                </p>
+              </li>
+              <li class="flex gap-3">
+                <span
+                  class="mt-2.5 size-1.5 shrink-0 rounded-full bg-signal"
+                  aria-hidden="true"
+                ></span>
+                <p class="copy">
+                  Zespół ma doświadczenie w tworzeniu oprogramowania, a ja uczę
+                  się, jak organizować pracę i rozwijać biznes, który to
+                  doświadczenie wykorzystuje. To właśnie tę drogę dokumentuję.
+                </p>
+              </li>
+            </ul>
             <a
               href="/growth-lab/"
-              class="group mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
+              class="group mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
             >
               <span class="u-sweep">Poznaj eksperymenty w Growth Lab</span>
               <ArrowRight
@@ -557,15 +603,17 @@ const profilePageSchema = {
               skupić się na swoim biznesie, wiedząc, kto odpowiada za techniczną
               realizację uzgodnionego etapu.
             </p>
-            <p class="copy mt-4">
-              Właśnie dlatego budujemy TAU jako zespół o uzupełniających się
-              kompetencjach. Zależy mi nie tylko na tym, co powstaje, ale też na
-              tym, jak klient doświadcza współpracy: czy rozumie następny krok,
-              czy ma wpływ na decyzje i czy wie, czego może oczekiwać.
-            </p>
+            <div class="mt-5 border-l-2 border-signal pl-5">
+              <p class="copy">
+                Właśnie dlatego budujemy TAU jako zespół o uzupełniających się
+                kompetencjach. Zależy mi nie tylko na tym, co powstaje, ale też
+                na tym, jak klient doświadcza współpracy: czy rozumie następny
+                krok, czy ma wpływ na decyzje i czy wie, czego może oczekiwać.
+              </p>
+            </div>
             <a
               href="/przedsiewziecia/tau-technologies/"
-              class="group mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
+              class="group mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
             >
               <span class="u-sweep">Poznaj podejście TAU</span>
               <ArrowRight

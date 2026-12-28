@@ -23,7 +23,7 @@ const { items, variant, label = "Spis treści" } = Astro.props
     <div class="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto pr-2">
       <p
         id="spis-tresci"
-        class="font-mono text-[12px] tracking-[0.16em] text-ink-soft uppercase"
+        class="font-mono text-[13px] tracking-[0.16em] text-ink-soft uppercase"
       >
         {label}
       </p>
@@ -37,7 +37,7 @@ const { items, variant, label = "Spis treści" } = Astro.props
                 item.level === 3 ? "pl-8" : "pl-4",
               ]}
             >
-              <span class="w-5 shrink-0 pt-0.5 font-mono text-[12px] text-signal-ink">
+              <span class="w-5 shrink-0 pt-0.5 font-mono text-[13px] text-signal-ink">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <span>{item.label}</span>
@@ -50,7 +50,7 @@ const { items, variant, label = "Spis treści" } = Astro.props
 ) : (
   <details class="group sticky top-16 z-30 mb-8 border-y border-line bg-paper xl:hidden">
     <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-1 [&::-webkit-details-marker]:hidden">
-      <span class="font-mono text-[12px] tracking-[0.16em] text-ink-soft uppercase">
+      <span class="font-mono text-[13px] tracking-[0.16em] text-ink-soft uppercase">
         {label}
         <span class="ml-2 text-ink-soft">({items.length})</span>
       </span>
@@ -74,7 +74,7 @@ const { items, variant, label = "Spis treści" } = Astro.props
                 item.level === 3 && "pl-5",
               ]}
             >
-              <span class="w-5 shrink-0 pt-0.5 font-mono text-[12px] text-signal-ink">
+              <span class="w-5 shrink-0 pt-0.5 font-mono text-[13px] text-signal-ink">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <span>{item.label}</span>

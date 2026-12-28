@@ -135,6 +135,14 @@ const searchData = (entry: CollectionEntry<"wiedza">) =>
         .replace(/[\u0300-\u036f]/g, "")
         .replace(/ł/g, "l")
 
+    /** Zapisz aktywny filtr kategorii w adresie, żeby dał się udostępnić. */
+    const syncCategory = (value: string) => {
+      const url = new URL(window.location.href)
+      if (value === "all") url.searchParams.delete("kategoria")
+      else url.searchParams.set("kategoria", value)
+      window.history.replaceState(window.history.state, "", url)
+    }
+
     /** Wejście z okruszków artykułu: /wiedza/?kategoria=…#publikacje */
     const requestedCategory = new URLSearchParams(location.search).get(
       "kategoria"
@@ -159,6 +167,7 @@ const searchData = (entry: CollectionEntry<"wiedza">) =>
         })
 
         apply()
+        syncCategory(category)
       })
     })
 
@@ -180,6 +189,7 @@ const searchData = (entry: CollectionEntry<"wiedza">) =>
       })
 
       apply()
+      syncCategory("all")
     })
   }
 </script>

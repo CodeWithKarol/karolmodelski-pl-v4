@@ -6,6 +6,19 @@ import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 const items = upcomingPreviews(homeUpcoming, 3)
+
+const layouts = [
+  "sm:col-span-2 lg:col-span-7",
+  "sm:col-span-2 lg:col-span-4 lg:col-start-9 lg:mt-12",
+  "sm:col-span-2 lg:col-span-7 lg:col-start-6 lg:mt-4",
+]
+
+const tiles = items.map((item, index) => ({
+  ...item,
+  indexLabel: String(index + 1).padStart(2, "0"),
+  layout: layouts[index] ?? layouts[layouts.length - 1],
+  variant: index === 0 ? "lead" : index === 1 ? "side" : "wide",
+}))
 ---
 
 {items.length > 0 && (
@@ -24,23 +37,76 @@ const items = upcomingPreviews(homeUpcoming, 3)
         </p>
       </div>
 
-      <ol class="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 border-t border-line pt-10 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((item) => (
-          <li class="flex flex-col border-b border-line pb-8 lg:border-b-0">
-            <p class="tag-mono text-signal-ink">
-              {item.statusLabel}: {formatDate(new Date(item.date))} ·{" "}
-              {item.format}
-            </p>
-            <h3 class="mt-4 font-heading text-xl leading-snug font-semibold text-balance text-ink sm:text-2xl">
-              {item.href ? (
-                <a href={item.href} class="u-sweep">
-                  {item.title}
-                </a>
-              ) : (
-                item.title
-              )}
-            </h3>
-            <p class="copy mt-4 text-base">{item.summary}</p>
+      <ol
+        class="upcoming-mosaic mt-12 grid grid-cols-1 gap-5 border-t border-line pt-10 sm:grid-cols-2 sm:gap-6 lg:grid-cols-12 lg:items-start lg:gap-y-8"
+        data-no-reveal
+      >
+        {tiles.map((item) => (
+          <li class:list={["min-w-0", item.layout]}>
+            <article
+              class:list={[
+                "upcoming-tile",
+                item.variant === "lead"
+                  ? "upcoming-tile--lead bg-ink p-6 text-paper sm:p-8 lg:min-h-[21rem]"
+                  : "upcoming-tile--light border border-line bg-card p-6 sm:p-7",
+                item.variant === "wide" && "upcoming-tile--wide",
+              ]}
+            >
+              <div class="flex items-start justify-between gap-4">
+                <p
+                  class:list={[
+                    "tag-mono",
+                    item.variant === "lead"
+                      ? "text-paper/70"
+                      : "text-signal-ink",
+                  ]}
+                >
+                  {item.statusLabel}: {formatDate(new Date(item.date))} ·{" "}
+                  {item.format}
+                </p>
+                <span class="upcoming-tile__index" aria-hidden="true">
+                  {item.indexLabel}
+                </span>
+              </div>
+
+              <div
+                class:list={[
+                  item.variant === "lead" && "mt-8 flex flex-1 flex-col",
+                  item.variant === "side" && "mt-5",
+                  item.variant === "wide" &&
+                    "upcoming-tile__content--wide mt-5 sm:mt-6",
+                ]}
+              >
+                <h3
+                  class:list={[
+                    "font-heading font-semibold text-balance",
+                    item.variant === "lead" &&
+                      "max-w-[21ch] text-[clamp(1.75rem,1.35rem+1.25vw,2.5rem)] leading-[1.08] tracking-[-0.025em] text-paper lg:mt-auto",
+                    item.variant === "side" &&
+                      "text-xl leading-snug text-ink sm:text-2xl",
+                    item.variant === "wide" &&
+                      "text-2xl leading-snug text-ink sm:text-[1.75rem]",
+                  ]}
+                >
+                  {item.href ? (
+                    <a href={item.href} class="u-sweep">
+                      {item.title}
+                    </a>
+                  ) : (
+                    item.title
+                  )}
+                </h3>
+                <p
+                  class:list={[
+                    item.variant === "lead"
+                      ? "mt-4 max-w-[48ch] text-base leading-relaxed text-pretty text-paper/75"
+                      : "copy mt-3 text-base",
+                  ]}
+                >
+                  {item.summary}
+                </p>
+              </div>
+            </article>
           </li>
         ))}
       </ol>
@@ -61,3 +127,76 @@ const items = upcomingPreviews(homeUpcoming, 3)
     </div>
   </section>
 )}
+
+<style>
+  /* Mosaic Shuffle: trzy kafle o różnych szerokościach i pionowych
+     przesunięciach. Na hover delikatnie się przekładają. */
+  .upcoming-tile {
+    --tilt: 0deg;
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .upcoming-tile--lead {
+    --tilt: -0.4deg;
+  }
+
+  .upcoming-tile--side {
+    --tilt: 0.5deg;
+  }
+
+  .upcoming-tile--wide {
+    --tilt: 0.25deg;
+  }
+
+  .upcoming-tile__index {
+    flex: none;
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 1.4rem + 1.6vw, 3rem);
+    line-height: 0.85;
+    font-weight: 600;
+    letter-spacing: -0.05em;
+  }
+
+  .upcoming-tile--lead .upcoming-tile__index {
+    color: color-mix(in oklch, var(--paper) 32%, transparent);
+  }
+
+  .upcoming-tile--light .upcoming-tile__index {
+    color: color-mix(in oklch, var(--ink) 14%, transparent);
+  }
+
+  @media (min-width: 40rem) {
+    .upcoming-tile--wide .upcoming-tile__content--wide {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      column-gap: 2rem;
+      align-items: start;
+    }
+
+    .upcoming-tile--wide .upcoming-tile__content--wide > p {
+      margin-top: 0.2rem;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .upcoming-mosaic:hover .upcoming-tile {
+      transform: translateY(2px);
+    }
+
+    .upcoming-mosaic .upcoming-tile:hover {
+      transform: translateY(-4px) rotate(var(--tilt));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .upcoming-tile,
+    .upcoming-mosaic:hover .upcoming-tile,
+    .upcoming-mosaic .upcoming-tile:hover {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>

@@ -44,7 +44,7 @@ const meta = [category, readingTime ? `${readingTime} min czytania` : null]
     </div>
 
     <div class="lg:col-span-5 lg:self-center">
-      <p class="font-mono text-[12px] tracking-[0.12em] text-ink-soft uppercase">
+      <p class="font-mono text-[13px] tracking-[0.12em] text-ink-soft uppercase">
         {entry.data.featured ? "Wyróżnione artykuły" : "Najnowsze publikacje"} ·{" "}
         {meta}
       </p>
@@ -59,10 +59,10 @@ const meta = [category, readingTime ? `${readingTime} min czytania` : null]
       <p class="copy mt-4 text-base">{teaser}</p>
 
       <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-        <p class="font-mono text-[12px] text-ink-soft">
+        <p class="font-mono text-[13px] text-ink-soft">
           Karol Modelski{publishedAt ? ` · ${publishedAt}` : ""}
         </p>
-        <span class="inline-flex items-center gap-2 font-mono text-[12px] tracking-[0.12em] text-ink uppercase">
+        <span class="inline-flex items-center gap-2 font-mono text-[13px] tracking-[0.12em] text-ink uppercase">
           Czytaj artykuł
           <ArrowRight className="size-3.5" aria-hidden="true" />
         </span>
@@ -85,14 +85,14 @@ const meta = [category, readingTime ? `${readingTime} min czytania` : null]
         category={category}
         sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, calc(100vw - 2rem)"
       />
-      <p class="mt-4 font-mono text-[12px] tracking-[0.12em] text-ink-soft uppercase">
+      <p class="mt-4 font-mono text-[13px] tracking-[0.12em] text-ink-soft uppercase">
         {meta}
       </p>
       <h3 class="mt-2 font-heading text-[1.375rem] leading-snug font-semibold text-balance underline-offset-4 group-hover:underline sm:text-[1.5rem]">
         {entry.data.title}
       </h3>
       <p class="copy mt-2 text-sm">{teaser}</p>
-      <span class="mt-auto inline-flex items-center gap-2 pt-4 font-mono text-[12px] tracking-[0.12em] text-ink uppercase">
+      <span class="mt-auto inline-flex items-center gap-2 pt-4 font-mono text-[13px] tracking-[0.12em] text-ink uppercase">
         Czytaj artykuł
         <ArrowRight
           className="size-3.5 transition-transform group-hover:translate-x-0.5"

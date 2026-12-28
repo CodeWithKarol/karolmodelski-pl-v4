@@ -1,0 +1,76 @@
+---
+import SplitFlap from "@/components/split-flap.astro"
+
+interface LabStatusItem {
+  label: string
+  value: string
+  /** Krótka wartość liczbowa prezentowana na tablicy rozkładowej. */
+  flap?: string
+}
+
+interface Props {
+  items: LabStatusItem[]
+}
+
+const { items } = Astro.props
+---
+
+<aside
+  class="lab-card force-dark border border-paper/15 bg-ink p-6 text-paper sm:p-7"
+  aria-label="Karta laboratorium"
+>
+  <div class="flex items-center justify-between gap-4">
+    <p class="tag-mono text-paper/60">Karta laboratorium</p>
+    <span class="lab-card__led" aria-hidden="true"></span>
+  </div>
+
+  <div class="mt-5 border-b border-paper/15 pb-5">
+    <SplitFlap text="GROWTH LAB" size="lg" />
+  </div>
+
+  <dl class="border-t border-paper/15">
+    {items.map(({ label, value, flap }) => (
+      <div class="flex items-baseline justify-between gap-4 border-b border-paper/15 py-3">
+        <dt class="tag-mono text-paper/55">{label}</dt>
+        <dd class="text-right font-heading text-sm leading-snug font-semibold text-balance text-paper sm:text-base">
+          {flap ? (
+            <span class="inline-flex flex-wrap items-center justify-end gap-x-2 gap-y-1">
+              <SplitFlap text={flap} size="sm" />
+              <span>{value}</span>
+            </span>
+          ) : (
+            value
+          )}
+        </dd>
+      </div>
+    ))}
+  </dl>
+
+  <p class="mt-4 text-xs leading-relaxed text-paper/55">
+    Wartości opisują stan inicjatywy, nie obietnicę wyników.
+  </p>
+</aside>
+
+<style>
+  .lab-card__led {
+    width: 0.45rem;
+    height: 0.45rem;
+    flex: none;
+    border-radius: 9999px;
+    background: var(--signal);
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--signal) 22%, transparent);
+    animation: lab-card-pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes lab-card-pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lab-card__led {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,199 @@
+---
+interface Area {
+  title: string
+  description: string
+}
+
+interface Props {
+  areas: Area[]
+}
+
+const { areas } = Astro.props
+const pad = (value: number) => String(value).padStart(2, "0")
+---
+
+<section
+  id="obszary"
+  class="section-y overflow-hidden border-t border-line bg-paper"
+>
+  <div class="shell">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div class="max-w-3xl">
+        <p class="eyebrow">04 · Obszary</p>
+        <h2 class="display-2 mt-6">Obszary eksperymentów</h2>
+      </div>
+      <p class="tag-mono text-ink-soft">{pad(areas.length)} obszarów</p>
+    </div>
+
+    <ol class="honeycomb" data-no-reveal>
+      {areas.map(({ title, description }, index) => (
+        <li class="honeycomb__cell">
+          <div class="honeycomb__body">
+            <span class="honeycomb__n tag-mono" aria-hidden="true">
+              {pad(index + 1)}
+            </span>
+            <h3 class="honeycomb__title">{title}</h3>
+            <p class="honeycomb__desc">{description}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  /* Mobile i tablet: czytelna siatka kart z numerem. Desktop: sześciokąty
+     ułożone w plastrze miodu — środkowa kolumna przesunięta o pół komórki. */
+  .honeycomb {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .honeycomb__cell {
+    min-width: 0;
+    border: 1px solid var(--line);
+    background: var(--card);
+  }
+
+  .honeycomb__body {
+    display: grid;
+    height: 100%;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    align-items: start;
+    column-gap: 0.75rem;
+    row-gap: 0.2rem;
+    padding: 1.25rem 1.35rem;
+  }
+
+  .honeycomb__n {
+    grid-row: 1 / span 2;
+    color: var(--signal-ink);
+  }
+
+  .honeycomb__title {
+    grid-column: 2;
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    line-height: 1.18;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .honeycomb__desc {
+    grid-column: 2;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 40rem) {
+    .honeycomb {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .honeycomb__body {
+      padding: 1.5rem 1.6rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .honeycomb {
+      position: relative;
+      display: block;
+      aspect-ratio: 958 / 830;
+      width: 100%;
+      max-width: 60rem;
+      margin: 4rem auto 0;
+    }
+
+    .honeycomb__cell {
+      position: absolute;
+      width: 39.25%;
+      aspect-ratio: 376 / 326;
+      padding: 1px;
+      border: 0;
+      background: var(--line);
+      clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+      transition: background-color 0.25s ease;
+    }
+
+    .honeycomb__cell:nth-child(1) {
+      top: 0;
+      left: 0;
+    }
+    .honeycomb__cell:nth-child(2) {
+      top: 20.24%;
+      left: 30.375%;
+    }
+    .honeycomb__cell:nth-child(3) {
+      top: 0;
+      left: 60.75%;
+    }
+    .honeycomb__cell:nth-child(4) {
+      top: 40.48%;
+      left: 0;
+    }
+    .honeycomb__cell:nth-child(5) {
+      top: 60.72%;
+      left: 30.375%;
+    }
+    .honeycomb__cell:nth-child(6) {
+      top: 40.48%;
+      left: 60.75%;
+    }
+
+    .honeycomb__body {
+      display: flex;
+      height: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 1.5rem 2.75rem;
+      text-align: center;
+      background: var(--card);
+      clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+      transition: background-color 0.25s ease;
+    }
+
+    .honeycomb__cell:hover {
+      background: var(--signal);
+    }
+
+    .honeycomb__cell:hover .honeycomb__body {
+      background: var(--surface-muted);
+    }
+
+    .honeycomb__n {
+      grid-row: auto;
+      font-size: 0.75rem;
+    }
+
+    .honeycomb__title {
+      max-width: 15ch;
+      font-size: clamp(1.15rem, 1rem + 0.4vw, 1.375rem);
+      line-height: 1.15;
+    }
+
+    .honeycomb__desc {
+      max-width: 19ch;
+      font-size: 0.9375rem;
+      line-height: 1.45;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .honeycomb__cell,
+    .honeycomb__body {
+      transition: none;
+    }
+  }
+</style>

@@ -18,18 +18,18 @@ const index = [
 ]
 ---
 
-<section class="hero">
-  <div class="hero__media">
+<section class="hero" data-hero>
+  <div class="hero__media" data-hero-media>
     <Image
       src={portrait}
       alt="Karol Modelski"
       widths={[480, 720, 1086]}
-      sizes="(min-width: 960px) 58vw, 100vw"
+      sizes="(min-width: 960px) 54vw, 100vw"
       quality={86}
       loading="eager"
       fetchpriority="high"
       decoding="async"
-      class="editorial-photo h-full w-full object-cover object-[50%_18%] lg:object-[58%_16%]"
+      class="editorial-photo hero__img"
     />
     <span class="hero__fade" aria-hidden="true"></span>
   </div>
@@ -40,18 +40,19 @@ const index = [
   ></div>
 
   <div class="shell hero__inner">
-    <p class="eyebrow hero__rise" style="--d:0ms">
+    <p class="eyebrow hero__eyebrow hero__rise" style="--d:0ms">
       Karol Modelski · Przedsiębiorca technologiczny
     </p>
 
     <h1 class="hero__title hero__rise" style="--d:70ms">
-      <span>Buduję firmę technologiczną.</span>
-      <span class="hero__title-2">
-        Dzielę się tym, czego uczę się po drodze.
+      <span class="hero__title-big">Buduję firmę</span>
+      <span class="hero__title-big">
+        technologiczną<span class="hero__title-dot">.</span>
       </span>
+      <span class="hero__deck">Dzielę się tym, czego uczę się po drodze.</span>
     </h1>
 
-    <div class="hero__copy hero__rise mt-6" style="--d:140ms">
+    <div class="hero__copy hero__rise" style="--d:140ms">
       <p class="copy">
         Wspólnie z zespołem rozwijam TAU Technologies, pomagając przedsiębiorcom
         tworzyć aplikacje i usprawniać pracę ich firm.
@@ -115,10 +116,45 @@ const index = [
   </div>
 </section>
 
+<script>
+  const hero = document.querySelector<HTMLElement>("[data-hero]")
+  const media = hero?.querySelector<HTMLElement>("[data-hero-media]")
+
+  if (
+    hero &&
+    media &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    let frame = 0
+
+    const update = () => {
+      frame = 0
+      const rect = hero.getBoundingClientRect()
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return
+      const progress = Math.min(
+        Math.max(-rect.top / Math.max(rect.height, 1), 0),
+        1
+      )
+      // Ujemne przesunięcie: portret wyprzedza scroll jak pierwszy plan.
+      media.style.setProperty(
+        "--hero-parallax",
+        `${(-progress * 170).toFixed(1)}px`
+      )
+    }
+
+    const request = () => {
+      if (!frame) frame = window.requestAnimationFrame(update)
+    }
+
+    window.addEventListener("scroll", request, { passive: true })
+    window.addEventListener("resize", request)
+    update()
+  }
+</script>
+
 <style>
-  /* Hero edytorski: pełny kadr portretu i typografia wchodząca na zdjęcie.
-     Na mobile zdjęcie jest osobnym blokiem nad treścią (ten sam układ, inna
-     kompozycja), żeby nagłówek nie walczył z twarzą o kontrast. */
+  /* Hero-plakat: dwuwierszowy nagłówek w skali okładkowej, portret jako
+     osobna warstwa po prawej i drugi plan tekstowy w kroju edytorskim. */
   .hero {
     position: relative;
     overflow: hidden;
@@ -127,8 +163,21 @@ const index = [
 
   .hero__media {
     position: relative;
-    height: min(42vh, 24rem);
+    height: min(40vh, 23rem);
     overflow: hidden;
+  }
+
+  /* Kadr ma zapas u dołu (122% wysokości), żeby portret mógł przesuwać
+     się w górę szybciej niż strona, bez odsłaniania krawędzi. */
+  .hero__img {
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    height: 122%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 50% 18%;
+    transform: translate3d(0, var(--hero-parallax, 0px), 0);
   }
 
   .hero__fade {
@@ -136,7 +185,7 @@ const index = [
     inset: 0;
     background: linear-gradient(
       180deg,
-      transparent 50%,
+      transparent 48%,
       color-mix(in oklch, var(--paper) 78%, transparent) 82%,
       var(--paper) 100%
     );
@@ -149,34 +198,42 @@ const index = [
     padding-bottom: 3rem;
   }
 
-  /* Dwuwierszowy nagłówek: obie linie w pełnym kontraście, druga nieco
-     mniejsza — razem jedna, mocna deklaracja. */
   .hero__title {
-    max-width: 22ch;
-    margin-top: 1.5rem;
-    font-family: var(--font-heading);
-    font-size: clamp(2.35rem, 9vw, 3.75rem);
-    line-height: 0.96;
-    font-weight: 600;
-    letter-spacing: -0.045em;
+    margin-top: 1.35rem;
     color: var(--ink);
-    text-wrap: balance;
   }
 
-  .hero__title span {
+  .hero__title-big {
     display: block;
+    font-family: var(--font-heading);
+    font-size: clamp(2.3rem, 10.3vw, 2.75rem);
+    line-height: 0.9;
+    font-weight: 600;
+    letter-spacing: -0.055em;
+    white-space: nowrap;
   }
 
-  .hero__title-2 {
-    margin-top: 0.1em;
-    font-size: 0.62em;
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    color: var(--ink);
+  .hero__title-dot {
+    color: var(--signal);
+  }
+
+  /* Drugi wiersz deklaracji — mniejszy, w serifowym kroju redakcyjnym. */
+  .hero__deck {
+    display: block;
+    max-width: 27ch;
+    margin-top: 1.15rem;
+    font-family: var(--font-editorial);
+    font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.8rem);
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--ink-body);
+    text-wrap: pretty;
   }
 
   .hero__copy {
     max-width: 54ch;
+    margin-top: 1.25rem;
   }
 
   .hero__actions {
@@ -193,8 +250,9 @@ const index = [
     .hero__inner {
       display: flex;
       flex-direction: column;
+      padding-bottom: 2.25rem;
     }
-    .hero__inner > .eyebrow {
+    .hero__inner > .hero__eyebrow {
       order: 1;
     }
     .hero__title {
@@ -209,13 +267,19 @@ const index = [
       font-size: 1rem;
       line-height: 1.55;
     }
-    .hero__inner {
-      padding-bottom: 2.25rem;
+    .hero__index {
+      order: 5;
     }
     .hero__scroll {
-      order: 5;
+      order: 6;
       align-self: flex-start;
-      margin-top: 1.25rem;
+      margin-top: 0.75rem;
+    }
+  }
+
+  @media (max-width: 359px) {
+    .hero__title-big {
+      font-size: clamp(2rem, 10.6vw, 2.3rem);
     }
   }
 
@@ -235,13 +299,57 @@ const index = [
     }
   }
 
-  /* Spis treści — folio na dole hero (desktop). */
+  /* Spis treści — na mobile zawijana lista kotwic pod opisem hero,
+     na desktopie folio na dole hero. */
   .hero__index {
-    display: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    max-width: 36rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .hero__index-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .hero__index ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hero__index-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+    transition: color 0.2s ease;
+  }
+  .hero__index-link:hover,
+  .hero__index-link:focus-visible {
+    color: var(--ink);
+  }
+  .hero__index-n {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--signal-ink);
   }
 
   .hero__scroll {
     display: inline-flex;
+    min-height: 2.75rem;
     align-items: center;
     gap: 0.5rem;
     margin-top: 2.25rem;
@@ -280,38 +388,59 @@ const index = [
     .hero {
       display: flex;
       align-items: flex-end;
-      min-height: min(92vh, 56rem);
+      min-height: min(94vh, 60rem);
     }
 
     .hero__media {
       position: absolute;
       inset: 0 0 0 auto;
-      width: 58%;
+      width: 52%;
       height: auto;
+    }
+
+    .hero__img {
+      object-position: 58% 16%;
+      will-change: transform;
     }
 
     .hero__fade {
       background: linear-gradient(
         90deg,
         var(--paper) 0%,
-        color-mix(in oklch, var(--paper) 70%, transparent) 14%,
-        transparent 44%
+        color-mix(in oklch, var(--paper) 74%, transparent) 16%,
+        transparent 46%
       );
     }
 
     .hero__inner {
       margin-top: 0;
-      padding-top: clamp(5.5rem, 11vh, 8rem);
-      padding-bottom: clamp(2rem, 5vh, 3.5rem);
+      padding-top: clamp(3.5rem, 7vh, 5.5rem);
+      padding-bottom: clamp(1.5rem, 3.5vh, 2.5rem);
     }
 
     .hero__title {
-      max-width: 17ch;
-      font-size: clamp(2.9rem, 4.7vw, 4.5rem);
+      margin-top: 1.25rem;
     }
 
-    .hero__title-2 {
-      font-size: 0.66em;
+    .hero__title-big {
+      font-size: clamp(4.4rem, 7.3vw, 7rem);
+      line-height: 0.86;
+      letter-spacing: -0.06em;
+    }
+
+    .hero__deck {
+      max-width: 25ch;
+      margin-top: clamp(1rem, 1.8vw, 1.5rem);
+      font-size: clamp(1.5rem, 1.15rem + 1vw, 2.15rem);
+    }
+
+    .hero__copy {
+      max-width: 48ch;
+      margin-top: 1.35rem;
+    }
+
+    .hero__actions {
+      margin-top: 1.75rem;
     }
 
     .hero__scroll {
@@ -319,55 +448,23 @@ const index = [
     }
 
     .hero__index {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.75rem;
-      max-width: 34rem;
-      margin-top: 3rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--line);
-    }
-    .hero__index-label {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      white-space: nowrap;
+      gap: 0.5rem;
+      margin-top: 2rem;
     }
     .hero__index ol {
-      display: flex;
-      flex-wrap: wrap;
       gap: 0.25rem 1.5rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
     }
     .hero__index-link {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 0.5rem;
       min-height: 2rem;
-      font-size: 0.8125rem;
-      color: var(--ink-soft);
-      transition: color 0.2s ease;
-    }
-    .hero__index-link:hover,
-    .hero__index-link:focus-visible {
-      color: var(--ink);
-    }
-    .hero__index-n {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      color: var(--signal-ink);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .hero__rise {
       animation: none;
+    }
+    .hero__img {
+      transform: none;
     }
     .hero__scroll svg {
       animation: none;

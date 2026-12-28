@@ -3,32 +3,75 @@ import { Image } from "astro:assets"
 import { ArrowRight } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import portrait from "@/assets/images/karol-modelski-portrait.webp"
+import workspace from "@/assets/images/about/b03-consultants-workspace.webp"
 import wystapienie from "@/assets/images/karol-modelski-wystapienie.webp"
 ---
 
 <section id="o-mnie" class="section-y border-t border-line bg-paper">
   <div class="shell">
-    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
+    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
       <div class="order-2 lg:order-1 lg:col-span-6">
-        <figure class="group">
-          <div class="overflow-hidden border border-line bg-white">
-            <Image
-              src={wystapienie}
-              alt="Karol Modelski podczas szkolenia z automatyzacji testów (Playwright)"
-              widths={[480, 720, 960, 1200]}
-              sizes="(min-width: 1024px) 36rem, 100vw"
-              loading="lazy"
-              decoding="async"
-              class="editorial-photo aspect-[4/5] max-h-[34rem] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-            />
-          </div>
-          <figcaption class="mt-3 flex items-baseline justify-between gap-4 border-t border-line pt-3">
-            <span class="tag-mono text-ink-soft">Szkolenie · Playwright</span>
-            <span class="tag-mono text-ink-soft" aria-hidden="true">
-              Fot. 01
-            </span>
-          </figcaption>
-        </figure>
+        <div
+          class="collage"
+          role="group"
+          aria-label="Kolaż zdjęć: szkolenie, praca nad produktem i portret"
+          data-no-reveal
+        >
+          <figure class="collage__item collage__item--main">
+            <div class="collage__frame">
+              <Image
+                src={wystapienie}
+                alt="Karol Modelski podczas szkolenia z automatyzacji testów (Playwright)"
+                widths={[320, 480, 640, 768]}
+                sizes="(min-width: 1024px) 24rem, 100vw"
+                loading="lazy"
+                decoding="async"
+                class="editorial-photo collage__img"
+              />
+            </div>
+            <figcaption class="collage__caption">
+              <span class="tag-mono">Szkolenie · Playwright</span>
+              <span class="tag-mono">Fot. 01</span>
+            </figcaption>
+          </figure>
+
+          <figure class="collage__item collage__item--desk">
+            <div class="collage__frame">
+              <Image
+                src={workspace}
+                alt="Biurko z otwartym notatnikiem, szkicami interfejsu i laptopem"
+                widths={[320, 480, 640]}
+                sizes="(min-width: 1024px) 18rem, 50vw"
+                loading="lazy"
+                decoding="async"
+                class="editorial-photo collage__img"
+              />
+            </div>
+            <figcaption class="collage__caption">
+              <span class="tag-mono">Praca nad produktem</span>
+              <span class="tag-mono">Fot. 02</span>
+            </figcaption>
+          </figure>
+
+          <figure class="collage__item collage__item--portrait">
+            <div class="collage__frame">
+              <Image
+                src={portrait}
+                alt="Portret Karola Modelskiego"
+                widths={[240, 360, 480]}
+                sizes="(min-width: 1024px) 10rem, 50vw"
+                loading="lazy"
+                decoding="async"
+                class="editorial-photo collage__img collage__img--portrait"
+              />
+            </div>
+            <figcaption class="collage__caption">
+              <span class="tag-mono">Portret</span>
+              <span class="tag-mono">Fot. 03</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
 
       <div class="order-1 lg:order-2 lg:col-span-6 lg:col-start-7">
@@ -36,7 +79,10 @@ import wystapienie from "@/assets/images/karol-modelski-wystapienie.webp"
 
         <h2 class="display-2 mt-6">Od pisania kodu do budowania biznesu.</h2>
 
-        <p class="copy mt-6">
+        <p class="copy about-wrap mt-6">
+          <span class="about-shape" aria-hidden="true">
+            02
+          </span>
           Przez lata rozwijałem się jako programista. W pewnym momencie
           zauważyłem, że kolejne projekty zaczynają wyglądać podobnie, a
           niektóre zadania wykonuję niemal z zamkniętymi oczami.
@@ -71,3 +117,198 @@ import wystapienie from "@/assets/images/karol-modelski-wystapienie.webp"
     </div>
   </div>
 </section>
+
+<style>
+  /* Redakcyjny kolaż: trzy prawdziwe zdjęcia na lekkich obrotach, bez
+     scrapbookowych dodatków. Na mobile układają się w prostą siatkę. */
+  .collage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    align-items: start;
+  }
+
+  .collage__item {
+    --r: 0deg;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .collage__item--main {
+    grid-column: 1 / -1;
+  }
+
+  .collage__frame {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--card);
+  }
+
+  .collage__item--main .collage__frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .collage__item--desk .collage__frame,
+  .collage__item--portrait .collage__frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .collage__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
+
+  /* Na mobile kadry 4/3 kadrują pionowe zdjęcia — przesuwamy kadr w górę,
+     żeby głowa w zdjęciu ze szkolenia i w portrecie pozostała w całości. */
+  .collage__item--main .collage__img {
+    object-position: 50% 18%;
+  }
+
+  .collage__img--portrait {
+    object-position: 50% 8%;
+  }
+
+  @media (min-width: 64rem) {
+    .collage__img--portrait {
+      object-position: 50% 18%;
+    }
+  }
+
+  /* Podpis jest częścią „odbitki” — nieprzezroczysty pasek utrzymuje
+     czytelność także wtedy, gdy karta nachodzi na inne zdjęcie. */
+  .collage__caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.15rem 0.75rem;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--line);
+    border-top: 0;
+    background: var(--card);
+    color: var(--ink-soft);
+  }
+
+  .collage__caption .tag-mono {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+
+  @media (min-width: 64rem) {
+    .collage {
+      position: relative;
+      display: block;
+      max-width: 36rem;
+      aspect-ratio: 1 / 1.04;
+    }
+
+    .collage__item {
+      position: absolute;
+      transform: rotate(var(--r));
+      transition:
+        transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+        z-index 0s;
+    }
+
+    .collage__item:hover {
+      z-index: 5;
+      transform: rotate(0deg) translateY(-4px);
+    }
+
+    .collage__item--main {
+      top: 0;
+      left: 0;
+      z-index: 2;
+      width: 66%;
+      --r: -1.5deg;
+    }
+
+    .collage__item--main .collage__frame {
+      aspect-ratio: 4 / 5;
+    }
+
+    /* Prawa część podpisu main jest zasłonięta przez kartę biurka —
+       zostawiamy tam zapas, żeby numer „Fot. 01” pozostał widoczny. */
+    .collage__item--main .collage__caption {
+      padding-right: 26%;
+    }
+
+    .collage__item--desk {
+      right: 0;
+      bottom: 2%;
+      z-index: 3;
+      width: 48%;
+      --r: 2deg;
+    }
+
+    .collage__item--desk .collage__frame,
+    .collage__item--portrait .collage__frame {
+      aspect-ratio: 4 / 3;
+    }
+
+    .collage__item--portrait {
+      top: 1%;
+      left: 58%;
+      z-index: 4;
+      width: 27%;
+      --r: 2.4deg;
+    }
+
+    .collage__item--portrait .collage__frame {
+      aspect-ratio: 3 / 4;
+    }
+
+    .collage__frame {
+      box-shadow: 0 20px 42px -30px rgb(0 0 0 / 0.5);
+    }
+
+    .collage__caption .tag-mono {
+      letter-spacing: 0.14em;
+    }
+  }
+
+  /* Shape Wrap: pierwszy akapit opływa okrągłe folio „02”. Na wąskich
+     ekranach folio znika, żeby nie zwężać kolumny tekstu. */
+  .about-shape {
+    display: none;
+  }
+
+  @media (min-width: 48rem) {
+    .about-shape {
+      float: left;
+      display: flex;
+      width: 7.25rem;
+      height: 7.25rem;
+      align-items: center;
+      justify-content: center;
+      margin: 0.15rem 0.4rem 0.35rem 0;
+      border-radius: 9999px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-heading);
+      font-size: 2.25rem;
+      line-height: 1;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      shape-outside: circle(50% at 50% 50%);
+      shape-margin: 0.75rem;
+      box-shadow:
+        0 0 0 1px var(--line),
+        0 0 0 7px color-mix(in oklch, var(--ink) 6%, transparent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .collage__item {
+      transition: none;
+    }
+    .collage__item:hover {
+      transform: rotate(var(--r));
+    }
+  }
+</style>

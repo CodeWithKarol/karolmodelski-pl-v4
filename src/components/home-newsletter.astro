@@ -1,8 +1,5 @@
 ---
-import { ArrowRight } from "lucide-react"
 import NewsletterFormCard from "@/components/newsletter-form-card.astro"
-import { buttonVariants } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
 ---
 
 <section
@@ -10,8 +7,8 @@ import { cn } from "@/lib/utils"
   class="section-y border-t border-line bg-surface-muted text-ink"
 >
   <div class="shell">
-    <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
-      <div class="lg:col-span-6">
+    <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-0">
+      <div class="lg:col-span-6 lg:col-start-1 lg:row-start-1">
         <p class="eyebrow">03 · Dziennik Foundera</p>
 
         <h2 class="display-2 mt-6">
@@ -22,41 +19,31 @@ import { cn } from "@/lib/utils"
           Większość historii o budowaniu firm poznajemy po fakcie. Ja chcę
           opowiadać o decyzjach w chwili, gdy ich wynik jest jeszcze nieznany.
         </p>
+      </div>
 
-        <p class="copy mt-4">
+      {/* Na mobile formularz trafia od razu po krótkim wstępie. */}
+      <div class="lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1">
+        <NewsletterFormCard />
+      </div>
+
+      <div class="space-y-4 lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:pt-4">
+        <p class="copy">
           W Dzienniku Foundera dzielę się tym, co dzieje się w TAU, jakie
           pytania stawiam sobie jako przedsiębiorca i co odkrywam podczas
           własnych eksperymentów.
         </p>
-        <p class="copy mt-4">
+        <p class="copy">
           Jeśli rozwijasz własną firmę lub myślisz o stworzeniu produktu, możesz
           porównać moje decyzje ze swoimi, poznać pytania, które warto rozważyć,
           i zobaczyć, jak sprawdzam pomysły w praktyce.
         </p>
 
-        <p class="copy mt-4">
+        <p class="copy">
           Na początek otrzymasz pięć wiadomości z moją historią. Potem planuję
           jedno regularne wydanie tygodniowo, zwykle w piątek. Każde wydanie to
           jedna historia, decyzja lub eksperyment oraz pytanie, które możesz
           odnieść do swojego biznesu.
         </p>
-
-        <div class="mt-8">
-          <a
-            href="/newsletter/"
-            class={cn(
-              buttonVariants({ variant: "outline", size: "lg" }),
-              "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
-            )}
-          >
-            Dołącz do Dziennika Foundera
-            <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
-          </a>
-        </div>
-      </div>
-
-      <div class="lg:col-span-5 lg:col-start-8">
-        <NewsletterFormCard />
       </div>
     </div>
   </div>
