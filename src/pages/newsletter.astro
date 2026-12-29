@@ -154,7 +154,7 @@ const breadcrumbSchema = {
             <h1 class="display-1 n-rise mt-6" style="--d:70ms">
               Dziennik Foundera
             </h1>
-            <p class="lede n-rise mt-6 max-w-[42ch]" style="--d:140ms">
+            <p class="nl-deck n-rise mt-6 max-w-[24ch]" style="--d:140ms">
               Historie z budowania firmy, których zakończenia jeszcze nie znam.
             </p>
             <div class="n-rise mt-7" style="--d:180ms">
@@ -297,12 +297,11 @@ const breadcrumbSchema = {
       class="section-y scroll-mt-24 border-t border-line bg-paper"
     >
       <div class="shell">
-        <div class="mx-auto max-w-[30rem]">
-          <p class="eyebrow">05 · Zapis</p>
-          <div class="mt-6">
-            <NewsletterFormCard headingLevel="h2" />
-          </div>
-        </div>
+        <NewsletterFormCard
+          headingLevel="h2"
+          layout="spread"
+          eyebrow="05 · Zapis"
+        />
       </div>
     </section>
 
@@ -336,6 +335,17 @@ const breadcrumbSchema = {
 </Layout>
 
 <style>
+  /* Edytorski deck hero — ten sam szeryf co w hero strony głównej. */
+  .nl-deck {
+    font-family: var(--font-editorial);
+    font-size: clamp(1.45rem, 1.15rem + 1vw, 2rem);
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--ink-body);
+    text-wrap: pretty;
+  }
+
   .n-rise {
     animation: n-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     animation-delay: var(--d, 0ms);

@@ -237,6 +237,7 @@ const structuredData = noindex
     <meta name="theme-color" content="#f5f3f0" />
     <Font cssVariable="--font-inter" preload />
     <Font cssVariable="--font-newsreader" />
+    <Font cssVariable="--font-ibm-plex-mono" />
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -316,11 +317,14 @@ const structuredData = noindex
 
         function syncThemeToggle() {
           var btn = document.getElementById("theme-toggle")
-          if (btn)
+          var dark = root.classList.contains("dark")
+          if (btn) {
+            btn.setAttribute("aria-pressed", dark ? "true" : "false")
             btn.setAttribute(
-              "aria-pressed",
-              root.classList.contains("dark") ? "true" : "false"
+              "title",
+              dark ? "Przełącz na tryb jasny" : "Przełącz na tryb ciemny"
             )
+          }
           var meta = document.querySelector('meta[name="theme-color"]')
           if (meta)
             meta.setAttribute(
@@ -761,28 +765,6 @@ const structuredData = noindex
         </script>
       </>
     )}
-
-    {enableMailerLite && <script
-      is:inline
-      define:vars={{ mailerLiteAccountId }}
-    >
-      ;(function (w, d, e, u, f, l, n) {
-        w[f] =
-          w[f] ||
-          function () {
-            ;(w[f].q = w[f].q || []).push(arguments)
-          }
-        ;((l = d.createElement(e)), (l.async = 1), (l.src = u))
-        ;((n = d.getElementsByTagName(e)[0]), n.parentNode.insertBefore(l, n))
-      })(
-        window,
-        document,
-        "script",
-        "https://assets.mailerlite.com/js/universal.js",
-        "ml"
-      )
-      ml("account", mailerLiteAccountId)
-    </script>}
   </head>
   <body>
     {enableGoogleTagManager && (
@@ -796,5 +778,56 @@ const structuredData = noindex
       </noscript>
     )}
     <slot />
+    {enableMailerLite && <script
+      is:inline
+      define:vars={{ mailerLiteAccountId }}
+    >
+      ;(function () {
+        var loaded = false
+
+        function loadMailerLite() {
+          if (loaded) return
+          loaded = true
+          ;(function (w, d, e, u, f, l, n) {
+            w[f] =
+              w[f] ||
+              function () {
+                ;(w[f].q = w[f].q || []).push(arguments)
+              }
+            ;((l = d.createElement(e)), (l.async = 1), (l.src = u))
+            ;((n = d.getElementsByTagName(e)[0]),
+              n.parentNode.insertBefore(l, n))
+          })(
+            window,
+            document,
+            "script",
+            "https://assets.mailerlite.com/js/universal.js",
+            "ml"
+          )
+          ml("account", mailerLiteAccountId)
+        }
+
+        // Skrypt MailerLite (universal.js, jQuery, fonty, reCAPTCHA) ładujemy
+        // dopiero gdy formularz zbliża się do viewportu.
+        var target = document.querySelector("#newsletter-signup")
+        if (!target || !("IntersectionObserver" in window)) {
+          loadMailerLite()
+          return
+        }
+
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                observer.disconnect()
+                loadMailerLite()
+              }
+            })
+          },
+          { rootMargin: "800px 0px" }
+        )
+        observer.observe(target)
+      })()
+    </script>}
   </body>
 </html>

@@ -20,6 +20,9 @@ import { mailerLiteFormId } from "@/data/mailing"
 ></div>
 
 <script>
+  const root = document.documentElement
+  const isDark = () => root.classList.contains("dark")
+
   const wireEmailInput = () => {
     document
       .querySelectorAll<HTMLInputElement>(
@@ -33,21 +36,143 @@ import { mailerLiteFormId } from "@/data/mailing"
       })
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", wireEmailInput, {
-      once: true,
-    })
-  } else {
+  /**
+   * Ustawia motyw reCAPTCHA MailerLite zgodnie z motywem strony.
+   * Google czyta `data-theme` przy auto-renderze; jeśli widget zdążył się
+   * wyrenderować w starym motywie i nie został jeszcze rozwiązany,
+   * renderujemy go ponownie. Rozwiązanej captchy nie resetujemy.
+   */
+  const syncRecaptchaTheme = () => {
+    const theme = isDark() ? "dark" : "light"
+
+    document
+      .querySelectorAll<HTMLElement>(".newsletter-embed .g-recaptcha")
+      .forEach((holder) => {
+        const current = holder.getAttribute("data-theme")
+        const rendered = holder.querySelector("iframe") !== null
+
+        if (!rendered) {
+          if (current !== theme) holder.setAttribute("data-theme", theme)
+          return
+        }
+
+        if (current === theme) return
+
+        const response = document.querySelector<HTMLTextAreaElement>(
+          'textarea[name="g-recaptcha-response"]'
+        )
+        const sitekey = holder.getAttribute("data-sitekey")
+        const grecaptcha = (
+          window as unknown as {
+            grecaptcha?: {
+              render?: (
+                el: HTMLElement,
+                options: { sitekey: string; theme: string }
+              ) => number
+            }
+          }
+        ).grecaptcha
+
+        if ((response && response.value) || !grecaptcha?.render || !sitekey) {
+          holder.setAttribute("data-theme", theme)
+          return
+        }
+
+        try {
+          // Google blokuje ponowny render w tym samym elemencie, dlatego
+          // podstawiamy świeżą kopię i dopiero w niej renderujemy widget.
+          const replacement = holder.cloneNode(false) as HTMLElement
+          replacement.setAttribute("data-theme", theme)
+          holder.parentNode?.insertBefore(replacement, holder.nextSibling)
+          try {
+            grecaptcha.render(replacement, { sitekey, theme })
+            holder.remove()
+          } catch (error) {
+            replacement.remove()
+            throw error
+          }
+        } catch {
+          holder.setAttribute("data-theme", theme)
+        }
+      })
+  }
+
+  /**
+   * Gdy reCAPTCHA nie może się załadować (np. blokada skryptów), nie zostawiamy
+   * pustej dziury w formularzu — pokazujemy krótką informację.
+   */
+  const RECAPTCHA_FALLBACK_DELAY = 8000
+  let recaptchaTimer: number | undefined
+
+  const showRecaptchaFallback = () => {
+    recaptchaTimer = undefined
+    const recaptcha = document.querySelector<HTMLElement>(
+      ".newsletter-embed .ml-form-recaptcha"
+    )
+    if (!recaptcha || recaptcha.querySelector(".g-recaptcha iframe")) return
+
+    recaptcha.hidden = true
+    if (recaptcha.nextElementSibling?.hasAttribute("data-recaptcha-fallback"))
+      return
+
+    const note = document.createElement("p")
+    note.setAttribute("data-recaptcha-fallback", "")
+    note.className = "recaptcha-fallback"
+    note.textContent =
+      "Nie udało się załadować weryfikacji reCAPTCHA. Odśwież stronę lub sprawdź, czy blokada skryptów nie zatrzymuje Google reCAPTCHA."
+    recaptcha.insertAdjacentElement("afterend", note)
+  }
+
+  const clearRecaptchaFallback = () => {
+    if (recaptchaTimer) {
+      window.clearTimeout(recaptchaTimer)
+      recaptchaTimer = undefined
+    }
+    document
+      .querySelectorAll("[data-recaptcha-fallback]")
+      .forEach((node) => node.remove())
+    document
+      .querySelectorAll<HTMLElement>(".newsletter-embed .ml-form-recaptcha")
+      .forEach((recaptcha) => {
+        recaptcha.hidden = false
+      })
+  }
+
+  const watchRecaptcha = () => {
+    const recaptcha = document.querySelector<HTMLElement>(
+      ".newsletter-embed .ml-form-recaptcha"
+    )
+    if (!recaptcha) return
+
+    if (recaptcha.querySelector(".g-recaptcha iframe")) {
+      clearRecaptchaFallback()
+      return
+    }
+
+    if (recaptchaTimer !== undefined) return
+    recaptchaTimer = window.setTimeout(
+      showRecaptchaFallback,
+      RECAPTCHA_FALLBACK_DELAY
+    )
+  }
+
+  const syncEmbed = () => {
     wireEmailInput()
+    syncRecaptchaTheme()
+    watchRecaptcha()
   }
 
   const embed = document.querySelector("#newsletter-signup")
   if (embed) {
-    const observer = new MutationObserver(() => {
-      wireEmailInput()
-      if (document.getElementById("newsletter-email")) observer.disconnect()
+    syncEmbed()
+
+    const embedObserver = new MutationObserver(syncEmbed)
+    embedObserver.observe(embed, { childList: true, subtree: true })
+
+    const themeObserver = new MutationObserver(syncRecaptchaTheme)
+    themeObserver.observe(root, {
+      attributes: true,
+      attributeFilter: ["class"],
     })
-    observer.observe(embed, { childList: true, subtree: true })
-    wireEmailInput()
   }
 </script>

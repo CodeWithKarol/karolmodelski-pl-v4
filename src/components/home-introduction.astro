@@ -130,11 +130,13 @@ import wystapienie from "@/assets/images/karol-modelski-wystapienie.webp"
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.75rem;
-    align-items: start;
+    align-items: stretch;
   }
 
   .collage__item {
     --r: 0deg;
+    display: flex;
+    flex-direction: column;
     min-width: 0;
     margin: 0;
   }
@@ -188,6 +190,7 @@ import wystapienie from "@/assets/images/karol-modelski-wystapienie.webp"
      czytelność także wtedy, gdy karta nachodzi na inne zdjęcie. */
   .collage__caption {
     display: flex;
+    flex: 1;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
@@ -197,6 +200,17 @@ import wystapienie from "@/assets/images/karol-modelski-wystapienie.webp"
     border-top: 0;
     background: var(--card);
     color: var(--ink-soft);
+  }
+
+  /* Na wąskich ekranach podpis układa się w dwie linie (nazwa / numer),
+     a rosnący box wyrównuje wysokość obu kart w rzędzie. */
+  @media (max-width: 39.999rem) {
+    .collage__caption {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 0.1rem;
+    }
   }
 
   .collage__caption .tag-mono {
@@ -277,13 +291,13 @@ import wystapienie from "@/assets/images/karol-modelski-wystapienie.webp"
     }
   }
 
-  /* Shape Wrap: pierwszy akapit opływa okrągłe folio „02”. Na wąskich
-     ekranach folio znika, żeby nie zwężać kolumny tekstu. */
+  /* Shape Wrap: pierwszy akapit opływa okrągłe folio „02”. Poniżej 1280 px
+     folio znika, żeby nie zwężać kolumny tekstu. */
   .about-shape {
     display: none;
   }
 
-  @media (min-width: 48rem) {
+  @media (min-width: 80rem) {
     .about-shape {
       float: left;
       display: flex;

@@ -87,6 +87,35 @@ const stages = [
   },
 ]
 
+const cases = [
+  {
+    id: "numerabble",
+    number: "Przykład 01",
+    title: "Numerabble: od gry planszowej do produktu cyfrowego",
+    paragraphs: [
+      "Twórcy własnej matematycznej gry strategicznej chcieli sprawdzić, jak gracze będą korzystać z jej wersji cyfrowej.",
+      "Członkowie obecnego zespołu TAU przed powstaniem studia zrealizowali grywalną wersję przeglądarkową, w której komputer może być przeciwnikiem, a silnik gry sprawdza poprawność ruchów i nalicza punkty.",
+    ],
+    quote:
+      "Dla mnie ważne jest zrozumienie reguł i doświadczenia użytkownika przed rozbudową produktu — działająca pierwsza wersja pozwala obserwować, jak korzystają z niej gracze.",
+    linkLabel: "Zobacz, jak powstało Numerabble",
+    href: TAU_CASE_URLS.numerabble,
+  },
+  {
+    id: "spastock",
+    number: "Przykład 02",
+    title: "SpaStock: od informacji o dostępności do procesu sprzedaży",
+    paragraphs: [
+      "Sieć partnerów handlowych dystrybutora potrzebowała dostępu do informacji o towarach, terminach dostaw i możliwości rezerwacji.",
+      "Członkowie zespołu TAU stworzyli platformę B2B łączącą informacje o dostępności z rezerwacjami, przygotowywaniem ofert i zamówieniami.",
+    ],
+    quote:
+      "Ten przykład pokazuje różnicę między katalogiem produktów a systemem zaprojektowanym wokół procesu sprzedaży — gdy wiadomo, jak pracują użytkownicy, łatwiej dobrać im informacje i narzędzia.",
+    linkLabel: "Poznaj historię SpaStock",
+    href: TAU_CASE_URLS.spastock,
+  },
+]
+
 const tauOrganizationSchema = {
   "@type": "Organization",
   "@id": "https://tautechnologies.pl/#organization",
@@ -177,11 +206,12 @@ const breadcrumbSchema = {
 
         <div class="mt-10 grid grid-cols-1 items-start gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-7">
-            <h1 class="display-1 t-rise" style="--d:0ms">
+            <p class="eyebrow t-rise">Główne przedsięwzięcie</p>
+            <h1 class="display-1 t-rise mt-6" style="--d:70ms">
               TAU Technologies — firma technologiczna, którą buduję wspólnie z
               zespołem.
             </h1>
-            <p class="lede t-rise mt-7 max-w-[50ch]" style="--d:80ms">
+            <p class="lede t-rise mt-7 max-w-[50ch]" style="--d:140ms">
               Chcemy pomagać przedsiębiorcom zamieniać pomysły na aplikacje oraz
               problemy w codziennej pracy na rozwiązania technologiczne. Klient
               zna swój biznes, a my przekładamy potrzeby na projekt i zajmujemy
@@ -189,7 +219,7 @@ const breadcrumbSchema = {
             </p>
             <div
               class="t-rise mt-9 flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center"
-              style="--d:160ms"
+              style="--d:210ms"
             >
               <a
                 href={TAU_CONTACT_URL}
@@ -691,80 +721,48 @@ const breadcrumbSchema = {
         <p class="eyebrow">06 · Przykłady</p>
         <h2 class="display-2 mt-6">Dwa przykłady doświadczeń zespołu</h2>
 
-        <div class="mt-8 grid grid-cols-1 gap-5 sm:mt-10 md:grid-cols-2">
-          <article
-            id="numerabble"
-            class="flex scroll-mt-32 flex-col border border-line bg-card p-5 sm:p-7"
-          >
-            <p class="tag-mono text-signal-ink">Przykład 01</p>
-            <h3 class="mt-3 font-heading text-xl leading-snug font-semibold text-balance text-ink sm:text-2xl">
-              Numerabble: od gry planszowej do produktu cyfrowego
-            </h3>
-            <p class="copy mt-4 text-base leading-relaxed">
-              Twórcy własnej matematycznej gry strategicznej chcieli sprawdzić,
-              jak gracze będą korzystać z jej wersji cyfrowej.
-            </p>
-            <p class="copy mt-3 text-base leading-relaxed">
-              Członkowie obecnego zespołu TAU przed powstaniem studia
-              zrealizowali grywalną wersję przeglądarkową, w której komputer
-              może być przeciwnikiem, a silnik gry sprawdza poprawność ruchów i
-              nalicza punkty.
-            </p>
-            <p class="copy mt-4 border-l-2 border-signal pl-4 text-base leading-relaxed">
-              Dla mnie ważne jest zrozumienie reguł i doświadczenia użytkownika
-              przed rozbudową produktu — działająca pierwsza wersja pozwala
-              obserwować, jak korzystają z niej gracze.
-            </p>
-            <a
-              href={TAU_CASE_URLS.numerabble}
-              target="_blank"
-              rel="noopener"
-              class="group mt-auto inline-flex min-h-11 items-center gap-2 pt-5 text-sm font-medium text-ink"
+        <div class="mt-8 border-t border-line sm:mt-10">
+          {cases.map((item) => (
+            <article
+              id={item.id}
+              class="grid scroll-mt-32 grid-cols-1 gap-x-8 gap-y-5 border-b border-line py-8 lg:grid-cols-12 lg:py-10"
             >
-              <span class="u-sweep">Zobacz, jak powstało Numerabble</span>
-              <span class="sr-only"> (otwiera się w nowej karcie)</span>
-              <ArrowUpRight
-                className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </a>
-          </article>
-          <article
-            id="spastock"
-            class="flex scroll-mt-32 flex-col border border-line bg-card p-5 sm:p-7"
-          >
-            <p class="tag-mono text-signal-ink">Przykład 02</p>
-            <h3 class="mt-3 font-heading text-xl leading-snug font-semibold text-balance text-ink sm:text-2xl">
-              SpaStock: od informacji o dostępności do procesu sprzedaży
-            </h3>
-            <p class="copy mt-4 text-base leading-relaxed">
-              Sieć partnerów handlowych dystrybutora potrzebowała dostępu do
-              informacji o towarach, terminach dostaw i możliwości rezerwacji.
-            </p>
-            <p class="copy mt-3 text-base leading-relaxed">
-              Członkowie zespołu TAU stworzyli platformę B2B łączącą informacje
-              o dostępności z rezerwacjami, przygotowywaniem ofert i
-              zamówieniami.
-            </p>
-            <p class="copy mt-4 border-l-2 border-signal pl-4 text-base leading-relaxed">
-              Ten przykład pokazuje różnicę między katalogiem produktów a
-              systemem zaprojektowanym wokół procesu sprzedaży — gdy wiadomo,
-              jak pracują użytkownicy, łatwiej dobrać im informacje i narzędzia.
-            </p>
-            <a
-              href={TAU_CASE_URLS.spastock}
-              target="_blank"
-              rel="noopener"
-              class="group mt-auto inline-flex min-h-11 items-center gap-2 pt-5 text-sm font-medium text-ink"
-            >
-              <span class="u-sweep">Poznaj historię SpaStock</span>
-              <span class="sr-only"> (otwiera się w nowej karcie)</span>
-              <ArrowUpRight
-                className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </a>
-          </article>
+              <div class="lg:col-span-4">
+                <p class="tag-mono text-signal-ink">{item.number}</p>
+                <h3 class="mt-3 font-heading text-xl leading-snug font-semibold text-balance text-ink sm:text-2xl">
+                  {item.title}
+                </h3>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener"
+                  class="group mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
+                >
+                  <span class="u-sweep">{item.linkLabel}</span>
+                  <span class="sr-only"> (otwiera się w nowej karcie)</span>
+                  <ArrowUpRight
+                    className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+              </div>
+              <div class="lg:col-span-7 lg:col-start-6">
+                {item.paragraphs.map((paragraph, index) => (
+                  <p
+                    class:list={[
+                      "copy text-base leading-relaxed",
+                      index > 0 && "mt-3",
+                    ]}
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+                <p class="mt-5 border-l-2 border-signal pl-4 font-editorial text-[clamp(1.1rem,1rem+0.4vw,1.3rem)] leading-snug text-ink">
+                  {item.quote}
+                </p>
+              </div>
+            </article>
+          ))}
         </div>
 
         <div class="mt-8">

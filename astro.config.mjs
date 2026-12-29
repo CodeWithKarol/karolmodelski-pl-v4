@@ -89,6 +89,14 @@ export default defineConfig({
       styles: ["normal"],
       subsets: ["latin", "latin-ext"],
     },
+    {
+      provider: fontProviders.fontsource(),
+      name: "IBM Plex Mono",
+      cssVariable: "--font-ibm-plex-mono",
+      weights: ["400", "600"],
+      styles: ["normal"],
+      subsets: ["latin", "latin-ext"],
+    },
   ],
   integrations: [
     react(),

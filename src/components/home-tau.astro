@@ -90,27 +90,40 @@ const examples = [
     </div>
 
     <div class="mt-12 border-t border-line pt-10 lg:mt-16">
-      <h3 class="display-3">Dwa przykłady doświadczeń zespołu</h3>
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h3 class="display-3">Dwa przykłady doświadczeń zespołu</h3>
+        <p class="tag-mono text-ink-soft">
+          {String(examples.length).padStart(2, "0")} przykłady
+        </p>
+      </div>
 
-      <div class="mt-6 grid grid-cols-1 gap-4 sm:mt-8 md:grid-cols-2">
-        {examples.map(({ name, description, linkLabel, href }) => (
-          <article class="flex flex-col border border-line bg-card p-5 sm:p-6">
-            <h4 class="font-heading text-xl leading-snug font-semibold text-ink">
-              {name}
-            </h4>
-            <p class="copy mt-3 text-base">{description}</p>
-            <a
-              href={href}
-              target="_blank"
-              rel="noopener"
-              class="group mt-auto inline-flex min-h-11 items-center gap-2 pt-5 text-sm font-medium text-ink"
-            >
-              <span class="u-sweep">{linkLabel}</span>
-              <ArrowUpRight
-                className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </a>
+      <div class="mt-6 border-t border-line sm:mt-8">
+        {examples.map(({ name, description, linkLabel, href }, index) => (
+          <article class="grid grid-cols-1 gap-x-8 gap-y-3 border-b border-line py-6 lg:grid-cols-12">
+            <div class="flex items-baseline gap-3 lg:col-span-3 lg:block">
+              <span class="tag-mono text-signal-ink" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h4 class="font-heading text-xl leading-snug font-semibold text-ink lg:mt-2">
+                {name}
+              </h4>
+            </div>
+            <div class="lg:col-span-8 lg:col-start-5">
+              <p class="copy text-base">{description}</p>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener"
+                class="group mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
+              >
+                <span class="u-sweep">{linkLabel}</span>
+                <span class="sr-only"> (otwiera się w nowej karcie)</span>
+                <ArrowUpRight
+                  className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
           </article>
         ))}
       </div>

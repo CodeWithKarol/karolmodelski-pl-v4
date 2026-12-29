@@ -8,7 +8,8 @@
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-inter), ui-monospace, SFMono-Regular, monospace;
+  --font-mono:
+    var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-editorial: var(--font-newsreader), ui-serif, Georgia, serif;
   --color-paper: var(--paper);
   --color-ink: var(--ink);
@@ -1308,6 +1309,22 @@ footer a:focus-visible {
   height: 78px !important;
   margin: 0 0 1.25rem !important;
   overflow: hidden !important;
+}
+
+.newsletter-embed .ml-form-recaptcha[hidden] {
+  display: none !important;
+}
+
+.newsletter-embed .recaptcha-fallback {
+  margin: 0 0 1.25rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-muted);
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }
 
 .newsletter-embed .ml-form-recaptcha .g-recaptcha {

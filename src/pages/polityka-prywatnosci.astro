@@ -67,7 +67,7 @@ const sectionClass =
 const noteClass =
   "mt-5 max-w-[36rem] rounded-[4px] border border-line bg-surface-muted p-5 text-sm leading-relaxed text-pretty text-ink-soft sm:text-base"
 const thClass =
-  "border-b border-line py-3 pr-4 text-left font-mono text-[13px] tracking-[0.14em] text-ink-soft uppercase"
+  "border-b border-line py-3 pr-4 text-left font-mono text-[13px] font-semibold tracking-[0.14em] text-ink-soft uppercase"
 const tdClass = "border-b border-line py-3 pr-4 text-sm text-ink-soft"
 const tdName = "border-b border-line py-3 pr-4 font-mono text-xs text-ink"
 const doc = "mt-3 font-mono text-xs leading-relaxed break-words text-ink-soft"
@@ -643,37 +643,43 @@ const doc = "mt-3 font-mono text-xs leading-relaxed break-words text-ink-soft"
 
               <h3 class={h3}>6.1. Niezbędne cookies</h3>
 
-              <div class="mt-4 overflow-x-auto">
-                <table class="w-full min-w-[32rem] border-collapse text-left">
-                  <caption class="sr-only">
-                    Niezbędne pliki cookies wykorzystywane w serwisie
-                  </caption>
-                  <thead>
-                    <tr>
-                      <th scope="col" class={thClass}>
-                        Nazwa
-                      </th>
-                      <th scope="col" class={thClass}>
-                        Cel
-                      </th>
-                      <th scope="col" class={thClass}>
-                        Okres
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row" class={tdName}>
-                        cookieyes-consent
-                      </th>
-                      <td class={tdClass}>
-                        Zapamiętywanie zgód i preferencji użytkownika
-                      </td>
-                      <td class={`${tdClass} whitespace-nowrap`}>365 dni</td>
-                    </tr>
-                  </tbody>
-                </table>
+              <div class="table-scroll mt-4">
+                <div class="overflow-x-auto">
+                  <table class="w-full min-w-[32rem] border-collapse text-left">
+                    <caption class="sr-only">
+                      Niezbędne pliki cookies wykorzystywane w serwisie
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col" class={thClass}>
+                          Nazwa
+                        </th>
+                        <th scope="col" class={thClass}>
+                          Cel
+                        </th>
+                        <th scope="col" class={thClass}>
+                          Okres
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row" class={tdName}>
+                          cookieyes-consent
+                        </th>
+                        <td class={tdClass}>
+                          Zapamiętywanie zgód i preferencji użytkownika
+                        </td>
+                        <td class={`${tdClass} whitespace-nowrap`}>365 dni</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
+
+              <p class="table-scroll-hint mt-2 font-mono text-[11px] tracking-[0.12em] text-ink-soft uppercase sm:hidden">
+                Przewiń tabelę w poziomie →
+              </p>
 
               <p class={p}>
                 Plik ten służy do przechowywania informacji o preferencjach
@@ -690,48 +696,54 @@ const doc = "mt-3 font-mono text-xs leading-relaxed break-words text-ink-soft"
 
               <p class={p}>Serwis korzysta z Google Analytics 4.</p>
 
-              <div class="mt-4 overflow-x-auto">
-                <table class="w-full min-w-[32rem] border-collapse text-left">
-                  <caption class="sr-only">
-                    Analityczne pliki cookies wykorzystywane w serwisie
-                  </caption>
-                  <thead>
-                    <tr>
-                      <th scope="col" class={thClass}>
-                        Nazwa
-                      </th>
-                      <th scope="col" class={thClass}>
-                        Cel
-                      </th>
-                      <th scope="col" class={thClass}>
-                        Okres deklarowany w CookieYes
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row" class={tdName}>
-                        _ga
-                      </th>
-                      <td class={tdClass}>
-                        Rozróżnianie użytkowników za pomocą identyfikatorów
-                        internetowych
-                      </td>
-                      <td class={`${tdClass} whitespace-nowrap`}>2 lata</td>
-                    </tr>
-                    <tr>
-                      <th scope="row" class={tdName}>
-                        _ga_*
-                      </th>
-                      <td class={tdClass}>
-                        Utrzymywanie informacji dotyczących sesji i działania
-                        GA4
-                      </td>
-                      <td class={`${tdClass} whitespace-nowrap`}>2 lata</td>
-                    </tr>
-                  </tbody>
-                </table>
+              <div class="table-scroll mt-4">
+                <div class="overflow-x-auto">
+                  <table class="w-full min-w-[32rem] border-collapse text-left">
+                    <caption class="sr-only">
+                      Analityczne pliki cookies wykorzystywane w serwisie
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col" class={thClass}>
+                          Nazwa
+                        </th>
+                        <th scope="col" class={thClass}>
+                          Cel
+                        </th>
+                        <th scope="col" class={thClass}>
+                          Okres deklarowany w CookieYes
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row" class={tdName}>
+                          _ga
+                        </th>
+                        <td class={tdClass}>
+                          Rozróżnianie użytkowników za pomocą identyfikatorów
+                          internetowych
+                        </td>
+                        <td class={`${tdClass} whitespace-nowrap`}>2 lata</td>
+                      </tr>
+                      <tr>
+                        <th scope="row" class={tdName}>
+                          _ga_*
+                        </th>
+                        <td class={tdClass}>
+                          Utrzymywanie informacji dotyczących sesji i działania
+                          GA4
+                        </td>
+                        <td class={`${tdClass} whitespace-nowrap`}>2 lata</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
+
+              <p class="table-scroll-hint mt-2 font-mono text-[11px] tracking-[0.12em] text-ink-soft uppercase sm:hidden">
+                Przewiń tabelę w poziomie →
+              </p>
 
               <p class={p}>
                 Cookies analityczne pomagają analizować ruch i zachowania
@@ -748,47 +760,53 @@ const doc = "mt-3 font-mono text-xs leading-relaxed break-words text-ink-soft"
 
               <p class={p}>Serwis wykorzystuje Meta Pixel.</p>
 
-              <div class="mt-4 overflow-x-auto">
-                <table class="w-full min-w-[32rem] border-collapse text-left">
-                  <caption class="sr-only">
-                    Reklamowe pliki cookies wykorzystywane w serwisie
-                  </caption>
-                  <thead>
-                    <tr>
-                      <th scope="col" class={thClass}>
-                        Nazwa
-                      </th>
-                      <th scope="col" class={thClass}>
-                        Cel
-                      </th>
-                      <th scope="col" class={thClass}>
-                        Okres deklarowany w CookieYes
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row" class={tdName}>
-                        _fbp
-                      </th>
-                      <td class={tdClass}>
-                        Pomiar interakcji użytkowników i skuteczności reklam
-                      </td>
-                      <td class={`${tdClass} whitespace-nowrap`}>90 dni</td>
-                    </tr>
-                    <tr>
-                      <th scope="row" class={tdName}>
-                        _fbc
-                      </th>
-                      <td class={tdClass}>
-                        Zapisywanie identyfikatora kliknięcia reklamy Meta,
-                        jeżeli jest dostępny
-                      </td>
-                      <td class={`${tdClass} whitespace-nowrap`}>90 dni</td>
-                    </tr>
-                  </tbody>
-                </table>
+              <div class="table-scroll mt-4">
+                <div class="overflow-x-auto">
+                  <table class="w-full min-w-[32rem] border-collapse text-left">
+                    <caption class="sr-only">
+                      Reklamowe pliki cookies wykorzystywane w serwisie
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col" class={thClass}>
+                          Nazwa
+                        </th>
+                        <th scope="col" class={thClass}>
+                          Cel
+                        </th>
+                        <th scope="col" class={thClass}>
+                          Okres deklarowany w CookieYes
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row" class={tdName}>
+                          _fbp
+                        </th>
+                        <td class={tdClass}>
+                          Pomiar interakcji użytkowników i skuteczności reklam
+                        </td>
+                        <td class={`${tdClass} whitespace-nowrap`}>90 dni</td>
+                      </tr>
+                      <tr>
+                        <th scope="row" class={tdName}>
+                          _fbc
+                        </th>
+                        <td class={tdClass}>
+                          Zapisywanie identyfikatora kliknięcia reklamy Meta,
+                          jeżeli jest dostępny
+                        </td>
+                        <td class={`${tdClass} whitespace-nowrap`}>90 dni</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
+
+              <p class="table-scroll-hint mt-2 font-mono text-[11px] tracking-[0.12em] text-ink-soft uppercase sm:hidden">
+                Przewiń tabelę w poziomie →
+              </p>
 
               <p class={p}>
                 Reklamowe cookies są wykorzystywane po uzyskaniu odpowiedniej
@@ -1371,3 +1389,26 @@ const doc = "mt-3 font-mono text-xs leading-relaxed break-words text-ink-soft"
     })()
   </script>
 </Layout>
+
+<style>
+  @media (max-width: 639px) {
+    .table-scroll {
+      position: relative;
+    }
+
+    .table-scroll::after {
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      inset-block: 0;
+      right: 0;
+      width: 2.5rem;
+      background: linear-gradient(
+        to left,
+        var(--paper) 0%,
+        color-mix(in oklch, var(--paper) 70%, transparent) 45%,
+        transparent 100%
+      );
+    }
+  }
+</style>

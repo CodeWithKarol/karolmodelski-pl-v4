@@ -1,0 +1,181 @@
+---
+/**
+ * „Skill stack” — schodkowy diagram kompetencji.
+ * Desktop (≥ lg): pięć sąsiadujących stopni o rosnącej wysokości.
+ * Mobile / tablet: lista z poziomymi słupkami o rosnącej długości.
+ * Wysokości, długości i tinty wynikają z kolejności kroków.
+ */
+interface Step {
+  label: string
+}
+
+interface Props {
+  steps: Step[]
+  caption?: string
+  class?: string
+}
+
+const { steps, caption, class: className } = Astro.props
+const count = Math.max(steps.length, 1)
+const heights = steps.map((_, index) => 124 + index * 24)
+const barWidths = steps.map((_, index) =>
+  Math.round(26 + (index * 74) / Math.max(count - 1, 1))
+)
+const stepTints = steps.map((_, index) =>
+  Math.round(4 + (index * 16) / Math.max(count - 1, 1))
+)
+const barTints = steps.map((_, index) =>
+  Math.round(35 + (index * 65) / Math.max(count - 1, 1))
+)
+---
+
+<figure class:list={["skill-stack", className]}>
+  <ol
+    class="skill-stack__steps"
+    style={`grid-template-columns: repeat(${count}, minmax(0, 1fr))`}
+  >
+    {steps.map(({ label }, index) => (
+      <li
+        class="skill-stack__step"
+        style={`--step-h:${heights[index]}px; --step-bar:${barWidths[index]}%; --step-tint:${stepTints[index]}%; --step-bar-tint:${barTints[index]}%`}
+      >
+        <span class="skill-stack__n" aria-hidden="true">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <span class="skill-stack__label">{label}</span>
+        <span class="skill-stack__bar" aria-hidden="true"></span>
+      </li>
+    ))}
+  </ol>
+
+  {caption && (
+    <figcaption class="skill-stack__caption">
+      <span>{caption}</span>
+      <span class="skill-stack__range" aria-hidden="true">
+        01 → {String(count).padStart(2, "0")}
+      </span>
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .skill-stack {
+    margin: 0;
+  }
+
+  .skill-stack__steps {
+    display: grid;
+    align-items: end;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .skill-stack__step {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: var(--step-h);
+    padding: 1rem;
+    border-top: 2px solid var(--signal);
+    border-left: 1px solid var(--line);
+    background: color-mix(
+      in oklch,
+      var(--signal) var(--step-tint),
+      var(--paper)
+    );
+  }
+
+  .skill-stack__step:last-child {
+    border-right: 1px solid var(--line);
+  }
+
+  .skill-stack__n {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    color: var(--signal-ink);
+  }
+
+  .skill-stack__label {
+    font-family: var(--font-editorial);
+    font-size: clamp(1.15rem, 0.95rem + 0.45vw, 1.4rem);
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .skill-stack__bar {
+    display: none;
+  }
+
+  .skill-stack__caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
+    margin-top: 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .skill-stack__range {
+    white-space: nowrap;
+  }
+
+  /* Mobile i tablet: lista z rosnącymi słupkami zamiast schodków. */
+  @media (max-width: 63.999rem) {
+    .skill-stack__steps {
+      display: block;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .skill-stack__step {
+      display: block;
+      min-height: 0;
+      padding: 0.95rem 0;
+      border-top: 0;
+      border-right: 0;
+      border-left: 0;
+      background: transparent;
+    }
+
+    .skill-stack__step + .skill-stack__step {
+      border-top: 1px solid var(--line);
+    }
+
+    .skill-stack__step:last-child {
+      border-right: 0;
+    }
+
+    .skill-stack__n {
+      margin-right: 0.75rem;
+    }
+
+    .skill-stack__label {
+      display: inline;
+      margin-top: 0;
+      font-size: 1.3rem;
+    }
+
+    .skill-stack__bar {
+      display: block;
+      width: var(--step-bar);
+      height: 4px;
+      margin-top: 0.65rem;
+      background: color-mix(
+        in oklch,
+        var(--signal) var(--step-bar-tint),
+        var(--paper)
+      );
+    }
+  }
+</style>

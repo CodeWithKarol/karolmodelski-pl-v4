@@ -11,7 +11,7 @@ import NewsletterFormCard from "@/components/newsletter-form-card.astro"
       <div class="lg:col-span-6 lg:col-start-1 lg:row-start-1">
         <p class="eyebrow">03 · Dziennik Foundera</p>
 
-        <h2 class="display-2 mt-6">
+        <h2 class="home-newsletter__title mt-6">
           Historie biznesowe, których zakończenia jeszcze nie znam.
         </h2>
 
@@ -50,3 +50,16 @@ import NewsletterFormCard from "@/components/newsletter-form-card.astro"
     </div>
   </div>
 </section>
+
+<style>
+  /* Edytorski akcent sekcji newslettera — tytuł w kroju szeryfowym,
+     spójny z deckiem hero i sekcjami-manifestami. */
+  .home-newsletter__title {
+    font-family: var(--font-editorial);
+    font-size: clamp(2rem, 1.2rem + 2.7vw, 3.25rem);
+    line-height: 1.06;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+</style>
