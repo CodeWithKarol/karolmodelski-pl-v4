@@ -47,6 +47,7 @@ export const homeUpcoming: PreviewItem[] = [
     title: "Jak próbuję ustalić zakres pierwszej wersji aplikacji?",
     summary:
       "Pytania, które rozważam przy ustalaniu zakresu pierwszej wersji produktu — zanim zapadnie decyzja o realizacji.",
+    href: "/wiedza/zakres-mvp/",
   },
   {
     statusLabel: "Planowane wydanie",
@@ -108,6 +109,7 @@ export const wiedzaUpcoming: PreviewItem[] = [
     title: "Jak próbuję ustalić zakres pierwszej wersji aplikacji?",
     summary:
       "O pytaniach, które zadaję sobie i klientom, gdy rozważamy zakres pierwszej wersji.",
+    href: "/wiedza/zakres-mvp/",
   },
   {
     statusLabel: "Planowana publikacja",

@@ -114,12 +114,6 @@ Wracam do książek i konkretnych koncepcji, gdy pojawia się pytanie w praktyce
 
 Zobacz, nad czym pracuję i o czym będę pisał w kolejnych tygodniach.
 
-#### Planowana publikacja: 4 stycznia 2027 · Wiedza
-
-**Jak próbuję ustalić zakres pierwszej wersji aplikacji?**
-
-Pytania, które rozważam przy ustalaniu zakresu pierwszej wersji produktu — zanim zapadnie decyzja o realizacji.
-
 #### Planowane wydanie: 8 stycznia 2027 · Dziennik Foundera
 
 **Pozyskałem klienta. Nadal nie wiem, ile mnie kosztował.**
