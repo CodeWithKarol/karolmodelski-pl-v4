@@ -1,36 +1,42 @@
-# Astro + React + TypeScript + shadcn/ui
+# karolmodelski.pl
 
-This is a template for a new Astro project with React, TypeScript, and shadcn/ui.
+Osobista strona Karola Modelskiego (TAU Technologies, Growth Lab, Dziennik
+Foundera). Astro + shadcn/ui (Base UI) + Tailwind v4, build statyczny na
+Vercelu.
 
-## Adding components
+Instrukcje dla agentów i konwencje projektu (copy, struktura, pułapki stacku)
+są w [`AGENTS.md`](./AGENTS.md).
 
-To add components to your app, run the following command:
+## Komendy
 
 ```bash
-npx shadcn@latest add button
+npm run dev        # serwer deweloperski
+npm run build      # build statyczny do dist/
+npm run preview    # podgląd builda
+npm run typecheck  # astro check
+npm run lint       # ESLint (tylko .ts/.tsx)
+npm run format     # Prettier (.ts/.tsx/.astro)
 ```
 
-This will place the ui components in the `src/components` directory.
+Wymagany Node `>=22.23.4`.
 
-## Using components
+## Struktura
 
-To use the components in your app, import them in an `.astro` file:
+- `src/pages/` — strony (Astro), routing plikowy
+- `src/layouts/main.astro` — layout, meta, JSON-LD, skrypty zgód/analityki
+- `src/components/` — komponenty sekcji, `ui/` (shadcn), `article/` (szablon artykułu)
+- `src/content/wiedza/`, `src/content/eksperymenty/` — treści Markdown
+- `src/data/` — dane stron (eksperymenty, zapowiedzi, kategorie, mailing)
+- `src/styles/` — tokeny i style globalne (`global.css`, `article.css`)
+- `public/` — pliki statyczne (`llms*.txt`, `og-image.png`, ikony)
+- `tools/` — szablony HTML do renderowania grafik (`og-image.png`, okładki artykułów)
+- `vercel.json` — przekierowania 301 i nagłówki bezpieczeństwa/CSP
 
-```astro
----
-import { Button } from "@/components/ui/button"
----
+## Nowy komponent shadcn
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Astro App</title>
-  </head>
-  <body>
-    <div class="grid h-screen place-items-center content-center">
-      <Button>Button</Button>
-    </div>
-  </body>
-</html>
+```bash
+npx shadcn@latest add <name>
 ```
+
+Komponenty trafiają do `src/components/ui/`. Projekt używa Base UI
+(`@base-ui/react`), nie Radix.
