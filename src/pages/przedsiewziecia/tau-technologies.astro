@@ -90,6 +90,8 @@ const tauOrganizationSchema = {
   "@id": "https://tautechnologies.pl/#organization",
   name: "TAU Technologies",
   url: TAU_SITE_URL,
+  description:
+    "Firma technologiczna, która pomaga przedsiębiorcom tworzyć aplikacje dla klientów oraz usprawniać pracę firm za pomocą systemów i automatyzacji.",
   founder: { "@id": "https://www.karolmodelski.pl/#person" },
 }
 
@@ -275,7 +277,7 @@ const breadcrumbSchema = {
     <nav
       aria-label="Spis treści TAU Technologies"
       data-section-nav
-      class="sticky top-16 z-30 border-y border-line bg-paper/95 backdrop-blur"
+      class="sticky top-[4.0625rem] z-30 border-y border-line bg-paper/95 backdrop-blur"
     >
       <div class="shell">
         <ul class="flex items-center gap-x-6 overflow-x-auto text-sm text-ink-soft [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:overflow-visible">
@@ -308,8 +310,16 @@ const breadcrumbSchema = {
             <p class="copy">
               Zainteresowanie produktowaniem usług skłoniło mnie do szukania
               innego sposobu pracy niż indywidualna sprzedaż czasu programisty.
-              Samo stworzenie oferty nie rozwiązywało jednak problemu: potrzebny
-              jest zespół, który potrafi zamienić ją w rzeczywiste działania.
+            </p>
+            <p class="copy">
+              Początkowo działałem sam, ale gdy pojawiły się rozmowy o
+              aplikacjach mobilnych, potrzebowałem doświadczenia, którego sam
+              nie miałem. Zwróciłem się do osób, z którymi wcześniej pracowałem.
+            </p>
+            <p class="copy">
+              Wspólnie zaczęliśmy rozwijać TAU: ja bardziej skupiam się na
+              klientach i rozwoju biznesu, a w zespole łączymy to z
+              kompetencjami projektowymi i technicznymi.
             </p>
             <p class="copy">
               Budując TAU, zastanawialiśmy się, czy skoncentrować się na nowych
@@ -610,7 +620,7 @@ const breadcrumbSchema = {
           ))}
         </div>
 
-        <p class="copy mt-6 max-w-[70ch] sm:mt-8">
+        <p class="copy mt-6 max-w-[55ch] sm:mt-8">
           Nie musisz kupować wszystkich etapów. Zakres, warunki, terminy i
           wycenę ustalamy przed rozpoczęciem współpracy. Rezultat techniczny nie
           oznacza gwarancji sukcesu rynkowego.

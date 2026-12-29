@@ -69,6 +69,7 @@ const articleSchema = {
   datePublished: entry.data.publishedAt.toISOString(),
   dateModified: (entry.data.updatedAt ?? entry.data.publishedAt).toISOString(),
   articleSection: "Growth Lab",
+  ...(entry.data.keywords.length ? { keywords: entry.data.keywords } : {}),
   wordCount: wordCount || undefined,
   timeRequired: readingTime ? `PT${readingTime}M` : undefined,
   author: {
@@ -78,6 +79,16 @@ const articleSchema = {
     url: siteRoot,
   },
   publisher: { "@id": `${siteRoot}#organization` },
+  isPartOf: { "@id": `${siteRoot}#website` },
+  about: [
+    { "@type": "Thing", name: experiment.title },
+    { "@id": `${siteRoot}#person` },
+    {
+      "@type": "Organization",
+      name: "TAU Technologies",
+      url: "https://tautechnologies.pl/",
+    },
+  ],
   mainEntityOfPage: { "@type": "WebPage", "@id": `${pageURL}#webpage` },
   image: {
     "@type": "ImageObject",
@@ -123,7 +134,9 @@ const breadcrumbSchema = {
   description={entry.data.description}
   ogType="article"
   articlePublishedTime={entry.data.publishedAt.toISOString()}
-  articleModifiedTime={(entry.data.updatedAt ?? entry.data.publishedAt).toISOString()}
+  articleModifiedTime={(
+    entry.data.updatedAt ?? entry.data.publishedAt
+  ).toISOString()}
   dateModified={(entry.data.updatedAt ?? entry.data.publishedAt).toISOString()}
   articleSection="Growth Lab"
   ogImage={cover?.src.src}

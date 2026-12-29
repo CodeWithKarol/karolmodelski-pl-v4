@@ -117,23 +117,13 @@ const breadcrumbSchema = {
               Wiedza, którą próbuję wykorzystać w praktyce.
             </h1>
             <p class="lede w-rise mt-7 max-w-[46ch]" style="--d:140ms">
-              Czytam o produktach cyfrowych, marketingu, sprzedaży,
-              automatyzacji i budowaniu biznesu.
-            </p>
-            <p class="copy w-rise mt-4 max-w-[52ch]" style="--d:160ms">
-              Zastanawiam się, jak wykorzystać poznane koncepcje podczas
-              rozwijania TAU Technologies. Zapisuję tutaj własne interpretacje,
-              pytania i doświadczenia, zaznaczając, co pochodzi ze źródeł, a co
-              udało mi się już sprawdzić.
-            </p>
-            <p class="tag-mono w-rise mt-6 text-ink-soft" style="--d:180ms">
-              {entries.length > 0
-                ? `${String(entries.length).padStart(2, "0")} publikacji · ${String(WIEDZA_CATEGORIES.length).padStart(2, "0")} obszarów`
-                : `Publikacje w przygotowaniu · ${String(WIEDZA_CATEGORIES.length).padStart(2, "0")} obszarów`}
+              Technologia była moim pierwszym obszarem specjalizacji. Dzisiaj
+              rozwijam także kompetencje związane z produktami cyfrowymi,
+              marketingiem, sprzedażą, automatyzacją i budowaniem biznesu.
             </p>
             <div
-              class="w-rise mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center"
-              style="--d:220ms"
+              class="w-rise mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center"
+              style="--d:180ms"
             >
               <a
                 href="#publikacje"
@@ -155,6 +145,17 @@ const breadcrumbSchema = {
                 Przeglądaj kategorie
               </a>
             </div>
+            <p class="copy w-rise mt-6 max-w-[52ch]" style="--d:210ms">
+              Czytam o tych obszarach w kontekście rzeczywistych pytań, które
+              pojawiają się przy rozwijaniu TAU Technologies. Zapisuję tutaj
+              własne interpretacje, pytania i doświadczenia, zaznaczając, co
+              pochodzi ze źródeł, a co udało mi się już sprawdzić.
+            </p>
+            <p class="tag-mono w-rise mt-6 text-ink-soft" style="--d:230ms">
+              {entries.length > 0
+                ? `${String(entries.length).padStart(2, "0")} publikacji · ${String(WIEDZA_CATEGORIES.length).padStart(2, "0")} obszarów`
+                : `Publikacje w przygotowaniu · ${String(WIEDZA_CATEGORIES.length).padStart(2, "0")} obszarów`}
+            </p>
           </div>
 
           <div class="w-rise lg:col-span-5" style="--d:140ms">
@@ -186,37 +187,40 @@ const breadcrumbSchema = {
             <span class="tag-mono text-signal-ink" aria-hidden="true">
               01
             </span>
-            <p class="copy mt-3">
-              <strong class="font-semibold text-ink">
-                <a
-                  href="/wiedza/?kategoria=produkty-cyfrowe#publikacje"
-                  class="underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
-                >
-                  Produkty cyfrowe
-                </a>
-                .
-              </strong>{" "}
+            <h3 class="mt-3 font-heading text-xl leading-snug font-semibold text-balance text-ink">
+              <a
+                href="/wiedza/?kategoria=produkty-cyfrowe#publikacje"
+                class="underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
+              >
+                Produkty cyfrowe
+              </a>
+              .
+            </h3>
+            <p class="copy mt-2 text-base">
               Kiedy rozmawiam o pomysłach na aplikacje, wracam do pytania o to,
               czego potrzebuje użytkownik i co powinno działać w pierwszej
-              wersji. Czytam o sprawdzaniu pomysłów, ustalaniu zakresu i dalszym
-              rozwoju produktu. W artykułach opisuję, jak te koncepcje odnoszę
-              do pracy nad TAU.
+              wersji.
+            </p>
+            <p class="copy mt-3 text-base">
+              Czytam o sprawdzaniu pomysłów, ustalaniu zakresu i dalszym rozwoju
+              produktu. W artykułach opisuję, jak te koncepcje odnoszę do pracy
+              nad TAU.
             </p>
           </div>
           <div class="border-t border-line pt-6 lg:col-span-4 lg:col-start-9 lg:mt-12">
             <span class="tag-mono text-signal-ink" aria-hidden="true">
               02
             </span>
-            <p class="copy mt-3">
-              <strong class="font-semibold text-ink">
-                <a
-                  href="/wiedza/?kategoria=ai-i-automatyzacja#publikacje"
-                  class="underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
-                >
-                  Technologia i automatyzacja
-                </a>
-                .
-              </strong>{" "}
+            <h3 class="mt-3 font-heading text-xl leading-snug font-semibold text-balance text-ink">
+              <a
+                href="/wiedza/?kategoria=ai-i-automatyzacja#publikacje"
+                class="underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
+              >
+                Technologia i automatyzacja
+              </a>
+              .
+            </h3>
+            <p class="copy mt-2 text-base">
               Przy organizacji własnego biznesu spotykam się z powtarzalnymi
               czynnościami i rozproszonymi informacjami. Zastanawiam się, gdzie
               przyda się automatyzacja, a gdzie lepiej zacząć od prostszej
@@ -227,26 +231,29 @@ const breadcrumbSchema = {
             <span class="tag-mono text-signal-ink" aria-hidden="true">
               03
             </span>
-            <p class="copy mt-3">
-              <strong class="font-semibold text-ink">
-                <a
-                  href="/wiedza/?kategoria=marketing-i-growth#publikacje"
-                  class="underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
-                >
-                  Marketing
-                </a>{" "}
-                i{" "}
-                <a
-                  href="/wiedza/?kategoria=sprzedaz-i-psychologia-klienta#publikacje"
-                  class="underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
-                >
-                  sprzedaż
-                </a>
-                .
-              </strong>{" "}
+            <h3 class="mt-3 font-heading text-xl leading-snug font-semibold text-balance text-ink">
+              <a
+                href="/wiedza/?kategoria=marketing-i-growth#publikacje"
+                class="underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
+              >
+                Marketing
+              </a>{" "}
+              i{" "}
+              <a
+                href="/wiedza/?kategoria=sprzedaz-i-psychologia-klienta#publikacje"
+                class="underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
+              >
+                sprzedaż
+              </a>
+              .
+            </h3>
+            <p class="copy mt-2 text-base">
               Uczę się rozróżniać zainteresowanie reklamą, zgłoszenie, rozmowę i
-              rzeczywistą sprzedaż. Wyjaśniam pojęcia, które poznaję, i odnoszę
-              je do eksperymentów prowadzonych w{" "}
+              rzeczywistą sprzedaż.
+            </p>
+            <p class="copy mt-3 text-base">
+              Wyjaśniam pojęcia, które poznaję, i odnoszę je do eksperymentów
+              prowadzonych w{" "}
               <a
                 href="/growth-lab/"
                 class="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
@@ -260,23 +267,23 @@ const breadcrumbSchema = {
             <span class="tag-mono text-signal-ink" aria-hidden="true">
               04
             </span>
-            <p class="copy mt-3">
-              <strong class="font-semibold text-ink">
-                <a
-                  href="/wiedza/?kategoria=budowanie-biznesu#publikacje"
-                  class="underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
-                >
-                  Budowanie biznesu
-                </a>{" "}
-                i{" "}
-                <a
-                  href="/wiedza/skill-stacking/"
-                  class="underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
-                >
-                  Skill Stacking
-                </a>
-                .
-              </strong>{" "}
+            <h3 class="mt-3 font-heading text-xl leading-snug font-semibold text-balance text-ink">
+              <a
+                href="/wiedza/?kategoria=budowanie-biznesu#publikacje"
+                class="underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
+              >
+                Budowanie biznesu
+              </a>{" "}
+              i{" "}
+              <a
+                href="/wiedza/skill-stacking/"
+                class="underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
+              >
+                Skill Stacking
+              </a>
+              .
+            </h3>
+            <p class="copy mt-2 text-base">
               Zastanawiam się, jak połączyć doświadczenie w programowaniu z
               myśleniem produktowym, marketingiem, sprzedażą i organizacją
               firmy.

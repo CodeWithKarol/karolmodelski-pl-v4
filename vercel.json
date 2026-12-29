@@ -4,402 +4,402 @@
     {
       "source": "/moje-biznesy",
       "destination": "/przedsiewziecia/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/moje-biznesy/",
       "destination": "/przedsiewziecia/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/moje-biznesy/:path*",
       "destination": "/przedsiewziecia/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/eksperymenty",
       "destination": "/growth-lab/#eksperymenty",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/eksperymenty/",
       "destination": "/growth-lab/#eksperymenty",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/eksperymenty/:path*",
       "destination": "/growth-lab/#eksperymenty",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/growth-lab/eksperymenty",
       "destination": "/growth-lab/#eksperymenty",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/growth-lab/eksperymenty/",
       "destination": "/growth-lab/#eksperymenty",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/faq",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/faq/",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/jak-pracuje",
       "destination": "/growth-lab/#metoda",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/jak-pracuje/",
       "destination": "/growth-lab/#metoda",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/rozmowa/potwierdzenie",
       "destination": "/kontakt/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/rozmowa/potwierdzenie/",
       "destination": "/kontakt/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/rozmowa/",
       "destination": "/kontakt/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/rozmowa",
       "destination": "/kontakt/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/realizacje/",
       "destination": "/przedsiewziecia/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/realizacje",
       "destination": "/przedsiewziecia/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/oferta/",
       "destination": "/growth-lab/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/oferta",
       "destination": "/growth-lab/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/projektowanie-mvp",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/projektowanie-mvp/",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/aplikacje-internetowe-dla-firm",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/aplikacje-internetowe-dla-firm/",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/doradztwo-techniczne-dla-firm",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/doradztwo-techniczne-dla-firm/",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/strategia-it",
       "destination": "/wiedza/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/strategia-it/",
       "destination": "/wiedza/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/aplikacje-dla-firm",
       "destination": "/wiedza/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/aplikacje-dla-firm/",
       "destination": "/wiedza/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/szybka-wersja-startowa",
       "destination": "/wiedza/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/szybka-wersja-startowa/",
       "destination": "/wiedza/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/bezinwazyjna-modernizacja-systemow",
       "destination": "/wiedza/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/bezinwazyjna-modernizacja-systemow/",
       "destination": "/wiedza/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/ile-trwa-tworzenie-aplikacji",
       "destination": "/wiedza/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/ile-trwa-tworzenie-aplikacji/",
       "destination": "/wiedza/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/czy-chatgpt-zrobi-aplikacje",
       "destination": "/wiedza/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/czy-chatgpt-zrobi-aplikacje/",
       "destination": "/wiedza/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/czy-taniej-jest-stworzyc-aplikacje-samemu",
       "destination": "/wiedza/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/czy-taniej-jest-stworzyc-aplikacje-samemu/",
       "destination": "/wiedza/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/jak-stworzyc-aplikacje-ktora-zarabia",
       "destination": "/wiedza/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/jak-stworzyc-aplikacje-ktora-zarabia/",
       "destination": "/wiedza/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/jakie-narzedzia-do-modernizacji-aplikacji-webowych",
       "destination": "/wiedza/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/jakie-narzedzia-do-modernizacji-aplikacji-webowych/",
       "destination": "/wiedza/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/jak-wybrac-dostawce-modernizacji-aplikacji",
       "destination": "/wiedza/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/jak-wybrac-dostawce-modernizacji-aplikacji/",
       "destination": "/wiedza/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/ile-kosztuje-stworzenie-aplikacji-dla-firmy",
       "destination": "/wiedza/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/ile-kosztuje-stworzenie-aplikacji-dla-firmy/",
       "destination": "/wiedza/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/czy-stworzenie-aplikacji-dla-firmy-jest-trudne",
       "destination": "/wiedza/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/czy-stworzenie-aplikacji-dla-firmy-jest-trudne/",
       "destination": "/wiedza/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/:slug*",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/realizacje/numerabble",
       "destination": "/przedsiewziecia/tau-technologies/#numerabble",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/realizacje/numerabble/",
       "destination": "/przedsiewziecia/tau-technologies/#numerabble",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/checklista",
       "destination": "/newsletter/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/checklista/",
       "destination": "/newsletter/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/checklista/12-pytan-przed-budowa-aplikacji.pdf",
       "destination": "/newsletter/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wiedza/masz-pomysl-na-aplikacje-od-czego-zaczac",
       "destination": "https://tautechnologies.pl/wiedza/masz-pomysl-na-aplikacje-od-czego-zaczac",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wiedza/masz-pomysl-na-aplikacje-od-czego-zaczac/",
       "destination": "https://tautechnologies.pl/wiedza/masz-pomysl-na-aplikacje-od-czego-zaczac",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wiedza/ile-kosztuje-stworzenie-aplikacji-2026",
       "destination": "https://tautechnologies.pl/wiedza/ile-kosztuje-stworzenie-aplikacji-2026",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wiedza/ile-kosztuje-stworzenie-aplikacji-2026/",
       "destination": "https://tautechnologies.pl/wiedza/ile-kosztuje-stworzenie-aplikacji-2026",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wiedza/jak-zabezpieczyc-pomysl-na-aplikacje",
       "destination": "https://tautechnologies.pl/wiedza/jak-zabezpieczyc-pomysl-na-aplikacje",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wiedza/jak-zabezpieczyc-pomysl-na-aplikacje/",
       "destination": "https://tautechnologies.pl/wiedza/jak-zabezpieczyc-pomysl-na-aplikacje",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wiedza/freelancer-software-house-czy-partner-technologiczny",
       "destination": "https://tautechnologies.pl/wiedza/freelancer-software-house-czy-partner-technologiczny",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wiedza/freelancer-software-house-czy-partner-technologiczny/",
       "destination": "https://tautechnologies.pl/wiedza/freelancer-software-house-czy-partner-technologiczny",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wiedza/jak-sprawdzic-pomysl-na-aplikacje",
       "destination": "https://tautechnologies.pl/wiedza/jak-sprawdzic-pomysl-na-aplikacje",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wiedza/jak-sprawdzic-pomysl-na-aplikacje/",
       "destination": "https://tautechnologies.pl/wiedza/jak-sprawdzic-pomysl-na-aplikacje",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wiedza/czy-mozna-stworzyc-aplikacje-za-10-20-tys-zl",
       "destination": "https://tautechnologies.pl/wiedza/czy-mozna-stworzyc-aplikacje-za-10-20-tys-zl",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wiedza/czy-mozna-stworzyc-aplikacje-za-10-20-tys-zl/",
       "destination": "https://tautechnologies.pl/wiedza/czy-mozna-stworzyc-aplikacje-za-10-20-tys-zl",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wiedza/ile-trwa-stworzenie-aplikacji",
       "destination": "https://tautechnologies.pl/wiedza/ile-trwa-stworzenie-aplikacji",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wiedza/ile-trwa-stworzenie-aplikacji/",
       "destination": "https://tautechnologies.pl/wiedza/ile-trwa-stworzenie-aplikacji",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wiedza/jak-stworzyc-aplikacje-bez-programowania",
       "destination": "https://tautechnologies.pl/wiedza/jak-stworzyc-aplikacje-bez-programowania",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wiedza/jak-stworzyc-aplikacje-bez-programowania/",
       "destination": "https://tautechnologies.pl/wiedza/jak-stworzyc-aplikacje-bez-programowania",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wiedza/prototyp-mvp-czy-gotowa-aplikacja",
       "destination": "https://tautechnologies.pl/wiedza/prototyp-mvp-czy-gotowa-aplikacja",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wiedza/prototyp-mvp-czy-gotowa-aplikacja/",
       "destination": "https://tautechnologies.pl/wiedza/prototyp-mvp-czy-gotowa-aplikacja",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wiedza/jak-przygotowac-pomysl-na-aplikacje-do-rozmowy",
       "destination": "https://tautechnologies.pl/wiedza/jak-przygotowac-pomysl-na-aplikacje-do-rozmowy",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wiedza/jak-przygotowac-pomysl-na-aplikacje-do-rozmowy/",
       "destination": "https://tautechnologies.pl/wiedza/jak-przygotowac-pomysl-na-aplikacje-do-rozmowy",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wiedza/co-po-stworzeniu-aplikacji-koszty-utrzymania",
       "destination": "https://tautechnologies.pl/wiedza/co-po-stworzeniu-aplikacji-koszty-utrzymania",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/wiedza/co-po-stworzeniu-aplikacji-koszty-utrzymania/",
       "destination": "https://tautechnologies.pl/wiedza/co-po-stworzeniu-aplikacji-koszty-utrzymania",
-      "permanent": true
+      "statusCode": 301
     }
   ],
   "headers": [

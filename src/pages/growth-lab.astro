@@ -6,7 +6,7 @@ import SimpleFaq from "@/components/simple-faq.astro"
 import LabStatusCard from "@/components/lab-status-card.astro"
 import ExperimentAreas from "@/components/experiment-areas.astro"
 import LabMethod from "@/components/lab-method.astro"
-import { experiments } from "@/data/experiments"
+import { experiments, type Experiment } from "@/data/experiments"
 import { isUpcomingDate } from "@/data/previews"
 import { formatDate } from "@/lib/format"
 import { buttonVariants } from "@/components/ui/button"
@@ -17,7 +17,7 @@ const siteURL = Astro.site ?? new URL("https://www.karolmodelski.pl")
 const pageURL = new URL("/growth-lab/", siteURL).toString()
 const siteRoot = new URL("/", siteURL).toString()
 
-const metaTitle = "Growth Lab — eksperymenty biznesowe | Karol Modelski"
+const metaTitle = "Growth Lab — eksperymenty biznesowe"
 const metaDescription =
   "Eksperymenty z marketingu, sprzedaży i automatyzacji we własnym biznesie. Poznaj hipotezy, obserwacje i wnioski."
 
@@ -94,7 +94,11 @@ const methodSteps = [
 ]
 
 const publishedExperiments = experiments
-  .filter((experiment) => experiment.publicationStatus === "Opublikowany")
+  .filter(
+    (experiment): experiment is Experiment & { href: string } =>
+      experiment.publicationStatus === "Opublikowany" &&
+      Boolean(experiment.href)
+  )
   .sort((a, b) => b.plannedAt.localeCompare(a.plannedAt))
 
 const exampleExperiment = experiments.find(
@@ -170,14 +174,12 @@ const collectionSchema = {
   isPartOf: { "@id": `${siteRoot}#website` },
   mainEntity: {
     "@type": "ItemList",
-    itemListElement: experiments.map((experiment, index) => ({
+    itemListElement: publishedExperiments.map((experiment, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: `${experiment.id} — ${experiment.title}`,
       description: experiment.summary,
-      ...(experiment.href
-        ? { url: new URL(experiment.href, siteURL).toString() }
-        : {}),
+      url: new URL(experiment.href, siteURL).toString(),
     })),
   },
 }
@@ -279,7 +281,7 @@ const breadcrumbSchema = {
     <nav
       aria-label="Spis treści Growth Lab"
       data-section-nav
-      class="sticky top-16 z-30 border-y border-line bg-paper/95 backdrop-blur"
+      class="sticky top-[4.0625rem] z-30 border-y border-line bg-paper/95 backdrop-blur"
     >
       <div class="shell">
         <ul class="flex items-center gap-x-6 overflow-x-auto text-sm text-ink-soft [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:overflow-visible">
@@ -309,23 +311,28 @@ const breadcrumbSchema = {
           </h2>
 
           <div class="space-y-4 lg:col-span-6 lg:col-start-7 lg:row-start-2">
-            <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
-              Rozwijając TAU Technologies, chcę zrozumieć własny proces
-              pozyskiwania klientów, sprzedaży i organizacji pracy. Nie chcę
+            <p class="max-w-[55ch] text-lg leading-relaxed text-pretty text-ink sm:text-xl">
+              Rozwijając TAU Technologies, chcę z czasem zbudować bardziej
+              przewidywalny sposób pozyskiwania klientów, sprzedaży i
+              organizacji pracy.
+            </p>
+            <p class="max-w-[55ch] text-lg leading-relaxed text-pretty text-ink sm:text-xl">
+              Nie wystarczy, że uda się pozyskać jeden projekt — chcę rozumieć,
+              dlaczego klienci do nas trafiają i co od nas otrzymują. Nie chcę
               automatyzować czegoś tylko dlatego, że jest to możliwe.
             </p>
-            <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
+            <p class="max-w-[55ch] text-lg leading-relaxed text-pretty text-ink sm:text-xl">
               Growth Lab pozwala mi uporządkować pytania, zaplanować sposób
               pomiaru, sprawdzić założenia i wyciągnąć wnioski. Jeśli sam
               rozważasz podobny test, możesz zobaczyć punkt wyjścia, hipotezę i
               sposób oceny — nie tylko końcowy wynik.
             </p>
-            <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
+            <p class="max-w-[55ch] text-lg leading-relaxed text-pretty text-ink sm:text-xl">
               Zależy mi, aby usprawnienia w naszym biznesie pomagały również
               klientom: upraszczały kontakt, ułatwiały zrozumienie oferty i
               ograniczały zbędne czynności.
             </p>
-            <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
+            <p class="max-w-[55ch] text-lg leading-relaxed text-pretty text-ink sm:text-xl">
               Sprawdzam, jak poprawić sposób pracy naszej organizacji,
               oddzielając jakość obsługi klienta od hipotez dotyczących wyników
               biznesowych.
@@ -454,7 +461,7 @@ const breadcrumbSchema = {
           </p>
         </div>
 
-        <p class="copy mt-6 max-w-[65ch]">
+        <p class="copy mt-6 max-w-[55ch]">
           Nowe karty eksperymentów planuję publikować co cztery tygodnie, w
           poniedziałki. Późniejsze obserwacje będę dopisywać do poszczególnych
           eksperymentów, gdy pojawią się dane.

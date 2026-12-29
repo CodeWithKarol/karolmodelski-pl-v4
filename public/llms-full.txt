@@ -4,7 +4,7 @@
 
 ## Kim jestem
 
-Karol Modelski — przedsiębiorca technologiczny. Buduję firmę technologiczną i dzielę się tym, czego uczę się po drodze. Wspólnie z zespołem rozwijam TAU Technologies, pomagając przedsiębiorcom tworzyć aplikacje i usprawniać pracę ich firm. Pokazuję, jak budujemy tę firmę, jakie decyzje podejmuję i czego uczę się o biznesie, produktach i współpracy z klientami.
+Karol Modelski — przedsiębiorca technologiczny. Buduję firmę technologiczną. Dzielę się tym, czego uczę się po drodze. Wspólnie z zespołem rozwijam TAU Technologies, pomagając przedsiębiorcom tworzyć aplikacje i usprawniać pracę ich firm. Pokazuję tę drogę od środka: klientów, produkty, decyzje i eksperymenty.
 
 - Strona: https://www.karolmodelski.pl
 - TAU Technologies (witryna firmowa): https://tautechnologies.pl/
@@ -24,7 +24,9 @@ Karol Modelski · Przedsiębiorca technologiczny
 
 Wspólnie z zespołem rozwijam TAU Technologies, pomagając przedsiębiorcom tworzyć aplikacje i usprawniać pracę ich firm.
 
-Pokazuję, jak budujemy tę firmę, jakie decyzje podejmuję i czego uczę się o biznesie, produktach i współpracy z klientami. Jeśli sam rozwijasz firmę lub myślisz o własnym produkcie cyfrowym, możesz porównać te doświadczenia ze swoimi.
+Chcę mieć większy wpływ na to, jak będzie wyglądała moja przyszłość. Dlatego uczę się budować biznes, łączyć kompetencje i zamieniać pomysły w rzeczy, z których ktoś naprawdę korzysta.
+
+Pokazuję tę drogę od środka: klientów, produkty, decyzje i eksperymenty. Jeśli sam rozwijasz coś własnego albo dopiero zastanawiasz się, od czego zacząć, zapraszam do śledzenia tej historii.
 
 **Wezwania do działania:** Dołącz do Dziennika Foundera → https://www.karolmodelski.pl/newsletter/ · Poznaj TAU Technologies → https://www.karolmodelski.pl/przedsiewziecia/tau-technologies/
 
@@ -59,9 +61,13 @@ Ja zajmuję się ofertą, relacjami z klientami i organizacją współpracy. W z
 
 ### Od pisania kodu do budowania biznesu.
 
-Przez lata rozwijałem się jako programista. W pewnym momencie zauważyłem, że kolejne projekty zaczynają wyglądać podobnie, a niektóre zadania wykonuję niemal z zamkniętymi oczami. Zamiast kolejnej technologii zacząłem szukać odpowiedzi na inne pytanie: jak zbudować coś, co nie będzie opierało się wyłącznie na moim czasie pracy?
+Przez lata rozwijałem się jako programista. Z czasem coraz więcej zadań wykonywałem z przyzwyczajenia. Zacząłem też dostrzegać, że niezależnie od tego, jak dobrym specjalistą się stanę, mój czas zawsze będzie miał swoje granice.
 
-To pytanie zaprowadziło mnie do książek o biznesie, marketingu i sprzedaży, a później do budowania TAU Technologies. Korzystam z tego, czego nauczyło mnie programowanie, a jednocześnie poznaję zupełnie inne wyzwania: pozyskiwanie klientów, projektowanie oferty i organizację pracy zespołu.
+Zainteresowałem się tym, jak powstają firmy. Jak zdobyć pierwszego klienta? Jak stworzyć produkt, którego ludzie potrzebują? Jak zbudować zespół, w którym nie wszystko zależy od jednej osoby? Dzisiaj próbuję odpowiadać na te pytania, rozwijając TAU Technologies.
+
+**Nie znam przyszłości. Mogę jednak budować własne możliwości.**
+
+Chcę tworzyć firmy i produkty z ludźmi, których kompetencje uzupełniają moje. Nie zależy mi na budowaniu dużej organizacji za wszelką cenę. Chcę, żeby to, co robimy, dawało nam więcej możliwości rozwoju i przestrzeni na życie poza pracą.
 
 **Wezwanie do działania:** Poznaj moją historię → https://www.karolmodelski.pl/o-mnie/
 
@@ -71,7 +77,7 @@ To pytanie zaprowadziło mnie do książek o biznesie, marketingu i sprzedaży, 
 
 ### Historie biznesowe, których zakończenia jeszcze nie znam.
 
-Większość historii o budowaniu firm poznajemy po fakcie. Ja chcę opowiadać o decyzjach w chwili, gdy ich wynik jest jeszcze nieznany.
+Większość historii o budowaniu firm poznajemy po fakcie. Mnie interesuje właśnie ten moment, kiedy pomysł dopiero staje się przedsięwzięciem, a decyzje trzeba podejmować bez pewności, że okażą się słuszne.
 
 W Dzienniku Foundera dzielę się tym, co dzieje się w TAU, jakie pytania stawiam sobie jako przedsiębiorca i co odkrywam podczas własnych eksperymentów. Jeśli rozwijasz własną firmę lub myślisz o stworzeniu produktu, możesz porównać moje decyzje ze swoimi, poznać pytania, które warto rozważyć, i zobaczyć, jak sprawdzam pomysły w praktyce.
 
@@ -91,7 +97,7 @@ Sprawdzam, jak pozyskiwać klientów, tworzyć oferty i usprawniać sprzedaż. Z
 
 ### Własne produkty
 
-Szukam problemów, które warto rozwiązać za pomocą technologii. Analizuję pomysły i sprawdzam ich założenia, zanim zdecyduję się na budowę produktu.
+Chciałbym w przyszłości tworzyć także własne produkty cyfrowe. Na razie szukam problemów, które warto rozwiązać, i sprawdzam założenia, zanim zdecyduję się na budowę.
 
 **Wezwanie do działania:** Zobacz moje przedsięwzięcia → https://www.karolmodelski.pl/przedsiewziecia/
 
@@ -148,7 +154,7 @@ Czytam o produktach cyfrowych, marketingu, sprzedaży i budowaniu biznesu. W art
 
 ### Porozmawiajmy o tym, co budujesz.
 
-Jeśli rozwijasz własne przedsięwzięcie i chcesz wymienić się doświadczeniami lub porozmawiać o współpracy, napisz do mnie.
+Jeśli też próbujesz budować coś własnego — firmę, produkt albo nową inicjatywę — chętnie Cię poznam. Interesuje mnie, co moglibyśmy zrobić razem, jeśli nasze kompetencje i pomysły się uzupełniają.
 
 **Wezwanie do działania:** Napisz do mnie → https://www.karolmodelski.pl/kontakt/
 

@@ -33,7 +33,7 @@ const { items, variant, label = "Spis treści" } = Astro.props
             <a
               href={`#${item.slug}`}
               class:list={[
-                "-ml-px flex min-h-11 items-center gap-3 border-l-2 border-transparent py-1.5 pr-2 text-[13px] leading-snug text-ink-soft transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-[current=location]:border-signal aria-[current=location]:text-ink",
+                "-ml-px flex min-h-11 items-center gap-3 border-l-2 border-transparent py-1.5 pr-2 text-sm leading-snug text-ink-soft transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-[current=location]:border-signal aria-[current=location]:text-ink",
                 item.level === 3 ? "pl-8" : "pl-4",
               ]}
             >
@@ -48,7 +48,7 @@ const { items, variant, label = "Spis treści" } = Astro.props
     </div>
   </nav>
 ) : (
-  <details class="group sticky top-16 z-30 mb-8 border-y border-line bg-paper xl:hidden">
+  <details class="group sticky top-[4.0625rem] z-30 mb-8 border-y border-line bg-paper xl:hidden">
     <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-1 [&::-webkit-details-marker]:hidden">
       <span class="font-mono text-[13px] tracking-[0.16em] text-ink-soft uppercase">
         {label}
@@ -70,7 +70,7 @@ const { items, variant, label = "Spis treści" } = Astro.props
             <a
               href={`#${item.slug}`}
               class:list={[
-                "flex min-h-11 items-center gap-3 py-1 text-[13px] leading-snug text-ink-soft transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-[current=location]:text-ink",
+                "flex min-h-11 items-center gap-3 py-1 text-sm leading-snug text-ink-soft transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal aria-[current=location]:text-ink",
                 item.level === 3 && "pl-5",
               ]}
             >

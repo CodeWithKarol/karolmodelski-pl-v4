@@ -31,7 +31,7 @@ export const experiments: Experiment[] = [
     plannedAt: "2026-12-21",
     area: "Marketing i sprzedaż",
     summary:
-      "Pozyskałem płacącego klienta z Meta Ads. Teraz sprawdzam, czy potrafię powtórzyć ten rezultat i zmierzyć koszt całego procesu.",
+      "Czy kampanie, oferta, kwalifikacja i rozmowy mogą tworzyć powtarzalny proces pozyskiwania klientów? Zobacz punkt wyjścia i pierwsze obserwacje.",
     question:
       "Czy Meta Ads w połączeniu z ofertą TAU Technologies i procesem sprzedażowym mogą stać się powtarzalnym źródłem płacących klientów?",
     measures:
@@ -46,7 +46,7 @@ export const experiments: Experiment[] = [
     plannedAt: "2027-01-18",
     area: "Marketing",
     summary:
-      "Dwa sposoby przedstawienia TAU: konkretny rezultat i partnerska współpraca. Chcę sprawdzić, który trafniej komunikuje wartość dla potencjalnego klienta. Test jeszcze nieuruchomiony.",
+      "Chcę sprawdzić, który sposób przedstawienia TAU trafniej komunikuje wartość dla potencjalnego klienta.",
     question:
       "Który sposób przedstawienia TAU przyciąga więcej kwalifikowanych zgłoszeń?",
     measures: "kwalifikowane leady / sesje. Test nieuruchomiony.",

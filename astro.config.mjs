@@ -43,6 +43,24 @@ function getContentLastModified() {
 
 const contentLastModified = getContentLastModified()
 
+/** Szkice artykułów (pusty body → noindex) nie mogą trafiać do sitemap. */
+function getDraftRoutes() {
+  const dir = "src/content/wiedza"
+  const routes = new Set()
+  if (!fs.existsSync(dir)) return routes
+  for (const file of fs.readdirSync(dir)) {
+    if (!file.endsWith(".md")) continue
+    const source = fs.readFileSync(path.join(dir, file), "utf8")
+    const body = source.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "")
+    if (!body.trim()) {
+      routes.add(`/wiedza/${file.replace(/\.md$/, "")}/`)
+    }
+  }
+  return routes
+}
+
+const draftRoutes = getDraftRoutes()
+
 // https://astro.build/config
 export default defineConfig({
   site: "https://www.karolmodelski.pl",
@@ -75,12 +93,16 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      filter: (page) =>
-        !page.includes("/rozmowa/potwierdzenie") && !page.includes("/lab/"),
-      serialize(item) {
-        const lastmod = contentLastModified.get(
-          new URL(item.url).pathname
+      filter: (page) => {
+        const pathname = new URL(page).pathname
+        return (
+          !page.includes("/rozmowa/potwierdzenie") &&
+          !page.includes("/lab/") &&
+          !draftRoutes.has(pathname)
         )
+      },
+      serialize(item) {
+        const lastmod = contentLastModified.get(new URL(item.url).pathname)
         if (lastmod) item.lastmod = lastmod
         else delete item.lastmod
         return item

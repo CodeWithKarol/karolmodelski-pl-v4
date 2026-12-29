@@ -6,6 +6,13 @@ teaser: "Przez lata rozwijałem przede wszystkim kompetencje techniczne. Budowan
 cardDescription: "Dlaczego doświadczenie techniczne to dobry fundament, ale nie wystarcza do budowania biznesu? Opisuję własną mapę kompetencji, powody, dla których zacząłem rozwijać umiejętności marketingowe i sprzedażowe, oraz przykład ich wykorzystania w TAU."
 lead: "Przez lata rozwijałem przede wszystkim kompetencje techniczne. Budowanie biznesu pokazało mi, że potrzebuję innych umiejętności – i że liczy się sposób, w jaki je łączę."
 category: "skill-stacking"
+keywords:
+  - "Skill Stacking"
+  - "rozwój kompetencji"
+  - "programowanie"
+  - "marketing"
+  - "sprzedaż"
+  - "TAU Technologies"
 order: 1
 publishedAt: 2026-12-18
 keyTakeaways:

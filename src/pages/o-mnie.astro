@@ -59,20 +59,34 @@ const skills = [
 
 const beliefs = [
   {
-    title: "Praktyka przed deklaracjami.",
-    description: "Pomysły weryfikuję w działaniu.",
+    title: "Sprawczość.",
+    description:
+      "Nie na wszystko mam wpływ. Mogę jednak decydować, czego się uczę, z kim współpracuję i jakiego działania próbuję.",
+  },
+  {
+    title: "Działanie przed deklaracjami.",
+    description:
+      "Wolę sprawdzić mały pomysł, zdobyć doświadczenie i dopiero wtedy zdecydować, co dalej.",
+  },
+  {
+    title: "Uzupełniające się kompetencje.",
+    description:
+      "Nie muszę znać się na wszystkim. Chcę pracować z ludźmi, którym ufam i z którymi możemy brać odpowiedzialność za to, co razem tworzymy.",
   },
   {
     title: "Wartość przed liczbą funkcji.",
-    description: "Zaczynam od problemu i potrzeb odbiorcy.",
+    description:
+      "Zaczynam od problemu i potrzeb odbiorcy. Czasem najlepszym rozwiązaniem jest prostszy proces, nie nowa aplikacja.",
   },
   {
-    title: "Prostota przed komplikowaniem.",
-    description: "Zanim zacznę automatyzować proces, chcę go zrozumieć.",
+    title: "Uczciwość wobec danych i ludzi.",
+    description:
+      "Oddzielam obserwacje od potwierdzonych wyników. Jasno komunikuję zobowiązania i ograniczenia.",
   },
   {
-    title: "Uczciwość wobec danych.",
-    description: "Oddzielam obserwacje od potwierdzonych wyników.",
+    title: "Życie poza pracą.",
+    description:
+      "Nie chcę budować firmy tylko po to, żeby stworzyć sobie drugi etat. Zależy mi na rozwoju, który daje nam więcej swobody, a nie odbiera całe życie.",
   },
 ]
 
@@ -160,9 +174,14 @@ const profilePageSchema = {
 
             <p class="lede about-rise mt-7 max-w-[48ch]" style="--d:140ms">
               Cześć, jestem Karol Modelski. Przez lata zajmowałem się tworzeniem
-              oprogramowania. Dziś wspólnie z zespołem rozwijam TAU Technologies
-              i uczę się, jak budować firmę, która nie opiera się wyłącznie na
-              moim czasie pracy.
+              oprogramowania. Dziś wspólnie z zespołem rozwijam TAU
+              Technologies.
+            </p>
+            <p class="copy about-rise mt-4 max-w-[48ch]" style="--d:170ms">
+              Chcę mieć większy wpływ na swoją przyszłość, a jednocześnie
+              tworzyć coś, co nie opiera się wyłącznie na moim czasie pracy. To
+              historia o tym, jak od programowania dochodzę do budowania
+              biznesu.
             </p>
 
             <div
@@ -210,7 +229,7 @@ const profilePageSchema = {
     <nav
       aria-label="Spis treści"
       data-section-nav
-      class="sticky top-16 z-30 border-y border-line bg-paper/95 backdrop-blur"
+      class="sticky top-[4.0625rem] z-30 border-y border-line bg-paper/95 backdrop-blur"
     >
       <div class="shell">
         <ul class="flex items-center gap-x-6 overflow-x-auto text-sm text-ink-soft [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:overflow-visible">
@@ -353,7 +372,11 @@ const profilePageSchema = {
                   aria-hidden="true"
                 ></span>
                 <p class="copy">
-                  Chciałem wykorzystać doświadczenie w inny sposób.
+                  Chciałem wykorzystać doświadczenie w inny sposób. Nie wiem,
+                  jak za kilka lat będzie wyglądał rynek technologiczny. Zamiast
+                  próbować to przewidzieć, wolę rozwijać swoje możliwości:
+                  korzystać z tego, co już potrafię, i uczyć się rzeczy, których
+                  dotąd nie robiłem.
                 </p>
               </li>
               <li class="relative">
@@ -434,8 +457,18 @@ const profilePageSchema = {
           </div>
 
           <div class="lg:col-span-6 lg:col-start-7">
-            <p class="text-lg leading-relaxed text-pretty text-ink sm:text-xl">
-              Dzisiaj wspólnie z zespołem rozwijam TAU Technologies. Pomagamy
+            <p class="copy">
+              Początkowo próbowałem pozyskiwać i realizować własne projekty sam.
+            </p>
+            <p class="copy">
+              Kiedy rozmowy zaczęły schodzić na aplikacje mobilne, zdałem sobie
+              sprawę, że mam w tej dziedzinie za mało doświadczenia, żeby
+              samodzielnie zajmować się wszystkim. Zwróciłem się więc do osób, z
+              którymi wcześniej pracowałem i które miały doświadczenie z
+              własnymi aplikacjami.
+            </p>
+            <p class="copy mt-4">
+              Z tej współpracy rozwija się TAU Technologies. Pomagamy
               przedsiębiorcom tworzyć produkty cyfrowe i rozwiązywać problemy
               biznesowe za pomocą systemów oraz automatyzacji.
             </p>
@@ -457,8 +490,9 @@ const profilePageSchema = {
                   aria-hidden="true"
                 ></span>
                 <p class="copy">
-                  Chciałbym zbudować firmę, która nie zależy ode mnie przy
-                  każdej decyzji i potrafi dobrze obsłużyć kolejnego klienta.
+                  Chciałbym zbudować firmę, która potrafi przewidywalnie
+                  pozyskiwać klientów, dobrze realizować projekty i nie wymaga
+                  mojej obecności przy każdej decyzji.
                 </p>
               </li>
               <li class="flex gap-3">
@@ -568,6 +602,22 @@ const profilePageSchema = {
           </p>
         </div>
 
+        <div class="mt-10 max-w-3xl border-l-2 border-signal pl-6">
+          <p class="font-heading text-[clamp(1.4rem,1.15rem+1vw,2rem)] leading-snug font-semibold text-balance text-ink">
+            Nie znam przyszłości. Mogę jednak budować własne możliwości.
+          </p>
+          <p class="copy mt-4">
+            Chcę budować firmy i produkty, które rozwiązują rzeczywiste problemy
+            ludzi.
+          </p>
+          <p class="copy mt-3">
+            Dzisiaj skupiam się na TAU — na pozyskiwaniu klientów, rozwijaniu
+            współpracy i tworzeniu solidnych podstaw. W przyszłości chciałbym
+            tworzyć także własne produkty i kolejne przedsięwzięcia, gdy będzie
+            ku temu dobry powód i odpowiedni ludzie.
+          </p>
+        </div>
+
         <ol class="mt-12 grid grid-cols-1 gap-x-14 border-t border-line md:grid-cols-2">
           {beliefs.map(({ title, description }, index) => (
             <li class="border-b border-line py-8">
@@ -642,6 +692,21 @@ const profilePageSchema = {
               interesuje Cię, co wydarzy się dalej, dołącz do Dziennika
               Foundera.
             </p>
+            <p class="copy mt-4">
+              Jeżeli też budujesz coś własnego albo masz pomysł, który chciałbyś
+              rozwijać z innymi ludźmi, chętnie Cię poznam. Być może kiedyś uda
+              nam się stworzyć coś razem.
+            </p>
+            <a
+              href="/kontakt/"
+              class="group mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper"
+            >
+              <span class="u-sweep">Porozmawiajmy</span>
+              <ArrowRight
+                className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </a>
           </div>
 
           <div class="lg:col-span-4 lg:col-start-9">

@@ -23,7 +23,7 @@ const siteRoot = new URL("/", siteURL).toString()
 
 const metaTitle = "Kontakt — Karol Modelski | projekty i współpraca"
 const metaDescription =
-  "Napisz do mnie w sprawie współpracy, wymiany doświadczeń lub projektu technologicznego."
+  "Napisz do mnie w sprawie współpracy, wymiany doświadczeń lub projektu technologicznego. Kontakt osobisty przez e-mail, telefon lub WhatsApp."
 
 /** Kanały kontaktu — rzeczywiste dane, bez fikcyjnych skrzynek/numerów. */
 const channels = [
@@ -125,9 +125,10 @@ const breadcrumbSchema = {
               Porozmawiajmy.
             </h1>
             <p class="lede k-rise mt-7 max-w-[46ch]" style="--d:140ms">
-              Rozwijasz własną firmę, pracujesz nad produktem albo masz podobne
-              doświadczenia? Chętnie o nich usłyszę. Jeśli potrzebujesz partnera
-              technologicznego, poniżej znajdziesz też kontakt do TAU.
+              Rozwijasz własną firmę, pracujesz nad produktem albo masz pomysł,
+              który chciałbyś rozwijać z innymi ludźmi? Chętnie Cię poznam.
+              Jeśli szukasz partnera do realizacji technologicznej, poniżej
+              znajdziesz też kontakt do TAU.
             </p>
 
             <div
@@ -147,19 +148,19 @@ const breadcrumbSchema = {
             </div>
 
             <p
-              class="k-rise mt-7 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-line pt-5 font-mono text-[13px] tracking-[0.06em] text-ink-soft"
+              class="k-rise mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line pt-5 font-mono text-sm tracking-[0.06em] text-ink-soft"
               style="--d:260ms"
             >
               <span class="tag-mono">Bezpośrednio</span>
               <a
-                class="u-sweep text-ink transition-colors hover:text-signal-ink"
+                class="u-sweep inline-flex min-h-11 items-center text-ink transition-colors hover:text-signal-ink"
                 href="mailto:kontakt@karolmodelski.pl"
               >
                 kontakt@karolmodelski.pl
               </a>
               <span aria-hidden="true">·</span>
               <a
-                class="u-sweep text-ink transition-colors hover:text-signal-ink"
+                class="u-sweep inline-flex min-h-11 items-center text-ink transition-colors hover:text-signal-ink"
                 href="https://wa.me/48664598563"
                 rel="noopener"
                 target="_blank"
@@ -191,11 +192,32 @@ const breadcrumbSchema = {
           <h2 class="display-2 lg:col-span-5 lg:row-start-2">
             Wymiana doświadczeń i wspólne inicjatywy
           </h2>
-          <p class="copy lg:col-span-6 lg:col-start-7 lg:row-start-2">
-            Jeśli chcesz podzielić się doświadczeniami, porozmawiać o
-            przedsiębiorczości lub widzisz przestrzeń do wspólnych działań,
-            napisz do mnie.
-          </p>
+          <div class="space-y-4 lg:col-span-6 lg:col-start-7 lg:row-start-2">
+            <p class="copy">
+              Ciekawi mnie, co można stworzyć, gdy spotykają się ludzie z
+              różnymi kompetencjami.
+            </p>
+            <p class="copy">
+              Jeśli rozwijasz własną inicjatywę, masz doświadczenie, które może
+              uzupełniać moje, albo widzisz przestrzeń do wspólnego projektu —
+              napisz, czym się zajmujesz i co chodzi Ci po głowie.
+            </p>
+            <p class="copy">
+              Nie zawsze będziemy mogli od razu coś razem zrobić. Czasem dobra
+              rozmowa jest początkiem współpracy, która nabiera sensu dopiero
+              później.
+            </p>
+            <a
+              href="#napisz"
+              class="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
+            >
+              <span class="u-sweep">Napisz do mnie</span>
+              <ArrowRight
+                className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -266,7 +288,7 @@ const breadcrumbSchema = {
               jest w przygotowaniu — najszybciej napiszesz bezpośrednio.
             </p>
 
-            <p class="mt-4 max-w-xl text-xs leading-relaxed text-pretty text-ink-soft">
+            <p class="mt-4 max-w-xl text-sm leading-relaxed text-pretty text-ink-soft">
               Dane wykorzystam w celu obsługi Twojej wiadomości. Szczegóły
               znajdziesz w{" "}
               <a

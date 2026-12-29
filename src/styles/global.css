@@ -176,6 +176,15 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+  a,
+  button,
+  summary,
+  input,
+  select,
+  textarea,
+  [role="button"] {
+    touch-action: manipulation;
+  }
   html {
     @apply font-sans antialiased;
   }
@@ -241,6 +250,10 @@ main section li:has(a:focus-visible) {
 }
 
 /* Lokalna nawigacja sekcji — aktywny link podczas scrolla */
+[data-section-nav] a {
+  min-width: 2.75rem;
+  justify-content: center;
+}
 [data-section-nav] a.is-active {
   color: var(--ink);
 }
@@ -334,7 +347,7 @@ a:focus-visible .u-sweep::after,
     text-wrap: pretty;
   }
   .copy {
-    max-width: 65ch;
+    max-width: 55ch;
     font-size: 1.0625rem;
     line-height: 1.65;
     color: var(--ink-body);
@@ -1369,6 +1382,7 @@ footer a:focus-visible {
      `fixed`, bo backdrop-filter nagłówka tworzy containing block. */
   height: calc(100vh - 4rem);
   height: calc(100dvh - 4rem);
+  overscroll-behavior: contain;
 }
 
 #mobile-menu .menu-icon-close {

@@ -91,10 +91,9 @@ const articleSchema = {
   inLanguage: "pl-PL",
   isAccessibleForFree: true,
   datePublished: entry.data.publishedAt?.toISOString(),
-  dateModified: (
-    entry.data.updatedAt ?? entry.data.publishedAt
-  )?.toISOString(),
+  dateModified: (entry.data.updatedAt ?? entry.data.publishedAt)?.toISOString(),
   articleSection: categoryLabel,
+  ...(entry.data.keywords.length ? { keywords: entry.data.keywords } : {}),
   wordCount: wordCount || undefined,
   timeRequired: readingTime ? `PT${readingTime}M` : undefined,
   author: {
@@ -104,6 +103,16 @@ const articleSchema = {
     url: siteRoot,
   },
   publisher: { "@id": `${siteRoot}#organization` },
+  isPartOf: { "@id": `${siteRoot}#website` },
+  about: [
+    { "@type": "Thing", name: categoryLabel },
+    { "@id": `${siteRoot}#person` },
+    {
+      "@type": "Organization",
+      name: "TAU Technologies",
+      url: "https://tautechnologies.pl/",
+    },
+  ],
   mainEntityOfPage: { "@type": "WebPage", "@id": `${pageURL}#webpage` },
   image: {
     "@type": "ImageObject",
@@ -166,9 +175,9 @@ const jsonLd = [articleSchema, ...faqSchema, breadcrumbSchema]
   description={entry.data.description}
   ogType="article"
   articlePublishedTime={entry.data.publishedAt?.toISOString()}
-  articleModifiedTime={
-    (entry.data.updatedAt ?? entry.data.publishedAt)?.toISOString()
-  }
+  articleModifiedTime={(
+    entry.data.updatedAt ?? entry.data.publishedAt
+  )?.toISOString()}
   dateModified={(entry.data.updatedAt ?? entry.data.publishedAt)?.toISOString()}
   articleSection={categoryLabel}
   noindex={isDraft}
