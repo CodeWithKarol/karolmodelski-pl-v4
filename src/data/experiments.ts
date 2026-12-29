@@ -40,16 +40,18 @@ export const experiments: Experiment[] = [
   },
   {
     id: "#002",
-    title: "Landing page TAU: rezultat vs partnerstwo",
-    status: "Planowany",
-    publicationStatus: "Planowana publikacja",
+    title: "Customer First: od formularza do SMS-a",
+    status: "Zakończony",
+    publicationStatus: "Opublikowany",
     plannedAt: "2027-01-18",
-    area: "Marketing",
+    area: "Sprzedaż i automatyzacja",
     summary:
-      "Chcę sprawdzić, który sposób przedstawienia TAU trafniej komunikuje wartość dla potencjalnego klienta.",
+      "Potencjalny klient poprosił o telefon zamiast rezerwacji terminu. Sprawdziłem, czy mogę uprościć pierwszy kontakt: od automatycznego e-maila do potwierdzenia SMS.",
     question:
-      "Który sposób przedstawienia TAU przyciąga więcej kwalifikowanych zgłoszeń?",
-    measures: "kwalifikowane leady / sesje. Test nieuruchomiony.",
+      "Czy potrafię automatycznie potwierdzić przyjęcie zgłoszenia z Meta Ads, korzystając z istniejących narzędzi, bez ręcznego sprawdzania arkusza i bez dublowania wiadomości?",
+    measures:
+      "uruchomienie webhooka, poprawny odbiór wiadomości testowej, blokada powtórki, poprawność polskich znaków; bez oceny konwersji.",
+    href: "/growth-lab/002-customer-first-automatyzacja-kontaktu/",
   },
   {
     id: "#003",
