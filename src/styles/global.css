@@ -193,6 +193,7 @@
     color: var(--ink);
   }
   a:focus-visible,
+  button:focus-visible,
   summary:focus-visible,
   [tabindex]:focus-visible {
     outline: 2px solid var(--signal);
@@ -1383,6 +1384,10 @@ footer a:focus-visible {
   height: calc(100vh - 4rem);
   height: calc(100dvh - 4rem);
   overscroll-behavior: contain;
+}
+
+#mobile-menu:not([open]) .menu-panel {
+  display: none;
 }
 
 #mobile-menu .menu-icon-close {

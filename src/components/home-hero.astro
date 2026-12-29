@@ -4,18 +4,6 @@ import { ArrowRight, ArrowDown } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import portrait from "@/assets/images/karol-modelski-portrait.webp"
-
-/** Spis treści strony głównej — edytorskie folio i kotwice nawigacji. */
-const index = [
-  { n: "01", label: "Co buduję", href: "#co-buduje" },
-  { n: "02", label: "O mnie", href: "#o-mnie" },
-  { n: "03", label: "Dziennik", href: "#newsletter" },
-  { n: "04", label: "Co jeszcze", href: "#co-jeszcze-rozwijam" },
-  { n: "05", label: "Tematy", href: "#tematy" },
-  { n: "06", label: "Zapowiedzi", href: "#zapowiedzi" },
-  { n: "07", label: "Wiedza", href: "#wiedza" },
-  { n: "08", label: "Kontakt", href: "#kontakt" },
-]
 ---
 
 <section class="hero" data-hero>
@@ -24,7 +12,7 @@ const index = [
       src={portrait}
       alt="Karol Modelski"
       widths={[480, 720, 1086]}
-      sizes="(min-width: 960px) 54vw, 100vw"
+      sizes="(min-width: 960px) 52vw, 100vw"
       quality={86}
       loading="eager"
       fetchpriority="high"
@@ -41,10 +29,11 @@ const index = [
 
   <div class="shell hero__inner">
     <p class="eyebrow hero__eyebrow hero__rise" style="--d:0ms">
-      Karol Modelski · Przedsiębiorca technologiczny
+      <span class="hero__eyebrow-name">Karol Modelski · </span>Przedsiębiorca
+      technologiczny
     </p>
 
-    <h1 class="hero__title hero__rise" style="--d:70ms">
+    <h1 class="hero__title hero__rise" style="--d:40ms">
       <span class="hero__title-big">Buduję firmę</span>{" "}
       <span class="hero__title-big">
         technologiczną<span class="hero__title-dot">.</span>
@@ -52,24 +41,14 @@ const index = [
       <span class="hero__deck">Dzielę się tym, czego uczę się po drodze.</span>
     </h1>
 
-    <div class="hero__copy hero__rise" style="--d:140ms">
+    <div class="hero__copy hero__rise" style="--d:80ms">
       <p class="copy">
         Wspólnie z zespołem rozwijam TAU Technologies, pomagając przedsiębiorcom
         tworzyć aplikacje i usprawniać pracę ich firm.
       </p>
-      <p class="copy mt-3">
-        Chcę mieć większy wpływ na to, jak będzie wyglądała moja przyszłość.
-        Dlatego uczę się budować biznes, łączyć kompetencje i zamieniać pomysły
-        w rzeczy, z których ktoś naprawdę korzysta.
-      </p>
-      <p class="copy mt-3">
-        Pokazuję tę drogę od środka: klientów, produkty, decyzje i eksperymenty.
-        Jeśli sam rozwijasz coś własnego albo dopiero zastanawiasz się, od czego
-        zacząć, zapraszam do śledzenia tej historii.
-      </p>
     </div>
 
-    <div class="hero__actions hero__rise" style="--d:190ms">
+    <div class="hero__actions hero__rise" style="--d:120ms">
       <a
         href="/newsletter/"
         class={cn(
@@ -91,28 +70,6 @@ const index = [
       </a>
     </div>
 
-    <nav
-      class="hero__index hero__rise"
-      style="--d:240ms"
-      aria-label="Spis treści strony"
-    >
-      <span class="hero__index-label" aria-hidden="true">
-        Spis treści
-      </span>
-      <ol>
-        {index.map(({ n, label, href }) => (
-          <li>
-            <a href={href} class="hero__index-link">
-              <span class="hero__index-n" aria-hidden="true">
-                {n}
-              </span>
-              <span class="u-sweep">{label}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
-
     <a href="#co-buduje" class="hero__scroll" aria-label="Przewiń do treści">
       <span>Przewiń</span>
       <ArrowDown className="size-4" aria-hidden="true" />
@@ -129,10 +86,15 @@ const index = [
     media &&
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches
   ) {
+    const desktopQuery = window.matchMedia("(min-width: 60rem)")
     let frame = 0
 
     const update = () => {
       frame = 0
+      if (!desktopQuery.matches) {
+        media.style.removeProperty("--hero-parallax")
+        return
+      }
       const rect = hero.getBoundingClientRect()
       if (rect.bottom < 0 || rect.top > window.innerHeight) return
       const progress = Math.min(
@@ -161,13 +123,13 @@ const index = [
      osobna warstwa po prawej i drugi plan tekstowy w kroju edytorskim. */
   .hero {
     position: relative;
-    overflow: hidden;
     background: var(--paper);
   }
 
   .hero__media {
     position: relative;
     height: min(40vh, 23rem);
+    height: min(40svh, 23rem);
     overflow: hidden;
   }
 
@@ -189,9 +151,9 @@ const index = [
     inset: 0;
     background: linear-gradient(
       180deg,
-      transparent 48%,
-      color-mix(in oklch, var(--paper) 78%, transparent) 82%,
-      var(--paper) 100%
+      transparent 44%,
+      color-mix(in oklch, var(--paper) 82%, transparent) 76%,
+      var(--paper) 96%
     );
   }
 
@@ -202,6 +164,12 @@ const index = [
     padding-bottom: 3rem;
   }
 
+  .hero__eyebrow {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+    overflow-wrap: anywhere;
+  }
+
   .hero__title {
     margin-top: 1.35rem;
     color: var(--ink);
@@ -210,11 +178,12 @@ const index = [
   .hero__title-big {
     display: block;
     font-family: var(--font-heading);
-    font-size: clamp(2.3rem, 10.3vw, 2.75rem);
+    font-size: min(10.3vw, 2.75rem);
     line-height: 0.9;
     font-weight: 600;
     letter-spacing: -0.055em;
-    white-space: nowrap;
+    text-wrap: balance;
+    overflow-wrap: break-word;
   }
 
   .hero__title-dot {
@@ -271,25 +240,33 @@ const index = [
       font-size: 1rem;
       line-height: 1.55;
     }
-    .hero__index {
-      order: 5;
-    }
     .hero__scroll {
-      order: 6;
+      order: 5;
       align-self: flex-start;
       margin-top: 0.75rem;
     }
   }
 
   @media (max-width: 359px) {
+    .hero__eyebrow {
+      gap: 0.5rem;
+      letter-spacing: 0.14em;
+    }
+    .hero__eyebrow-name {
+      display: none;
+    }
     .hero__title-big {
-      font-size: clamp(2rem, 10.6vw, 2.3rem);
+      font-size: min(10.6vw, 2.3rem);
+    }
+    .hero__actions a {
+      padding-inline: 0.75rem;
+      font-size: 0.9375rem;
     }
   }
 
   /* Wejście hero: krótkie, transform+opacity, szanuje reduced-motion. */
   .hero__rise {
-    animation: hero-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: hero-rise 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     animation-delay: var(--d, 0ms);
   }
   @keyframes hero-rise {
@@ -301,54 +278,6 @@ const index = [
       opacity: 1;
       transform: none;
     }
-  }
-
-  /* Spis treści — na mobile zawijana lista kotwic pod opisem hero,
-     na desktopie folio na dole hero. */
-  .hero__index {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.35rem;
-    max-width: 36rem;
-    margin-top: 1.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--line);
-  }
-  .hero__index-label {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    white-space: nowrap;
-  }
-  .hero__index ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.1rem 0.9rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .hero__index-link {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.4rem;
-    min-height: 2.75rem;
-    font-size: 0.8125rem;
-    color: var(--ink-soft);
-    transition: color 0.2s ease;
-  }
-  .hero__index-link:hover,
-  .hero__index-link:focus-visible {
-    color: var(--ink);
-  }
-  .hero__index-n {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    color: var(--signal-ink);
   }
 
   .hero__scroll {
@@ -391,8 +320,9 @@ const index = [
   @media (min-width: 60rem) {
     .hero {
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       min-height: min(94vh, 60rem);
+      min-height: min(calc(100svh - 4.0625rem), 60rem);
     }
 
     .hero__media {
@@ -404,7 +334,6 @@ const index = [
 
     .hero__img {
       object-position: 58% 16%;
-      will-change: transform;
     }
 
     .hero__fade {
@@ -427,7 +356,7 @@ const index = [
     }
 
     .hero__title-big {
-      font-size: clamp(4.4rem, 7.3vw, 7rem);
+      font-size: min(7.3vw, 7rem);
       line-height: 0.86;
       letter-spacing: -0.06em;
     }
@@ -450,17 +379,32 @@ const index = [
     .hero__scroll {
       display: none;
     }
+  }
 
-    .hero__index {
-      gap: 0.5rem;
-      margin-top: 2rem;
+  @media (min-width: 60rem) and (max-height: 700px) {
+    .hero__inner {
+      padding-top: 2rem;
+      padding-bottom: 1.25rem;
     }
-    .hero__index ol {
-      gap: 0.25rem 1.5rem;
+    .hero__title {
+      margin-top: 0.75rem;
     }
-    .hero__index-link {
-      min-height: 2rem;
+    .hero__title-big {
+      font-size: min(6.4vw, 5rem);
     }
+    .hero__deck {
+      margin-top: 0.75rem;
+    }
+    .hero__copy {
+      margin-top: 0.85rem;
+    }
+    .hero__actions {
+      margin-top: 1rem;
+    }
+  }
+
+  :global(.dark) .hero__img {
+    filter: saturate(0.85) contrast(1.02) sepia(0.04) brightness(0.88);
   }
 
   @media (prefers-reduced-motion: reduce) {
