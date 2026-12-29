@@ -499,9 +499,22 @@ const structuredData = noindex
                 if (target.getBoundingClientRect().top <= marker)
                   activeIndex = index
               })
+              var lastTarget = targets[targets.length - 1]
+              var trailingSection =
+                lastTarget &&
+                lastTarget.nextElementSibling &&
+                lastTarget.nextElementSibling.tagName === "SECTION"
+                  ? lastTarget.nextElementSibling
+                  : null
               if (
+                trailingSection &&
+                trailingSection.getBoundingClientRect().top <= marker
+              )
+                activeIndex = -1
+              if (
+                !trailingSection &&
                 window.innerHeight + window.scrollY >=
-                document.documentElement.scrollHeight - 2
+                  document.documentElement.scrollHeight - 2
               )
                 activeIndex = targets.length - 1
               links.forEach(function (link, index) {

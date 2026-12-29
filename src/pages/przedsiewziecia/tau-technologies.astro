@@ -33,7 +33,6 @@ const navItems = [
   { href: "#zespol-tau", label: "Zespół" },
   { href: "#jak-pracujemy", label: "Jak pracujemy" },
   { href: "#tau-przyklady", label: "Przykłady" },
-  { href: "#tau-rola", label: "Moja rola" },
 ]
 
 const team = [
@@ -56,7 +55,8 @@ const team = [
 const stages = [
   {
     number: "01",
-    name: "TAU Blueprint — gdy jeszcze ustalasz, co zbudować.",
+    title: "TAU Blueprint",
+    subtitle: "Gdy jeszcze ustalasz, co zbudować.",
     description: [
       "Otrzymujesz uzgodniony zakres pierwszej wersji, plan realizacji i klikalną makietę pokazującą jeden uzgodniony sposób korzystania z rozwiązania.",
       "Możesz zobaczyć, jak użytkownik przejdzie przez najważniejszą część aplikacji, i podjąć bardziej świadomą decyzję o realizacji.",
@@ -66,7 +66,8 @@ const stages = [
   },
   {
     number: "02",
-    name: "TAU Build — gdy chcesz uruchomić działające rozwiązanie.",
+    title: "TAU Build",
+    subtitle: "Gdy chcesz uruchomić działające rozwiązanie.",
     description: [
       "Ustalamy zakres i tworzymy pierwszą przetestowaną wersję aplikacji lub systemu, gotową do udostępnienia w uzgodniony sposób.",
       "Dzięki temu możesz zacząć obserwować rzeczywiste korzystanie z produktu lub pracę procesu.",
@@ -76,7 +77,8 @@ const stages = [
   },
   {
     number: "03",
-    name: "TAU Evolve — gdy aplikacja lub system już działa.",
+    title: "TAU Evolve",
+    subtitle: "Gdy aplikacja lub system już działa.",
     description: [
       "Jeśli potrzebujesz nowej funkcji, zmiany istniejącego procesu albo dalszego rozwoju, uzgadniamy konkretne prace. Możesz zamówić jednorazowe usprawnienie lub dalszą współpracę.",
     ],
@@ -156,7 +158,7 @@ const breadcrumbSchema = {
               </a>
             </li>
             <li aria-hidden="true">/</li>
-            <li>
+            <li class="hidden items-center sm:flex">
               <a
                 class="inline-flex min-h-11 items-center transition-colors hover:text-ink"
                 href="/przedsiewziecia/"
@@ -164,7 +166,9 @@ const breadcrumbSchema = {
                 Przedsięwzięcia
               </a>
             </li>
-            <li aria-hidden="true">/</li>
+            <li aria-hidden="true" class="hidden sm:block">
+              /
+            </li>
             <li aria-current="page" class="text-ink">
               TAU Technologies
             </li>
@@ -173,26 +177,19 @@ const breadcrumbSchema = {
 
         <div class="mt-10 grid grid-cols-1 items-start gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-7">
-            <p class="eyebrow t-rise" style="--d:0ms">
-              TAU Technologies
-            </p>
-            <h1 class="display-1 t-rise mt-6" style="--d:70ms">
+            <h1 class="display-1 t-rise" style="--d:0ms">
               TAU Technologies — firma technologiczna, którą buduję wspólnie z
               zespołem.
             </h1>
-            <p class="lede t-rise mt-7 max-w-[50ch]" style="--d:140ms">
+            <p class="lede t-rise mt-7 max-w-[50ch]" style="--d:80ms">
               Chcemy pomagać przedsiębiorcom zamieniać pomysły na aplikacje oraz
               problemy w codziennej pracy na rozwiązania technologiczne. Klient
-              zna swój biznes, a my pomagamy mu przełożyć potrzeby na konkretny
-              projekt i zajmujemy się uzgodnioną realizacją.
-            </p>
-            <p class="copy t-rise mt-4 max-w-[54ch]" style="--d:180ms">
-              Na tej stronie opowiadam, dlaczego rozwijamy TAU, jak podchodzimy
-              do współpracy i jaką rolę pełnię w zespole.
+              zna swój biznes, a my przekładamy potrzeby na projekt i zajmujemy
+              się uzgodnioną realizacją.
             </p>
             <div
               class="t-rise mt-9 flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center"
-              style="--d:220ms"
+              style="--d:160ms"
             >
               <a
                 href={TAU_CONTACT_URL}
@@ -204,6 +201,7 @@ const breadcrumbSchema = {
                 )}
               >
                 Opowiedz nam o swoim projekcie
+                <span class="sr-only"> (otwiera się w nowej karcie)</span>
                 <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
               </a>
               <a
@@ -213,6 +211,7 @@ const breadcrumbSchema = {
                 class="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
               >
                 <span class="u-sweep">Przejdź do strony TAU Technologies</span>
+                <span class="sr-only"> (otwiera się w nowej karcie)</span>
                 <ArrowUpRight
                   className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"
@@ -240,7 +239,7 @@ const breadcrumbSchema = {
           </div>
           <ul class="grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
             <li class="border-t border-line pt-4">
-              <p class="tag-mono text-signal-ink">Czym jest TAU</p>
+              <h3 class="tag-mono text-signal-ink">Czym jest TAU</h3>
               <p class="copy mt-2 text-base">
                 Firma technologiczna, która pomaga przedsiębiorcom tworzyć
                 aplikacje dla klientów oraz usprawniać pracę firm za pomocą
@@ -248,22 +247,21 @@ const breadcrumbSchema = {
               </p>
             </li>
             <li class="border-t border-line pt-4">
-              <p class="tag-mono text-signal-ink">Moja rola</p>
+              <h3 class="tag-mono text-signal-ink">Moja rola</h3>
               <p class="copy mt-2 text-base">
-                Odpowiadam za rozwój biznesu, ofertę i relacje z klientami oraz
-                organizację współpracy. Zespół odpowiada za projektowanie i
-                realizację techniczną.
+                Rozwój biznesu, oferta i relacje z klientami. Projektowanie i
+                realizacja techniczna po stronie zespołu.
               </p>
             </li>
             <li class="border-t border-line pt-4">
-              <p class="tag-mono text-signal-ink">Jak pracujemy</p>
+              <h3 class="tag-mono text-signal-ink">Jak pracujemy</h3>
               <p class="copy mt-2 text-base">
-                Zaczynamy od zrozumienia problemu. Potem wybieramy etap
+                Zaczynamy od zrozumienia problemu, potem wybieramy etap
                 współpracy odpowiadający sytuacji klienta.
               </p>
             </li>
             <li class="border-t border-line pt-4">
-              <p class="tag-mono text-signal-ink">Etapy współpracy</p>
+              <h3 class="tag-mono text-signal-ink">Etapy współpracy</h3>
               <p class="copy mt-2 text-base">
                 TAU Blueprint, TAU Build i TAU Evolve — od ustalenia zakresu
                 pierwszej wersji po dalszy rozwój działającego rozwiązania.
@@ -274,10 +272,48 @@ const breadcrumbSchema = {
       </div>
     </section>
 
+    {/* Mobilny spis treści — zwijany panel pod sticky paskiem. */}
     <nav
       aria-label="Spis treści TAU Technologies"
       data-section-nav
-      class="sticky top-[4.0625rem] z-30 border-y border-line bg-paper/95 backdrop-blur"
+      class="sticky top-[4.0625rem] z-30 border-y border-line bg-paper/95 backdrop-blur lg:hidden"
+    >
+      <details data-toc-panel class="group relative">
+        <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 px-4 [&::-webkit-details-marker]:hidden sm:px-6">
+          <span class="tag-mono text-ink-soft">Spis treści</span>
+          <ChevronDown
+            className="details-chevron size-4 shrink-0 text-ink-soft transition-transform motion-reduce:transition-none"
+            aria-hidden="true"
+          />
+        </summary>
+        <div class="absolute inset-x-0 top-full z-30 border-b border-line bg-paper">
+          <ul class="shell grid grid-cols-2 gap-x-6 py-2">
+            {navItems.map(({ href, label }, index) => (
+              <li class="border-b border-line">
+                <a
+                  href={href}
+                  class="flex min-h-11 items-center gap-3 text-sm text-ink-soft transition-colors hover:text-ink"
+                >
+                  <span
+                    class="tag-mono shrink-0 text-ink-soft"
+                    aria-hidden="true"
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span class="u-sweep">{label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </details>
+    </nav>
+
+    {/* Desktopowy spis treści — poziomy pasek z aktywną sekcją. */}
+    <nav
+      aria-label="Spis treści TAU Technologies"
+      data-section-nav="scroll"
+      class="sticky top-[4.0625rem] z-30 hidden border-y border-line bg-paper/95 backdrop-blur lg:block"
     >
       <div class="shell">
         <ul class="flex items-center gap-x-6 overflow-x-auto text-sm text-ink-soft [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:overflow-visible">
@@ -303,37 +339,48 @@ const breadcrumbSchema = {
       <div class="shell">
         <div class="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-10">
           <div class="lg:col-span-4">
-            <p class="eyebrow">01 · Geneza</p>
+            <p class="eyebrow">01 · Dlaczego</p>
             <h2 class="display-2 mt-6">Dlaczego budujemy wspólną firmę?</h2>
           </div>
           <div class="space-y-4 lg:col-span-7 lg:col-start-6">
             <p class="copy">
-              Zainteresowanie produktowaniem usług skłoniło mnie do szukania
-              innego sposobu pracy niż indywidualna sprzedaż czasu programisty.
-            </p>
-            <p class="copy">
-              Początkowo działałem sam, ale gdy pojawiły się rozmowy o
-              aplikacjach mobilnych, potrzebowałem doświadczenia, którego sam
-              nie miałem. Zwróciłem się do osób, z którymi wcześniej pracowałem.
+              <strong class="font-semibold text-ink">
+                Zainteresowanie produktowaniem usług
+              </strong>{" "}
+              skłoniło mnie do szukania innego sposobu pracy niż indywidualna
+              sprzedaż czasu programisty. Gdy pojawiły się rozmowy o aplikacjach
+              mobilnych, potrzebowałem doświadczenia, którego sam nie miałem —
+              zwróciłem się do osób, z którymi wcześniej pracowałem.
             </p>
             <p class="copy">
               Wspólnie zaczęliśmy rozwijać TAU: ja bardziej skupiam się na
               klientach i rozwoju biznesu, a w zespole łączymy to z
               kompetencjami projektowymi i technicznymi.
             </p>
-            <p class="copy">
-              Budując TAU, zastanawialiśmy się, czy skoncentrować się na nowych
-              produktach cyfrowych, czy na usprawnianiu tego, co już funkcjonuje
-              w firmach. Oba kierunki mają wspólny punkt wyjścia — zrozumienie,
-              komu i w czym ma pomóc rozwiązanie. Dlatego rozwijamy je w ramach
-              jednej marki.
-            </p>
-            <p class="copy">
-              W TAU chcę łączyć kompetencje różnych osób, a nie próbować samemu
-              robić wszystkiego. Zależy mi, aby współpraca z klientem nie
-              zaczynała się i nie kończyła na liście funkcji, ale pozwalała
-              podjąć kolejną świadomą decyzję biznesową.
-            </p>
+            <details class="group border-t border-line pt-4">
+              <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-ink [&::-webkit-details-marker]:hidden">
+                <span class="u-sweep">Więcej o genezie TAU</span>
+                <ChevronDown
+                  className="details-chevron size-4 shrink-0 text-ink-soft transition-transform motion-reduce:transition-none"
+                  aria-hidden="true"
+                />
+              </summary>
+              <div class="mt-4 space-y-4">
+                <p class="copy">
+                  Budując TAU, zastanawialiśmy się, czy skoncentrować się na
+                  nowych produktach cyfrowych, czy na usprawnianiu tego, co już
+                  funkcjonuje w firmach. Oba kierunki mają wspólny punkt wyjścia
+                  — zrozumienie, komu i w czym ma pomóc rozwiązanie. Dlatego
+                  rozwijamy je w ramach jednej marki.
+                </p>
+                <p class="copy">
+                  W TAU chcę łączyć kompetencje różnych osób, a nie próbować
+                  samemu robić wszystkiego. Zależy mi, aby współpraca z klientem
+                  nie zaczynała się i nie kończyła na liście funkcji, ale
+                  pozwalała podjąć kolejną świadomą decyzję biznesową.
+                </p>
+              </div>
+            </details>
           </div>
         </div>
       </div>
@@ -352,25 +399,31 @@ const breadcrumbSchema = {
           </div>
           <div class="space-y-4 lg:col-span-7 lg:col-start-6">
             <p class="copy">
-              Stworzenie własnego produktu cyfrowego nie powinno wymagać od
-              przedsiębiorcy zdobycia specjalistycznej wiedzy technologicznej.
-              Powinien móc rozmawiać z nami o potrzebach swoich klientów, o
-              swoim biznesie i o tym, co chce osiągnąć.
+              <strong class="font-semibold text-ink">
+                Stworzenie własnego produktu cyfrowego
+              </strong>{" "}
+              nie powinno wymagać od przedsiębiorcy specjalistycznej wiedzy
+              technologicznej. Powinien móc rozmawiać z nami o potrzebach
+              klientów, o swoim biznesie i o tym, co chce osiągnąć.
             </p>
             <p class="copy">
-              W TAU chcemy ograniczać ciężar organizacji i realizacji
-              technicznej po stronie klienta. Najpierw rozumiemy problem, potem
-              ustalamy, jaki etap współpracy ma sens. Nie każda potrzeba wymaga
-              nowej aplikacji. Czasem wystarczy połączyć narzędzia, które firma
-              już wykorzystuje.
+              W TAU ograniczamy ciężar organizacji i realizacji technicznej po
+              stronie klienta. Najpierw rozumiemy problem, potem ustalamy etap
+              współpracy. Nie każda potrzeba wymaga nowej aplikacji — czasem
+              wystarczy połączyć narzędzia, które firma już wykorzystuje.
             </p>
-            <p class="copy">
-              Nazwa TAU nawiązuje do pełnego obrotu (2π). Dobrze oddaje to, jak
-              patrzymy na rozwój rozwiązań: zrozumienie problemu,
-              zaprojektowanie i stworzenie rozwiązania, a następnie jego
-              doskonalenie w miarę potrzeb. Nie oznacza to obowiązku
-              przechodzenia przez wszystkie etapy.
-            </p>
+            <aside
+              class="border-l-2 border-signal bg-card px-5 py-4 sm:px-6 sm:py-5"
+              aria-label="Skąd nazwa TAU"
+            >
+              <p class="tag-mono text-signal-ink">Nazwa TAU</p>
+              <p class="copy mt-3 text-base leading-relaxed">
+                Nazwa TAU nawiązuje do pełnego obrotu (2π): zrozumienie
+                problemu, zaprojektowanie i stworzenie rozwiązania, a potem
+                doskonalenie go w miarę potrzeb. Nie oznacza to obowiązku
+                przechodzenia przez wszystkie etapy.
+              </p>
+            </aside>
           </div>
         </div>
       </div>
@@ -383,9 +436,10 @@ const breadcrumbSchema = {
     >
       <div class="shell">
         <p class="eyebrow">03 · Kierunki</p>
-        <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-10">
+        <h2 class="display-2 mt-6">Dwa kierunki, jeden punkt wyjścia</h2>
+        <div class="mt-8 grid grid-cols-1 gap-5 sm:mt-10 md:grid-cols-2">
           <article class="flex flex-col border border-line bg-card p-5 sm:p-7">
-            <h2 class="display-3">Aplikacje i produkty cyfrowe</h2>
+            <h3 class="display-3">Aplikacje i produkty cyfrowe</h3>
             <p class="copy mt-4 text-base leading-relaxed">
               Chcesz dać klientom możliwość samodzielnego korzystania z Twojej
               usługi lub produktu? Możesz zacząć od aplikacji edukacyjnej,
@@ -396,31 +450,9 @@ const breadcrumbSchema = {
               najważniejszego zadania, a Tobie — sprawdzenie, czy taki produkt
               jest dla niego użyteczny.
             </p>
-            <p class="copy mt-3 text-base leading-relaxed">
-              Jeśli dopiero ustalasz zakres, zacznij od projektu pierwszej
-              wersji. Jeśli wiesz, co ma działać, porozmawiajmy o budowie.
-            </p>
-            <div class="mt-auto flex flex-wrap gap-x-5 gap-y-1 pt-4">
-              <a
-                href={TAU_OFFER_URLS.blueprint}
-                target="_blank"
-                rel="noopener"
-                class="inline-flex min-h-11 items-center text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
-              >
-                Zobacz TAU Blueprint
-              </a>
-              <a
-                href={TAU_OFFER_URLS.build}
-                target="_blank"
-                rel="noopener"
-                class="inline-flex min-h-11 items-center text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
-              >
-                Zobacz TAU Build
-              </a>
-            </div>
           </article>
           <article class="flex flex-col border border-line bg-card p-5 sm:p-7">
-            <h2 class="display-3">Systemy i automatyzacje dla firm</h2>
+            <h3 class="display-3">Systemy i automatyzacje dla firm</h3>
             <p class="copy mt-4 text-base leading-relaxed">
               Gdy informacje o klientach, zamówieniach lub dostępności produktów
               znajdują się w kilku miejscach, pracownicy muszą je porównywać i
@@ -432,30 +464,12 @@ const breadcrumbSchema = {
               połączyć istniejące, a czasami zmienić tylko jeden element
               działającego systemu.
             </p>
-            <div class="mt-auto flex flex-wrap gap-x-5 gap-y-1 pt-4">
-              <a
-                href={TAU_OFFER_URLS.build}
-                target="_blank"
-                rel="noopener"
-                class="inline-flex min-h-11 items-center text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
-              >
-                Zobacz TAU Build
-              </a>
-              <a
-                href={TAU_OFFER_URLS.evolve}
-                target="_blank"
-                rel="noopener"
-                class="inline-flex min-h-11 items-center text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-signal"
-              >
-                Zobacz TAU Evolve
-              </a>
-            </div>
           </article>
         </div>
       </div>
     </section>
 
-    {/* 04 · Zespół */}
+    {/* 04 · Zespół i moja rola */}
     <section
       id="zespol-tau"
       class="section-y scroll-mt-32 border-t border-line bg-surface-muted"
@@ -463,21 +477,20 @@ const breadcrumbSchema = {
       <div class="shell">
         <div class="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-10">
           <div class="lg:col-span-4">
-            <p class="eyebrow">04 · Zespół</p>
+            <p class="eyebrow">04 · Zespół i moja rola</p>
             <h2 class="display-2 mt-6">
               Jeden zespół, uzupełniające się kompetencje
             </h2>
           </div>
           <div class="lg:col-span-7 lg:col-start-6">
             <p class="copy">
-              Budujemy TAU wspólnie. Moją rolą jest rozumienie potrzeb klientów,
-              rozwój oferty i organizacja współpracy.
-            </p>
-            <p class="copy mt-4">
+              <strong class="font-semibold text-ink">
+                Budujemy TAU wspólnie.
+              </strong>{" "}
               W zespole łączymy kompetencje projektowania doświadczenia
               użytkownika, architektury oprogramowania i realizacji technicznej.
-              Dzięki temu możemy rozmawiać o problemie biznesowym i jednocześnie
-              przełożyć go na rozwiązanie, które da się zbudować.
+              Dzięki temu problem biznesowy przekładamy na rozwiązanie, które da
+              się zbudować.
             </p>
 
             <ul class="mt-6 space-y-4">
@@ -491,11 +504,47 @@ const breadcrumbSchema = {
               ))}
             </ul>
 
-            <p class="copy mt-6">
-              Nie musisz sam organizować pracy poszczególnych specjalistów. Ty
-              przedstawiasz sytuację biznesową i podejmujesz kluczowe decyzje, a
-              my uzgadniamy zakres, odpowiedzialność i sposób odbioru.
-            </p>
+            <div
+              id="tau-rola"
+              class="mt-8 scroll-mt-32 border-t border-line pt-6 sm:mt-10"
+            >
+              <h3 class="display-3">Moja rola w TAU</h3>
+              <p class="copy mt-4">
+                Odpowiadam za rozwój biznesu, relacje z klientami i organizację
+                współpracy. Sprawdzam, jak przełożyć doświadczenie techniczne na
+                budowanie firmy, która nie zależy od jednej osoby.
+              </p>
+              <p class="copy mt-4">
+                <strong class="font-semibold text-ink">
+                  Masz pomysł lub konkretny problem do rozwiązania?
+                </strong>{" "}
+                Nie musisz znać technologii, przygotowywać szczegółowej
+                specyfikacji ani organizować pracy specjalistów. Opowiedz, kto
+                będzie korzystać z rozwiązania, co ma się zmienić i na jakim
+                etapie jesteś. W rozmowie ustalimy, czy możemy pomóc i jaki
+                kolejny krok ma sens.
+              </p>
+              <p class="copy mt-4">
+                Ty przedstawiasz sytuację biznesową i podejmujesz kluczowe
+                decyzje, a my uzgadniamy zakres, odpowiedzialność i sposób
+                odbioru.
+              </p>
+              <div class="mt-7 flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+                <a
+                  href={TAU_CONTACT_URL}
+                  target="_blank"
+                  rel="noopener"
+                  class={cn(
+                    buttonVariants({ variant: "outline", size: "lg" }),
+                    "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
+                  )}
+                >
+                  Opowiedz nam o swoim projekcie
+                  <span class="sr-only"> (otwiera się w nowej karcie)</span>
+                  <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -507,14 +556,13 @@ const breadcrumbSchema = {
       class="section-y scroll-mt-32 border-t border-line bg-paper"
     >
       <div class="shell">
-        <div class="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-10">
-          <div class="lg:col-span-4">
-            <p class="eyebrow">05 · Jak pracujemy</p>
-            <h2 class="display-2 mt-6">
-              Jak myślę o etapach tworzenia rozwiązania
-            </h2>
-            <p class="tag-mono mt-7 text-signal-ink">W skrócie</p>
-            <ul class="mt-3 space-y-3 border-t border-line pt-4">
+        <p class="eyebrow">05 · Jak pracujemy</p>
+        <h2 class="display-2 mt-6">Jak wyglądają etapy współpracy</h2>
+
+        <div class="mt-8 grid grid-cols-1 gap-x-10 gap-y-8 sm:mt-10 lg:grid-cols-12">
+          <div class="border-t border-line pt-4 lg:col-span-4">
+            <p class="tag-mono text-signal-ink">W skrócie</p>
+            <ul class="mt-3 space-y-3">
               <li class="flex gap-3">
                 <span
                   class="mt-2.5 size-1.5 shrink-0 rounded-full bg-signal"
@@ -546,22 +594,22 @@ const breadcrumbSchema = {
               </li>
             </ul>
           </div>
-          <div class="lg:col-span-7 lg:col-start-6">
-            <p class="copy text-lg leading-relaxed text-ink">
-              Nie zawsze potrzeba od razu tworzyć pełną aplikację. Jeżeli nie
-              wiemy jeszcze, jak użytkownik ma z niej korzystać, przydatne może
-              być najpierw doprecyzowanie problemu i zaprojektowanie
-              najważniejszego scenariusza.
-            </p>
-            <details class="group mt-5 border-t border-line pt-4">
-              <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-ink [&::-webkit-details-marker]:hidden">
+          <div class="border-t border-line pt-4 lg:col-span-7 lg:col-start-6">
+            <details class="group">
+              <summary class="flex min-h-11 cursor-pointer list-none items-start justify-between gap-4 text-sm font-medium text-ink [&::-webkit-details-marker]:hidden">
                 <span class="u-sweep">Pełne wyjaśnienie podejścia</span>
                 <ChevronDown
-                  className="details-chevron size-4 shrink-0 text-ink-soft transition-transform motion-reduce:transition-none"
+                  className="details-chevron mt-0.5 size-4 shrink-0 text-ink-soft transition-transform motion-reduce:transition-none"
                   aria-hidden="true"
                 />
               </summary>
-              <div class="mt-4 space-y-4">
+              <div class="mt-1 space-y-4">
+                <p class="copy">
+                  Nie zawsze potrzeba od razu tworzyć pełną aplikację. Jeżeli
+                  nie wiemy jeszcze, jak użytkownik ma z niej korzystać,
+                  przydatne może być najpierw doprecyzowanie problemu i
+                  zaprojektowanie najważniejszego scenariusza.
+                </p>
                 <p class="copy">
                   Jeśli zakres jest jasny, można skupić się na pierwszej
                   działającej wersji. Po jej uruchomieniu pojawiają się nowe
@@ -584,40 +632,46 @@ const breadcrumbSchema = {
           </div>
         </div>
 
-        <div class="mt-8 grid grid-cols-1 gap-6 sm:mt-10 md:grid-cols-3">
-          {stages.map(({ number, name, description, linkLabel, href }) => (
-            <div class="flex flex-col border-t-2 border-ink pt-5 sm:pt-6">
-              <span class="tag-mono text-signal-ink" aria-hidden="true">
-                {number}
-              </span>
-              <h3 class="mt-3 font-heading text-xl leading-snug font-semibold tracking-tight text-ink sm:text-2xl">
-                {name}
-              </h3>
-              <ul class="mt-4 space-y-3">
-                {description.map((paragraph) => (
-                  <li class="flex gap-2.5">
-                    <span
-                      class="mt-2 size-1.5 shrink-0 rounded-full bg-signal"
-                      aria-hidden="true"
-                    ></span>
-                    <p class="copy text-base leading-relaxed">{paragraph}</p>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener"
-                class="group mt-auto inline-flex min-h-11 items-center gap-2 pt-5 text-sm font-medium text-ink"
-              >
-                <span class="u-sweep">{linkLabel}</span>
-                <ArrowUpRight
-                  className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </a>
-            </div>
-          ))}
+        <div class="mt-8 grid grid-cols-1 gap-6 sm:mt-10 md:grid-cols-2 lg:grid-cols-3">
+          {stages.map(
+            ({ number, title, subtitle, description, linkLabel, href }) => (
+              <div class="flex flex-col border-t-2 border-ink pt-5 sm:pt-6">
+                <span class="tag-mono text-signal-ink" aria-hidden="true">
+                  {number}
+                </span>
+                <h3 class="mt-3 font-heading text-xl leading-snug font-semibold tracking-tight text-ink sm:text-2xl">
+                  {title}
+                </h3>
+                <p class="mt-1 text-sm leading-snug text-ink-soft">
+                  {subtitle}
+                </p>
+                <ul class="mt-4 space-y-3">
+                  {description.map((paragraph) => (
+                    <li class="flex gap-2.5">
+                      <span
+                        class="mt-2 size-1.5 shrink-0 rounded-full bg-signal"
+                        aria-hidden="true"
+                      ></span>
+                      <p class="copy text-base leading-relaxed">{paragraph}</p>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener"
+                  class="group mt-auto inline-flex min-h-11 items-center gap-2 pt-5 text-sm font-medium text-ink"
+                >
+                  <span class="u-sweep">{linkLabel}</span>
+                  <span class="sr-only"> (otwiera się w nowej karcie)</span>
+                  <ArrowUpRight
+                    className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+              </div>
+            )
+          )}
         </div>
 
         <p class="copy mt-6 max-w-[55ch] sm:mt-8">
@@ -657,10 +711,9 @@ const breadcrumbSchema = {
               nalicza punkty.
             </p>
             <p class="copy mt-4 border-l-2 border-signal pl-4 text-base leading-relaxed">
-              Dla mnie to przykład, jak ważne jest zrozumienie reguł i
-              kluczowego doświadczenia użytkownika przed rozbudową produktu.
-              Działająca pierwsza wersja pozwala zacząć zbierać informacje o
-              tym, jak korzystają z niej gracze.
+              Dla mnie ważne jest zrozumienie reguł i doświadczenia użytkownika
+              przed rozbudową produktu — działająca pierwsza wersja pozwala
+              obserwować, jak korzystają z niej gracze.
             </p>
             <a
               href={TAU_CASE_URLS.numerabble}
@@ -669,6 +722,7 @@ const breadcrumbSchema = {
               class="group mt-auto inline-flex min-h-11 items-center gap-2 pt-5 text-sm font-medium text-ink"
             >
               <span class="u-sweep">Zobacz, jak powstało Numerabble</span>
+              <span class="sr-only"> (otwiera się w nowej karcie)</span>
               <ArrowUpRight
                 className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 aria-hidden="true"
@@ -693,10 +747,9 @@ const breadcrumbSchema = {
               zamówieniami.
             </p>
             <p class="copy mt-4 border-l-2 border-signal pl-4 text-base leading-relaxed">
-              Ten przykład pokazuje różnicę między utworzeniem katalogu
-              produktów a zaprojektowaniem systemu wokół rzeczywistego procesu
-              sprzedaży. Gdy wiadomo, jak pracują użytkownicy, łatwiej
-              zdecydować, jakie informacje i narzędzia są im potrzebne.
+              Ten przykład pokazuje różnicę między katalogiem produktów a
+              systemem zaprojektowanym wokół procesu sprzedaży — gdy wiadomo,
+              jak pracują użytkownicy, łatwiej dobrać im informacje i narzędzia.
             </p>
             <a
               href={TAU_CASE_URLS.spastock}
@@ -705,6 +758,7 @@ const breadcrumbSchema = {
               class="group mt-auto inline-flex min-h-11 items-center gap-2 pt-5 text-sm font-medium text-ink"
             >
               <span class="u-sweep">Poznaj historię SpaStock</span>
+              <span class="sr-only"> (otwiera się w nowej karcie)</span>
               <ArrowUpRight
                 className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 aria-hidden="true"
@@ -721,6 +775,7 @@ const breadcrumbSchema = {
             class="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
           >
             <span class="u-sweep">Zobacz pozostałe realizacje zespołu</span>
+            <span class="sr-only"> (otwiera się w nowej karcie)</span>
             <ArrowUpRight
               className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               aria-hidden="true"
@@ -730,89 +785,18 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    {/* 07 · Moja rola w TAU */}
-    <section
-      id="tau-rola"
-      class="section-y scroll-mt-32 border-t border-line bg-paper"
-    >
-      <div class="shell">
-        <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16">
-          <div class="lg:col-span-4">
-            <p class="eyebrow">07 · Moja rola</p>
-            <h2 class="display-2 mt-6">Moja rola w TAU</h2>
-          </div>
-          <div class="lg:col-span-7 lg:col-start-6">
-            <p class="copy">
-              Odpowiadam za rozwój biznesu, ofertę i relacje z klientami oraz
-              organizację współpracy. To tutaj sprawdzam, jak przełożyć
-              doświadczenie techniczne na budowanie firmy, która nie zależy od
-              jednej osoby.
-            </p>
-            <p class="copy mt-4">
-              <strong class="font-semibold text-ink">
-                Masz pomysł lub konkretny problem do rozwiązania?
-              </strong>{" "}
-              Nie musisz znać technologii ani przygotowywać szczegółowej
-              specyfikacji.
-            </p>
-            <p class="copy mt-4">
-              Opowiedz, kto będzie korzystać z rozwiązania, co ma się zmienić i
-              na jakim etapie jesteś. W rozmowie ustalimy, czy możemy pomóc i
-              jaki kolejny krok ma sens.
-            </p>
-            <div class="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center">
-              <a
-                href={TAU_CONTACT_URL}
-                target="_blank"
-                rel="noopener"
-                class={cn(
-                  buttonVariants({ variant: "outline", size: "lg" }),
-                  "group/button h-auto min-h-12 w-full gap-2 rounded-[6px] px-6 py-3 text-center text-base text-balance whitespace-normal sm:w-auto"
-                )}
-              >
-                Opowiedz nam o swoim projekcie
-                <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-1" />
-              </a>
-              <a
-                href={TAU_SITE_URL}
-                target="_blank"
-                rel="noopener"
-                class="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
-              >
-                <span class="u-sweep">Zobacz ofertę TAU</span>
-                <ArrowUpRight
-                  className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    {/* 08 · Śledź, jak budujemy TAU */}
+    {/* 07 · Śledź, jak budujemy TAU */}
     <section class="force-dark on-ink section-y border-t border-line bg-ink text-paper">
       <div class="shell">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
           <div class="lg:col-span-7">
-            <p class="eyebrow">08 · Dziennik Foundera</p>
+            <p class="eyebrow">07 · Dziennik Foundera</p>
             <h2 class="display-2 mt-6">Śledź, jak budujemy TAU</h2>
             <p class="copy mt-6">
               W Dzienniku Foundera opisuję decyzje, pytania i doświadczenia z
               rozwoju firmy. Jeśli chcesz poznać nie tylko to, czym zajmuje się
               TAU, ale też jak powstaje ta organizacja, zapraszam do czytania.
             </p>
-            <a
-              href="/przedsiewziecia/"
-              class="group mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper"
-            >
-              <span class="u-sweep">Wróć do moich przedsięwzięć</span>
-              <ArrowRight
-                className="size-4 transition-transform duration-300 group-hover:translate-x-1"
-                aria-hidden="true"
-              />
-            </a>
           </div>
 
           <div class="lg:col-span-4 lg:col-start-9">
@@ -831,6 +815,15 @@ const breadcrumbSchema = {
       </div>
     </section>
   </main>
+
+  <script is:inline>
+    document.querySelectorAll("[data-toc-panel] a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        var details = link.closest("details")
+        if (details) details.removeAttribute("open")
+      })
+    })
+  </script>
 
   <CompactFooter />
 </Layout>

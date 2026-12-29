@@ -101,6 +101,9 @@ const columns: { title: string; links: FooterLink[] }[] = [
                   class="inline-flex min-h-11 items-center text-sm underline-offset-4 hover:text-signal-bright hover:underline"
                 >
                   {label}
+                  {external && (
+                    <span class="sr-only"> (otwiera się w nowej karcie)</span>
+                  )}
                 </a>
               </li>
             ))}

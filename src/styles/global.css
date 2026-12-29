@@ -251,7 +251,7 @@ main section li:has(a:focus-visible) {
 }
 
 /* Lokalna nawigacja sekcji — aktywny link podczas scrolla */
-[data-section-nav] a {
+[data-section-nav="scroll"] a {
   min-width: 2.75rem;
   justify-content: center;
 }
@@ -1349,7 +1349,7 @@ footer a:focus-visible {
 
 /* Wskazówka przewijania poziomego paska sekcji na mobile. */
 @media (max-width: 63.999rem) {
-  [data-section-nav]::after {
+  [data-section-nav="scroll"]::after {
     content: "";
     pointer-events: none;
     position: absolute;
@@ -1364,13 +1364,13 @@ footer a:focus-visible {
     );
   }
 
-  [data-section-nav] ul {
+  [data-section-nav="scroll"] ul {
     scroll-snap-type: x proximity;
     scroll-padding-inline: 1rem;
     padding-right: 1.25rem;
   }
 
-  [data-section-nav] li {
+  [data-section-nav="scroll"] li {
     scroll-snap-align: start;
   }
 }
